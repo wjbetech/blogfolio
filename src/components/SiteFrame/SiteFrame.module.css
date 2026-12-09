@@ -1,6 +1,7 @@
-.frame { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1440px; margin: 0 auto; min-height: 100dvh; padding: 104px 24px 72px; color: var(--paragraph); }
+.frame { --rail-width: clamp(220px, 20vw, 260px); --column-gap: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--rail-width); column-gap: var(--column-gap); width: 100%; max-width: 1600px; margin: 0 auto; min-height: 100dvh; padding: 72px 56px 72px; color: var(--paragraph); }
 .frame a:focus-visible { outline: 2px solid var(--accent-100); outline-offset: 6px; border-radius: 3px; }
-.sidebar { padding-left: 16px; position: fixed; top: calc(104px + var(--theme-drawer-offset, 0px)); left: max(24px, calc((100vw - 1440px) / 2 + 24px)); display: flex; flex-direction: column; align-items: flex-start; width: calc((min(100vw, 1440px) - 144px) / 5); height: calc(100dvh - 152px); overflow-y: auto; }
+.sidebar { position: fixed; top: calc(72px + var(--theme-drawer-offset, 0px)); bottom: 0; left: max(56px, calc((100vw - 1600px) / 2 + 56px)); z-index: 20; display: flex; flex-direction: column; align-items: flex-start; width: clamp(220px, 20vw, 260px); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.sidebar::-webkit-scrollbar { display: none; }
 .profile { width: 100%; }
 .profile > div { padding-top: 24px; }
 .avatar { display: block; position: relative; width: 96px; height: 96px; overflow: hidden; border-radius: 50%; margin: 0 0 20px; }
@@ -10,13 +11,16 @@
 .navigation a { position: relative; display: flex; align-items: center; gap: 12px; font-family: var(--font-serif), sans-serif; font-size: 15px; font-weight: 700; color: var(--headline); }
 .navigation a:hover { color: var(--link); }
 .navigation a[aria-current="page"] { color: var(--link); }
-.github { margin-top: auto; padding: 40px 4px 4px; color: var(--headline); }
+.github { margin-top: auto; padding: 40px 4px 16px; color: var(--headline); }
 .github:hover { color: var(--accent-200); }
-.paletteRail { position: fixed; top: calc(96px + var(--theme-drawer-offset, 0px)); right: max(24px, calc((100vw - 1440px) / 2 + 24px)); z-index: 80; display: flex; justify-content: center; width: calc((min(100vw, 1440px) - 144px) / 5); }
+.paletteRail { position: fixed; top: calc(72px + var(--theme-drawer-offset, 0px)); right: max(56px, calc((100vw - 1600px) / 2 + 56px)); z-index: 80; display: flex; justify-content: center; width: clamp(220px, 20vw, 260px); }
 .theme-drawer-flow { width: 100%; }
-.content { position: relative; grid-column: 2 / 5; min-width: 0; }
+.content { position: relative; grid-column: 2; min-width: 0; width: 100%; max-width: 1000px; justify-self: center; }
+@media (min-width: 768px) and (max-height: 760px) {
+  .navigation { margin-top: 72px; }
+}
 @media (max-width: 767px) {
-  .frame { display: block; padding: 24px 16px 48px; }
+  .frame { display: block; padding: 18px 20px 48px; }
   .paletteRail { top: calc(18px + var(--theme-drawer-offset, 0px)); right: 12px; width: 40px; }
   .sidebar { padding-left: 0; position: static; width: auto; height: auto; overflow: visible; }
   .profile { display: flex; gap: 14px; align-items: center; padding-right: 44px; }

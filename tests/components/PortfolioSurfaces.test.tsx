@@ -38,15 +38,18 @@ it("falls back to the first available project when Wordweb is absent", () => {
   expect(screen.getByRole("link", { name: "other: Selected project" })).toHaveAttribute("href", "/dev/other");
 });
 
-it("marks Projects active on its detail pages and Home only at the root", () => {
+it("marks Projects active on its detail pages and Work at the root and Work route", () => {
   const { rerender } = render(<SiteFrame><p>Page content</p></SiteFrame>);
   expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
-  expect(screen.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  expect(screen.getByRole("link", { name: "Work" })).not.toHaveAttribute("aria-current");
   expect(screen.getByRole("main")).toHaveTextContent("Page content");
   mockPathname = "/";
   rerender(<SiteFrame><p>Home content</p></SiteFrame>);
-  expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute("aria-current");
+  mockPathname = "/work";
+  rerender(<SiteFrame><p>Work content</p></SiteFrame>);
+  expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
 });
 
 it("provides the detailed work overview and a return route to Projects", () => {

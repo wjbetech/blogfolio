@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-08",
+    "version": "1.24.0",
+    "changes": [
+      {
+        "category": "Feature",
+        "description": "Added a CV-style Work page with professional experience, moved site navigation to Work, and refined shared page spacing and project headings."
+      }
+    ]
+  },
+  {
     "date": "2026-11-04",
     "version": "1.23.2",
     "changes": [

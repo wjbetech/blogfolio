@@ -10,10 +10,10 @@ import ThemeAside from "@/components/ThemeSelector/ThemeAside/ThemeAside";
 import styles from "./SiteFrame.module.css";
 
 const pages = [
-  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
   { href: "/dev", label: "Projects" },
   { href: "/blog", label: "Writing" },
-  { href: "/language-services", label: "Language" },
+  { href: "/language-services", label: "KR ↔ EN" },
   { href: "/contact", label: "Contact" }
 ];
 
@@ -34,7 +34,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         </div>
         <nav className={styles.navigation} aria-label="Primary navigation">
           {pages.map(page => {
-            const active = page.href === "/" ? pathname === "/" : pathname === page.href || pathname.startsWith(`${page.href}/`);
+            const active = page.href === "/work" ? pathname === "/work" || pathname === "/" : pathname === page.href || pathname.startsWith(`${page.href}/`);
             return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined}>
               {page.label}
             </Link>;

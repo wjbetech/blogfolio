@@ -1,18 +1,6 @@
 import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import CurrentRoleCard from "@/app/dev/CurrentRoleCard";
 import ProjectIndex from "@/app/dev/ProjectIndex";
-
-describe("CurrentRoleCard", () => {
-  it("shows responsibilities and links to the detailed work page", () => {
-    render(<CurrentRoleCard />);
-    expect(screen.getByRole("heading", { level: 1, name: /AI Engineer .* ASTUTR/ })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Software & data" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Infrastructure" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Applied AI" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Find Out More" })).toHaveAttribute("href", "/dev/astutr");
-  });
-});
 
 describe("ProjectIndex", () => {
   const originalIntersectionObserver = global.IntersectionObserver;

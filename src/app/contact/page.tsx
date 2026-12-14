@@ -7,10 +7,10 @@ export const metadata = createContactMetadata();
 export default function ContactPage() {
   return (
     <div className="min-h-screen">
-      <div className="max-w-2xl mx-auto py-16">
-        <h1 className="sr-only">Get in Touch</h1>
-        <p className="text-lg text-paragraph mb-12">
-          Have a project in mind or want to collaborate? I&apos;d love to hear from you.
+      <div className="max-w-2xl mx-auto">
+        <h1 className="mb-3 text-[22px] font-semibold text-headline">Get in Touch</h1>
+        <p className="text-lg text-paragraph mb-2">
+          Have a question, project idea, or language-services inquiry? Send me a note.
         </p>
 
         {process.env.DEPLOYMENT_ENV === "staging" ? (

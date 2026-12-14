@@ -52,9 +52,9 @@ it("marks Projects active on its detail pages and Work at the root and Work rout
   expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
 });
 
-it("provides the detailed work overview and a return route to Projects", () => {
+it("provides the detailed work overview and a return route to Work", () => {
   render(<AstutrPage />);
-  expect(screen.getByRole("link", { name: "← Back to Projects" })).toHaveAttribute("href", "/dev");
+  expect(screen.getByRole("link", { name: "← Back to Work" })).toHaveAttribute("href", "/work");
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Engineering at ASTUTR.");
   expect(screen.getByRole("heading", { name: "Clinical & patient data" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Applied AI" })).toBeVisible();

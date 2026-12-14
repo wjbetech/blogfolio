@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-14",
+    "version": "1.25.0",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Refined the Work and Contact pages, added responsive side-rail navigation, updated the browser icon, and tightened feed and navigation behavior."
+      }
+    ]
+  },
+  {
     "date": "2026-12-08",
     "version": "1.24.0",
     "changes": [

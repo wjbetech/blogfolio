@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IconBrain, IconLanguage, IconSchool } from "@tabler/icons-react";
 
 export const metadata: Metadata = {
   title: "Work | BlogFolio",
@@ -11,33 +12,32 @@ const experience = [
   {
     role: "AI Engineer",
     organization: "ASTUTR. Co.",
-    location: "Gangnam, Seoul",
-    period: "Current",
+    location: "Seoul, South Korea",
+    period: "2026 - Current",
     summary:
-      "AI-first WordPress Multisite administration, management, and website design while building internal systems for an international medical tourism company, spanning software, data, infrastructure, and applied AI.",
+      "Building sites and systems for an international medical tourism company, spanning software, data, infrastructure, and applied AI. WordPress Multisite administrator with implementation of several new sites under my belt, serving hundreds of new international leads per month. Currently working on data pipelines and AI systems to improve lead conversion and customer experience.",
     href: "/dev/astutr"
   },
   {
     role: "University Associate",
     organization: "Seoul University of Foreign Studies",
     location: "Seoul, South Korea",
-    period: "Current",
+    period: "2025 - Current",
     summary:
-      "Previously worked as an Adjunct Professor teaching Cross-Cultural Communication for Translators. Support university open days and admissions interviews, and provide translation and proofreading through the university’s internal translation and interpreting center."
+      "Previously worked as an Adjunct Professor teaching Cross-Cultural Communication for Translators. Support university open days, admissions interviews, and university outreach, while providing translation and proofreading through the university’s ITC (Interpreting and Translation Center)."
   },
   {
     role: "Program Associate (South Korea)",
     organization: "Beyond Classrooms",
     location: "South Korea",
-    period: "Contract",
+    period: "2025 - Current",
     summary:
-      "Guide student groups through experiential learning programs that connect classroom subjects with the environment and local communities. In Jeju, I supported a conservation-focused program helping future leaders better understand the environment. In Seoul and Gangwon-do, I guided a program exploring sports science and mathematics.",
+      "Guide higher education student groups through experiential learning programs that connect classroom subjects with real-life case studies to develop the leaders of the future. In Jeju, I supported a conservation-focused program helping future leaders better understand the environment via interactions with Jeju University and the local haenyeo community. In Seoul and Gangwon-do, I guided a program exploring sports science and mathematics.",
     href: "https://www.beyondclassrooms.org/school-trips-to-south-korea-1"
   },
   {
     role: "Korean ↔ English Language Specialist",
     organization: "Independent",
-    location: "Seoul, South Korea",
     period: "2022 — Current",
     summary:
       "Translate, edit, and proofread professional, academic, and public-sector materials for organizations including POSTECH, the Ministry of Unification, APEC, and Seoul National University.",
@@ -58,11 +58,10 @@ export default function WorkPage() {
             <article
               key={item.role}
               className="grid gap-2 border-t border-paragraph/15 py-6 sm:grid-cols-[minmax(150px,0.28fr)_1fr] sm:gap-8">
-              <p className="pt-1 text-sm text-paragraph/70">
-                {item.period}
-                <span className="mx-2">·</span>
-                {item.location}
-              </p>
+              <div className="pt-1 text-sm text-paragraph/70">
+                <p className="pt-1 text-sm text-paragraph/70">{item.period}</p>
+                <p className="pt-1 text-sm text-paragraph/70">{item.location}</p>
+              </div>
               <div>
                 <h3 className="text-lg font-semibold text-headline">{item.role}</h3>
                 <p className="mt-0.5 font-medium text-link">{item.organization}</p>
@@ -82,30 +81,39 @@ export default function WorkPage() {
 
       <section aria-labelledby="focus-heading" className="mb-12 border-t border-paragraph/15 pt-7">
         <h2 id="focus-heading" className="mb-4 font-display text-2xl font-semibold text-headline">
-          Areas of focus
+          Area of Focus
         </h2>
-        <ul className="grid gap-3 text-paragraph sm:grid-cols-2">
-          <li>Full-stack software and product engineering</li>
-          <li>Applied AI and internal workflow tools</li>
-          <li>Korean ↔ English translation and localization</li>
-          <li>Editing, proofreading, and university teaching</li>
+        <ul className="divide-y divide-paragraph/10">
+          <li className="flex items-center gap-4 py-4 text-paragraph">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-link/10 text-link">
+              <IconBrain size={20} stroke={1.8} aria-hidden="true" />
+            </span>
+            <span>Fullstack software engineer, AI-first and future-forward</span>
+          </li>
+          <li className="flex items-center gap-4 py-4 text-paragraph">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-link/10 text-link">
+              <IconSchool size={20} stroke={1.8} aria-hidden="true" />
+            </span>
+            <span>Higher education, experiential learning, and international and cultural relations</span>
+          </li>
+          <li className="flex items-center gap-4 py-4 text-paragraph">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-link/10 text-link">
+              <IconLanguage size={20} stroke={1.8} aria-hidden="true" />
+            </span>
+            <span>Korean ↔ English translating, proofreading and editing</span>
+          </li>
         </ul>
       </section>
 
-      <section aria-labelledby="selected-work-heading" className="border-t border-paragraph/15 pt-7">
-        <h2 id="selected-work-heading" className="mb-3 font-display text-2xl font-semibold text-headline">
-          Selected work
+      <section aria-labelledby="get-in-touch-heading" className="border-t border-paragraph/15 pt-7">
+        <h2 id="get-in-touch-heading" className="mb-3 font-display text-2xl font-semibold text-headline">
+          Get in Touch
         </h2>
         <p className="max-w-2xl leading-7 text-paragraph">
-          Explore a selection of software projects and case studies on the{" "}
-          <Link href="/dev" className="font-semibold text-link underline-offset-4 hover:underline">
-            projects page
+          Have a project in mind or want to collaborate?{" "}
+          <Link href="/contact" className="font-semibold text-link underline-offset-4 hover:underline">
+            I&apos;d love to hear from you.
           </Link>
-          , or see more detail about my{" "}
-          <Link href="/language-services" className="font-semibold text-link underline-offset-4 hover:underline">
-            language services
-          </Link>
-          .
         </p>
       </section>
     </main>

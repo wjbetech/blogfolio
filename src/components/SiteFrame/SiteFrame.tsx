@@ -1,11 +1,12 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import GithubIcon from "@/components/Icons/GitHubIcon";
 import TrackedLink from "@/components/Analytics/TrackedLink";
+import HamburgerIcon from "@/components/Icons/HamburgerIcon";
 import ThemeAside from "@/components/ThemeSelector/ThemeAside/ThemeAside";
 import styles from "./SiteFrame.module.css";
 
@@ -19,10 +20,94 @@ const pages = [
 
 export default function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const navigationToggleRef = useRef<HTMLButtonElement>(null);
+  const navigationCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!navigationOpen) return;
+
+    const toggle = navigationToggleRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    navigationCloseRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setNavigationOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = document.querySelectorAll<HTMLElement>(
+        "#site-navigation-drawer a[href], #site-navigation-drawer button:not([disabled])"
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        last.focus();
+        event.preventDefault();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        first.focus();
+        event.preventDefault();
+      }
+    };
+
+    const media = window.matchMedia("(max-width: 767px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (!event.matches) setNavigationOpen(false);
+    };
+    media.addEventListener("change", closeOnDesktop);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      media.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("keydown", handleKeyDown);
+      toggle?.focus();
+    };
+  }, [navigationOpen]);
+
   return <>
     <ThemeAside className={styles.paletteRail} />
+    <button
+      ref={navigationToggleRef}
+      type="button"
+      aria-label={navigationOpen ? "Close site navigation" : "Open site navigation"}
+      aria-expanded={navigationOpen}
+      aria-controls="site-navigation-drawer"
+      className={styles.navigationToggle}
+      style={{ visibility: navigationOpen ? "hidden" : undefined }}
+      onClick={() => setNavigationOpen(v => !v)}
+    >
+      <HamburgerIcon open={navigationOpen} />
+    </button>
+    {navigationOpen && <button
+      type="button"
+      tabIndex={-1}
+      aria-label="Close site navigation"
+      className={styles.backdrop}
+      onClick={() => setNavigationOpen(false)}
+    />}
     <div className={styles.frame}>
-      <aside className={styles.sidebar} aria-label="Profile and navigation">
+      <aside
+        id="site-navigation-drawer"
+        className={styles.sidebar}
+        aria-label="Profile and navigation"
+        role={navigationOpen ? "dialog" : undefined}
+        aria-modal={navigationOpen || undefined}
+        data-open={navigationOpen}
+      >
+        <button
+          ref={navigationCloseRef}
+          type="button"
+          aria-label="Close site navigation"
+          className={styles.drawerClose}
+          onClick={() => setNavigationOpen(false)}
+        >
+          <HamburgerIcon open />
+        </button>
         <div className={styles.profile}>
           <Link href="/" aria-label="William East, home" className={styles.avatar}>
             <Image src="/images/assets/profile-portrait.png" alt="William East" fill priority sizes="(max-width: 767px) 72px, 96px" className="object-cover object-[50%_38%]" />
@@ -35,7 +120,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         <nav className={styles.navigation} aria-label="Primary navigation">
           {pages.map(page => {
             const active = page.href === "/work" ? pathname === "/work" || pathname === "/" : pathname === page.href || pathname.startsWith(`${page.href}/`);
-            return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined}>
+            return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
               {page.label}
             </Link>;
           })}

@@ -41,13 +41,14 @@ export async function GET() {
   const itemsXml = publishedPosts.map(createItemXml).join("\n");
 
   const body = `${xmlHeader}
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Blogfolio RSS Feed</title>
+    <title>William East — Blog</title>
     <link>${SITE_URL}/blog</link>
-    <description>Latest posts from Blogfolio</description>
+    <description>Writing on software engineering, language, and life in Korea by William East.</description>
     <language>en-us</language>
     <lastBuildDate>${formatRssDate(lastBuildDateSource)}</lastBuildDate>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     ${itemsXml}
   </channel>
 </rss>`;

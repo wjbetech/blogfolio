@@ -1,4 +1,4 @@
-import { fort } from "./Stronghold";
+import { temple } from "./Temple";
 
 type Paint = CanvasRenderingContext2D;
 
@@ -69,9 +69,9 @@ export function createFlags(width: number, horizon: number, unit: number, red: s
     ctx.restore();
 
     for (const side of [-1, 1]) {
-      const x = width * fort.position + side * fort.pole * unit;
+      const x = width * temple.position + side * temple.pole * unit;
       ctx.save();
-      ctx.translate(x, horizon + (fort.base + fort.flag) * unit);
+      ctx.translate(x, horizon + (temple.base + temple.flag) * unit);
       ctx.scale(side * unit, unit);
       for (let i = 0; i < 34; i++) {
         const u = i / 34;

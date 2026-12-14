@@ -10,6 +10,10 @@
       {
         "category": "Feature",
         "description": "Redesigned the homepage with a theme-aware animated landscape, seasonal details, responsive navigation, and improved hero text contrast."
+      },
+      {
+        "category": "Improvement",
+        "description": "Replaced the fantasy fortress with a detailed Korean mountain temple, refined its stairs and theme-aware animated arrows, and polished homepage card and writing links."
       }
     ]
   },

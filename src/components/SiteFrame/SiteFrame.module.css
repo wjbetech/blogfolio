@@ -10,6 +10,10 @@
 .navigation { display: flex; flex-direction: column; gap: 23px; margin-top: 96px; }
 .navigation a { position: relative; display: flex; align-items: center; gap: 12px; font-family: var(--font-serif), sans-serif; font-size: 15px; font-weight: 700; color: var(--headline); }
 .navigation a:hover { color: var(--link); }
+.exchangeArrow { display:inline-flex; width:19px; color:var(--accent-100); vertical-align:middle; }
+.exchangeArrow svg { width:100%; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion:no-preference) { .navigation a:hover .exchangeArrow svg { animation: exchange .7s ease-in-out; } }
+@keyframes exchange { 50% { transform:rotate(12deg) scale(1.12); } }
 .navigation a[aria-current="page"] { color: var(--link); }
 .github { margin-top: auto; padding: 40px 4px 16px; color: var(--headline); }
 .github:hover { color: var(--accent-200); }

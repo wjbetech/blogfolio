@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
 import { breeze, createFlags, createWeather } from "./LandscapeDetails";
-import { fort, paintStronghold } from "./Stronghold";
+import { temple, paintTemple } from "./Temple";
 import styles from "./StudioHomepage.module.css";
 
 type Paint = CanvasRenderingContext2D;
@@ -241,8 +241,8 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
   city.fillRect(0, 0, w, h);
   city.restore();
 
-  city.translate(span * fort.position, fort.base);
-  paintStronghold(city, colors, h / unit);
+  city.translate(span * temple.position, temple.base);
+  paintTemple(city, colors, h / unit);
   city.restore();
   const flags = createFlags(w, horizon, unit, mix("#b83625", gold, 72));
   const openings = new Path2D();
@@ -267,10 +267,10 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
   };
 }
 
-function createMotion(w: number, h: number, colors: Palette, details: ReturnType<typeof paintHorizon>) {
+function createGrass(w: number, h: number, colors: Palette) {
   const random = randomSource();
   const mobile = w < 768;
-  const weather = createWeather(w, h, colors.ink);
+
   // Dark themes use pale headline ink. Anchor the meadow in shadow instead.
   const { dark, mist, ink, jade, violet } = colors;
   const roots = dark ? mix(mist, "#080d19", 38) : mix(ink, "#10172b", 78);
@@ -288,14 +288,8 @@ function createMotion(w: number, h: number, colors: Palette, details: ReturnType
       lean: random() * .45 - .18,
     };
   });
-  return (ctx: Paint, time: number, dy: number) => {
+  return (ctx: Paint, time: number) => {
     ctx.clearRect(0, 0, w, h);
-    ctx.save();
-    // Align the flags with their poles on the slower skyline layer.
-    ctx.translate(0, dy);
-    details(ctx, time);
-    ctx.restore();
-    weather(ctx, time);
     ctx.save();
     for (let layer = 0; layer < 3; layer++) {
       const grass = ctx.createLinearGradient(0, h * (mobile ? .72 : .56), 0, h * .89);
@@ -359,6 +353,7 @@ export default function HeroLandscape() {
   const clouds = useRef<HTMLDivElement>(null);
   const horizon = useRef<HTMLCanvasElement>(null);
   const skyline = useRef<HTMLCanvasElement>(null);
+  const effects = useRef<HTMLCanvasElement>(null);
   const wind = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
   const motion = useRef({ time: 0, scroll: 0 });
@@ -366,33 +361,33 @@ export default function HeroLandscape() {
   useEffect(() => {
     const back = horizon.current;
     const middle = skyline.current;
+    const overlay = effects.current;
     const front = wind.current;
-    if (!back || !middle || !front || typeof ResizeObserver === "undefined") return;
+    if (!overlay || !back || !middle || !front || typeof ResizeObserver === "undefined") return;
     const sky = back.getContext("2d");
     const city = middle.getContext("2d");
+    const air = overlay.getContext("2d");
     const field = front.getContext("2d");
-    if (!sky || !city || !field) return;
+    if (!air || !sky || !city || !field) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const state = motion.current;
     let visible = false, frame = 0, last = 0, lastMotion = 0;
     let height = 0;
-    let paint: ReturnType<typeof createMotion> | undefined;
-    let flagY = 0;
+    let paint: ((moving: boolean) => void) | undefined;
 
     // Distant scenery lags behind the page.
     const layers = [
       { canvas: back, lag: .09 },
       { canvas: middle, lag: .05 },
+      { canvas: overlay, lag: .05 },
       { canvas: front, lag: .012 },
     ];
-    function draw() {
+    function draw(moving = false) {
       if (!field || !paint) return;
       if (clouds.current) clouds.current.style.transform = "translateX(" + ((state.time / 125) % 1 * 50 - 50) + "%)";
-      paint(field, state.time, flagY);
+      paint(moving);
     }
     function positionLayers() {
-      const [, cityLayer, grassLayer] = layers;
-      flagY = state.scroll * (cityLayer.lag - grassLayer.lag);
       for (const { canvas, lag } of layers) {
         canvas.style.transform = "translateY(" + state.scroll * lag + "px)";
       }
@@ -401,12 +396,15 @@ export default function HeroLandscape() {
       const dt = Math.min(now - last, 60);
       const follow = 1 - Math.exp(-Math.min(60, now - lastMotion) / 150);
       lastMotion = now;
-      state.scroll += (Math.min(height, Math.max(0, window.scrollY)) - state.scroll) * follow;
-      positionLayers();
+      const delta = Math.min(height, Math.max(0, window.scrollY)) - state.scroll;
+      if (delta) {
+        state.scroll += Math.abs(delta) < .1 ? delta : delta * follow;
+        positionLayers();
+      }
       if (dt >= 32) {
         last = now;
         state.time += dt / 1000;
-        draw();
+        draw(Math.abs(delta) > 32);
       }
       frame = requestAnimationFrame(tick);
     }
@@ -420,7 +418,7 @@ export default function HeroLandscape() {
       if (visible && !reduced.matches && !paused) frame = requestAnimationFrame(tick);
     }
     function refresh() {
-      if (!back || !middle || !front || !sky || !city || !field) return;
+      if (!overlay || !back || !middle || !front || !air || !sky || !city || !field) return;
       const style = getComputedStyle(document.documentElement);
       const token = (name: string) => style.getPropertyValue("--" + name).trim();
       const mist = token("bg-100");
@@ -434,21 +432,39 @@ export default function HeroLandscape() {
       const ratio = Math.min(devicePixelRatio, 1.5);
       for (const { canvas } of layers) {
         canvas.width = w * ratio;
-        canvas.height = h * ratio;
+        canvas.height = h * ratio * (canvas === front ? .6 : 1);
       }
       sky.scale(ratio, ratio);
       city.scale(ratio, ratio);
+      air.scale(ratio, ratio);
       field.scale(ratio, ratio);
+      field.translate(0, -h * .4);
       const details = paintHorizon(sky, city, w, h, colors);
-      paint = createMotion(w, h, colors, details);
+      const weather = createWeather(w, h, colors.ink);
+      const grass = createGrass(w, h, colors);
+      let grassTime = state.time;
+      paint = (moving) => {
+        air.clearRect(0, 0, w, h);
+        details(air, state.time);
+        weather(air, state.time);
+        // Reuse the meadow during fast scrolls, then resume without a wind jump.
+        if (!moving) {
+          grassTime += Math.min(.06, state.time - grassTime);
+          grass(field, grassTime);
+        }
+      };
       draw();
     }
     const size = new ResizeObserver(refresh);
     const theme = new MutationObserver(refresh);
     const viewport = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && !paused && !reduced.matches) {
+        state.scroll = Math.min(height, Math.max(0, window.scrollY));
+        positionLayers();
+      }
       play();
-    });
+    }, { rootMargin: "120px 0px" });
     size.observe(back);
     viewport.observe(back);
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -467,7 +483,8 @@ export default function HeroLandscape() {
       <div className={styles.clouds} ref={clouds} />
       <canvas ref={horizon} />
       <canvas ref={skyline} />
-      <canvas ref={wind} />
+      <canvas ref={effects} />
+      <canvas ref={wind} style={{ top: "40%", height: "60%" }} />
     </div>
     <button className={styles.pause} type="button" aria-label={paused ? "Play animation" : "Pause animation"} onClick={() => setPaused(!paused)}>
       {paused ? <IconPlayerPlay size={16}/> : <IconPlayerPause size={16}/>}

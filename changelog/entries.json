@@ -6,6 +6,10 @@
       {
         "category": "Improvement",
         "description": "Refined the Work and Contact pages, added responsive side-rail navigation, updated the browser icon, and tightened feed and navigation behavior."
+      },
+      {
+        "category": "Feature",
+        "description": "Redesigned the homepage with a theme-aware animated landscape, seasonal details, responsive navigation, and improved hero text contrast."
       }
     ]
   },

@@ -70,14 +70,14 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
   }, [navigationOpen]);
 
   return <>
-    <ThemeAside className={styles.paletteRail} />
+    <ThemeAside className={pathname === "/" ? styles.homePalette : styles.paletteRail} />
     <button
       ref={navigationToggleRef}
       type="button"
       aria-label={navigationOpen ? "Close site navigation" : "Open site navigation"}
       aria-expanded={navigationOpen}
       aria-controls="site-navigation-drawer"
-      className={styles.navigationToggle}
+      className={styles.navigationToggle} data-home={pathname === "/"}
       style={{ visibility: navigationOpen ? "hidden" : undefined }}
       onClick={() => setNavigationOpen(v => !v)}
     >
@@ -90,7 +90,8 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
       className={styles.backdrop}
       onClick={() => setNavigationOpen(false)}
     />}
-    <div className={styles.frame}>
+    <div className={styles.frame} data-home={pathname === "/"}>
+      {pathname === "/" && <Link href="/" className={styles.mobileBrand}>William East</Link>}
       <aside
         id="site-navigation-drawer"
         className={styles.sidebar}

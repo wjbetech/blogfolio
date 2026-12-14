@@ -51,3 +51,41 @@
 @media (prefers-reduced-motion: reduce) {
   .sidebar { transition: none; }
 }
+
+.mobileBrand { display:none }
+.frame[data-home="true"] {
+  display:block;
+  max-width:none; overflow-x:clip;
+  padding:0 max(22px,5vw,calc((100% - 1176px)/2)) 48px;
+}
+.frame[data-home="true"] .content { max-width:none }
+.homePalette {
+  position:absolute;
+  right:max(5vw, calc((100% - 1176px)/2));
+  top:calc(24px + var(--theme-drawer-height, 0px));
+  z-index:80;
+}
+@media (min-width:768px) {
+  .frame[data-home="true"] .sidebar {
+    position:static;
+    width:auto;
+    height:88px;
+    flex-direction:row;
+    align-items:center;
+    padding-right:58px;
+    overflow:visible;
+    border-bottom:1px solid color-mix(in srgb,var(--paragraph) 22%,transparent);
+  }
+  .frame[data-home="true"] .profile { width:auto; display:flex; align-items:center; gap:12px }
+  .frame[data-home="true"] .profile > div { padding:0 }
+  .frame[data-home="true"] .bio { display:none }
+  .frame[data-home="true"] .avatar { width:40px; height:40px; margin:0 }
+  .frame[data-home="true"] .navigation { margin:0 0 0 auto; flex-direction:row; gap:clamp(14px,2.6vw,40px) }
+  .frame[data-home="true"] .navigation a { font-family:var(--font-sans); font-weight:500; font-size:14px }
+  .frame[data-home="true"] .github { padding:0; margin:0 0 0 3vw; display:flex }
+}
+@media(max-width:767px) {
+  .mobileBrand { display:flex; align-items:center; justify-content:center; height:68px; font:700 19px var(--font-display-family); color:var(--headline) }
+  .homePalette { top:calc(14px + var(--theme-drawer-height, 0px)); right:16px }
+}
+.navigationToggle[data-home="true"] { position:absolute; top:calc(12px + var(--theme-drawer-height, 0px)) }

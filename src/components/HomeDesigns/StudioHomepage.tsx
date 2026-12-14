@@ -1,16 +1,17 @@
+import HeroLandscape from "./HeroLandscape";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogCardData, ProjectCardData } from "@/lib/homeCards";
 import styles from "./StudioHomepage.module.css";
 
-function ProjectImage({ project, priority = false, featured = false }: { project: ProjectCardData; priority?: boolean; featured?: boolean }) {
+function ProjectImage({ project, priority = false }: { project: ProjectCardData; priority?: boolean }) {
   return (
     <Image
       src={project.image || "/images/assets/placeholder.png"}
       alt=""
       fill
       priority={priority}
-      sizes={featured ? "(max-width: 767px) 92vw, (max-width: 1200px) 72vw, 880px" : "(max-width: 767px) 44vw, (max-width: 1200px) 34vw, 280px"}
+      sizes="(max-width: 767px) 44vw, 355px"
       className="object-cover"
     />
   );
@@ -31,52 +32,76 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
   return (
     <div className={styles.body}>
       <section className={styles.introduction} aria-labelledby="home-introduction">
-        <h1 id="home-introduction"><span>AI Engineer.</span><span>Korean ↔ English Services.</span></h1>
-        <p className={styles.lede}>Currently working as an <strong>AI Engineer</strong> at a fast-paced startup based in <strong>Gangnam, Seoul</strong>.</p>
-        <p className={styles.context}>Alongside engineering, I teach at <strong>Seoul University of Foreign Studies</strong> and support Korean ↔ English editing, translation, and proofreading. I also enjoy heavy metal and guitar, baking, working out, and retro gaming.</p>
+        <HeroLandscape />
+        <div className={styles.copy}>
+          <h1 id="home-introduction">AI Engineer.<br/><span>Web Developer.</span></h1>
+          <p>I build web applications and write about how they work. I also teach at Seoul University of Foreign Studies and offer <Link href="/language-services">Korean ↔ English language services</Link>.</p>
+          <Link className={styles.contact} href="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
+        </div>
       </section>
 
-      {selectedProjects.length > 0 && <section className={styles.featured} aria-labelledby="projects-heading">
-        <div className={styles.sectionHeading}>
-          <h2 className={styles.sectionLabel} id="projects-heading">Projects</h2>
-          <Link href="/dev">View all <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className={styles.projectGrid}>
-          {selectedProjects.map((project, index) => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
-            <div className={styles.projectTileImage}>
-              <ProjectImage project={project} priority={index === 0} featured={index === 0} />
-              <div className={styles.imageCaption}>
-                <div>
-                  <h3>{project.slug === "wordweb" ? "wordweb." : project.title}</h3>
-                  <p>{projectSubtitles[project.slug] ?? "Selected project"}</p>
-                </div>
-                <span aria-hidden="true">↗</span>
+      <div className={styles.columns}>
+        <section aria-labelledby="recent-writing">
+          <div className={styles.sectionHeading}>
+            <h2 id="recent-writing">Recent writing</h2>
+            <Link href="/rss.xml">RSS <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div>
+            {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
+              <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
+              <div>
+                <h3><Link href={`/blog/${post.slug}`}>{post.title}<span aria-hidden="true">↗</span></Link></h3>
+                <p className={styles.postBlurb}>{post.homeBlurb}</p>
               </div>
+            </article>)}
+            <div className={styles.morePosts}>
+              <Link href="/blog">View more articles <span aria-hidden="true">↗</span></Link>
             </div>
-          </Link>)}
-        </div>
-      </section>}
+          </div>
+        </section>
 
-      <section className={styles.blogs} aria-labelledby="recent-writing">
-        <div className={styles.sectionHeading}>
-          <h2 id="recent-writing">Writings</h2>
-        </div>
-        <div className={styles.posts}>
-          {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
-            <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
-            <div className={styles.postContent}>
-              <h3><Link href={`/blog/${post.slug}`}>{post.title}<span aria-hidden="true">↗</span></Link></h3>
-              <p className={styles.postBlurb}>{post.homeBlurb}</p>
-            </div>
-          </article>)}
-        </div>
-        <div className={styles.morePosts}>
-          <Link href="/blog">View more articles <span aria-hidden="true">↗</span></Link>
-        </div>
-      </section>
+        {selectedProjects.length > 0 && <section className={styles.featured} aria-labelledby="projects-heading">
+          <div className={styles.sectionHeading}>
+            <h2 id="projects-heading">Projects</h2>
+            <Link href="/dev">View all <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div>
+            {selectedProjects.map((project, index) => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
+              <div className={styles.projectTileImage}>
+                <ProjectImage project={project} priority={index === 0} />
+              </div>
+              <div className={styles.imageCaption}>
+                  <div>
+                    <h3>{project.slug === "wordweb" ? "wordweb." : project.title}</h3>
+                    <p>{projectSubtitles[project.slug] ?? "Selected project"}</p>
+                  </div>
+                  <span aria-hidden="true">↗</span>
+                </div>
+            </Link>)}
+          </div>
+        </section>}
+
+      </div>
 
       <footer className={styles.footer}>
-        <div><Link href="/contact">Get in touch</Link><Link href="/rss.xml">RSS</Link></div>
+        <h2><Link href="/contact">Work with me <span aria-hidden="true">↗</span></Link></h2>
+        <nav aria-label="Explore more">
+          <div>
+            <h3>Development</h3>
+            <Link href="/work">Work experience</Link>
+            <Link href="/dev">All projects</Link>
+            <Link href="/blog">Writing archive</Link>
+          </div>
+          <div>
+            <h3>Language services</h3>
+            <Link href="/language-services">Korean ↔ English</Link>
+            <Link href="/contact">Discuss a project</Link>
+          </div>
+        </nav>
+        <div className={styles.signature}>
+          <Link href="/">William East</Link>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
       </footer>
     </div>
   );

@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-14",
+    "version": "1.25.0",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Refined the Work and Contact pages, added responsive side-rail navigation, updated the browser icon, and tightened feed and navigation behavior."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "version": "1.24.0",
+    "changes": [
+      {
+        "category": "Feature",
+        "description": "Added a CV-style Work page with professional experience, moved site navigation to Work, and refined shared page spacing and project headings."
+      }
+    ]
+  },
+  {
     "date": "2026-11-04",
     "version": "1.23.2",
     "changes": [

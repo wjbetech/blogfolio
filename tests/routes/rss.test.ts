@@ -25,12 +25,25 @@ jest.mock("contentlayer/generated", () => ({
 }));
 
 describe("rss.xml route", () => {
+  it("includes descriptive channel metadata and a self-discovery link", async () => {
+    const response = await GET();
+    const body = await response.text();
+
+    expect(response.headers.get("content-type")).toContain("application/rss+xml");
+    expect(body).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
+    expect(body).toContain("<title>William East — Blog</title>");
+    expect(body).toContain("<link>https://wjbeast.com/blog</link>");
+    expect(body).toContain('<atom:link href="https://wjbeast.com/rss.xml" rel="self" type="application/rss+xml" />');
+  });
+
   it("includes published posts", async () => {
     const response = await GET();
     const body = await response.text();
 
     expect(body).toContain("/blog/published-post");
     expect(body).toContain("Published Post");
+    expect(body).toContain("<description>Visible</description>");
+    expect(body).toContain("<pubDate>Thu, 01 Jan 2026 00:00:00 GMT</pubDate>");
   });
 
   it("excludes draft posts", async () => {

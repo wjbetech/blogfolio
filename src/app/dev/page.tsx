@@ -8,7 +8,6 @@ import { getChangelogSlice } from "@/lib/changelog/entryParser";
 import TrackedLink from "@/components/Analytics/TrackedLink";
 import ChangelogList from "@/components/Changelog/ChangelogList";
 import { allProjects } from "contentlayer/generated";
-import CurrentRoleCard from "./CurrentRoleCard";
 import Image from "next/image";
 import styles from "./ProjectList.module.css";
 import { shouldShowLiveDemo } from "@/lib/projectLinks";
@@ -42,7 +41,7 @@ export default function DevPage() {
       {/* JSON-LD (application/ld+json) is data, not executable script — no CSP nonce needed. */}
       <NonceJsonLd html={serializeJsonLd(devProjectsJsonLd)} />
 
-      <CurrentRoleCard />
+      <h1 className="mb-8 text-[22px] font-semibold text-headline">Projects</h1>
       <section aria-label="Selected projects" className={styles.projects}>
         {publishedProjects.map((project) => {
           const image = getExistingProjectImages(project.images)[0] || "/images/assets/placeholder.png";

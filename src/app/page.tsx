@@ -11,12 +11,8 @@ export default function Page() {
 
   return (
     <div className="min-h-screen">
-      {/* JSON-LD is type="application/ld+json" (not executable JS) so it does not
-          require a CSP nonce and omitting it avoids a false hydration mismatch
-          where the browser hides nonce attribute values after parsing. */}
       <NonceJsonLd html={serializeJsonLd(personJsonLd)} />
       <NonceJsonLd html={serializeJsonLd(webSiteJsonLd)} />
-
       <StudioHomepage posts={blogCards} projects={projectCards} />
     </div>
   );

@@ -108,7 +108,7 @@ export const generateDevProjectMetadata = (project: Project): Metadata => {
 
 export const createDevMetadata = (): Metadata =>
   buildMetadata({
-    title: "Dev Portfolio | BlogFolio",
+      title: "Projects | BlogFolio",
     description: "My projects - apps and software I built for friends, coworkers, or myself.",
     path: "/dev"
   });

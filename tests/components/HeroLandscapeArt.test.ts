@@ -1,11 +1,12 @@
 import { createFlags, createWeather, breeze } from "@/components/HomeDesigns/LandscapeDetails";
-import { paintStronghold } from "@/components/HomeDesigns/Stronghold";
+import { paintTemple } from "@/components/HomeDesigns/Temple";
 
 function canvasContext() {
   const calls = new Map<string, jest.Mock>();
   const gradient = { addColorStop: jest.fn() };
   const context = new Proxy({
     getTransform: () => ({ a: 1 }),
+    createRadialGradient: () => gradient,
     createLinearGradient: () => gradient,
   } as Record<string, unknown>, {
     get(target, property: string) {
@@ -27,10 +28,10 @@ afterAll(() => {
   Reflect.deleteProperty(globalThis, "Path2D");
 });
 
-it("paints the fortress with the selected theme colors", () => {
+it("paints the temple with the selected theme colors", () => {
   const { context, calls } = canvasContext();
 
-  expect(() => paintStronghold(context, {
+  expect(() => paintTemple(context, {
     ink: "#eee", mist: "#222", gold: "#f90", violet: "#89f",
   }, 240)).not.toThrow();
   expect(calls.get("fillRect")).toHaveBeenCalled();
@@ -41,9 +42,11 @@ it("draws the waving Korean flag and seasonal weather", () => {
   const { context, calls } = canvasContext();
   const flags = createFlags(960, 280, 1, "#c33");
   flags(context, 2.5);
-  createWeather(960, 540, "#eee")(context, 3.5);
+  const weather = createWeather(960, 540, "#eee");
+  for (const time of [0, 30, 60, 90]) weather(context, time);
 
   expect(Number.isFinite(breeze(120, 2.5))).toBe(true);
   expect(calls.get("drawImage")).toHaveBeenCalled();
   expect(calls.get("ellipse")).toHaveBeenCalled();
+  expect(calls.get("stroke")).toHaveBeenCalled();
 });

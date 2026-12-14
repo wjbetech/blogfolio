@@ -22,9 +22,7 @@
 .scene:has([data-dark]) ~ .copy p {
   color:color-mix(in srgb,var(--paragraph) 58%,white);
 }
-@media (min-width:768px) and (max-width:1050px) {
-  .scene:has([data-dark]) ~ .copy p { max-width:min(44ch, 40vw) }
-}
+
 .scene {
   position:absolute;
   inset:0 auto 0 50%;
@@ -60,7 +58,8 @@
   margin:24px 0;
 }
 .body h1 span,.copy p a { color:var(--link) }
-.copy p { font-size:clamp(16px,1.32vw,18px); max-width:44ch; line-height:1.65; text-wrap:balance }
+.copy p { font-size:clamp(16px,1.32vw,18px); max-width:38ch; line-height:1.65; text-wrap:balance }
+@media (min-width:768px) { .copy p { max-width:min(38ch,40vw) } }
 .copy p a { text-decoration:underline; text-underline-offset:4px }
 .contact {
   display:inline-flex;
@@ -88,6 +87,7 @@
 .sectionHeading a,.morePosts a { font-size:16px; font-weight:600; color:var(--link) }
 .post { padding:34px 0; border-bottom:var(--rule) }
 .post:first-child { padding-top:0 }
+.post:last-of-type { border-bottom:0 }
 .post h3 { margin:12px 0; font-size:clamp(24px,2.4vw,36px); line-height:1.18 }
 .post h3 span { margin-left:10px; font-size:.7em; color:var(--link) }
 .postBlurb { line-height:1.65; max-width:60ch; font-size:17px }
@@ -98,10 +98,11 @@
 .imageCaption h3 { font-size:24px }
 .imageCaption p { font-size:15px; margin-top:4px }
 .imageCaption span { font-size:20px; color:var(--link) }
-.columns a:hover,.projectCard:hover h3 { color:var(--link); text-decoration:underline; text-underline-offset:4px }
+.columns a:hover,.projectCard:hover h3 { color:var(--link) }
+.columns a:not(.projectCard):hover { text-decoration:underline; text-underline-offset:4px }
 @media(prefers-reduced-motion:no-preference) {
   .body a span,.projectTileImage img { display:inline-block; transition:transform .4s cubic-bezier(.2,.7,.2,1) }
-  .body a:hover span { transform:translate(3px,-3px) }
+  .body a:hover span { transform:translate(2px,-1.5px) }
   .projectCard:hover img { transform:scale(1.1) }
   @supports(animation-timeline:view()) {
     .copy h1,.sectionHeading h2,.post,.projectCard,.projectTileImage {
@@ -178,4 +179,14 @@
     radial-gradient(ellipse 8% 7% at 80% 53%,var(--vapor),transparent);
   background-size:50% 100%;
   opacity:.52;
+}
+
+.arrow { display:inline-block; width:1.6em; vertical-align:-.24em }
+.arrow svg { display:block; width:100%; overflow:visible }
+@media (prefers-reduced-motion:no-preference) {
+  .body a:is(:hover,:focus-visible) .arrow path { animation:curl .58s ease-out }
+}
+@keyframes curl {
+  from { stroke-dasharray:90; stroke-dashoffset:90 }
+  to { stroke-dasharray:90; stroke-dashoffset:0 }
 }

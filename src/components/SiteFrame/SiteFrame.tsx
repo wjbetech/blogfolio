@@ -14,7 +14,7 @@ const pages = [
   { href: "/work", label: "Work" },
   { href: "/dev", label: "Projects" },
   { href: "/blog", label: "Writing" },
-  { href: "/language-services", label: "KR ↔ EN" },
+  { href: "/language-services", label: "KR EN", exchange: true },
   { href: "/contact", label: "Contact" }
 ];
 
@@ -122,7 +122,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
           {pages.map(page => {
             const active = page.href === "/work" ? pathname === "/work" || pathname === "/" : pathname === page.href || pathname.startsWith(`${page.href}/`);
             return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
-              {page.label}
+              {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><svg viewBox="0 0 36 26" fill="none"><path d="M3 9 C8 2 24 2 30 9 M26 5 L30 9 L25 12 M33 17 C27 24 12 24 6 17 M10 21 L6 17 L11 14" /></svg></span> EN</> : page.label}
             </Link>;
           })}
         </nav>

@@ -10,7 +10,7 @@ export default function ContactForm() {
   const [emailTouched, setEmailTouched] = useState(false);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const remainingMessageCharacters = 500 - formData.message.length;
+  const messageLimit = 500;
   const isValid = {
     name: formData.name.trim().length > 0,
     email: emailRegex.test(formData.email),
@@ -52,8 +52,8 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div className="rounded-lg bg-bg-200 border border-accent-100/20 p-8 text-center space-y-4">
-        <h2 className="text-2xl font-semibold font-serif text-headline">Message Sent!</h2>
-        <p className="text-paragraph">Thanks for reaching out. I&apos;ll get back to you as soon as I can.</p>
+        <h2 className="text-2xl font-semibold font-serif text-headline">Message sent</h2>
+        <p className="text-paragraph">Thanks for writing. I’ll be in touch soon.</p>
         <button
           onClick={() => setStatus("idle")}
           className="bg-button text-buttonText font-semibold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity cursor-pointer">
@@ -64,7 +64,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 mt-6">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
       {/* Honeypot: hidden from humans, filled by bots. The API silently
           accepts these without sending email. */}
       <div className="hidden" aria-hidden="true">
@@ -90,8 +90,8 @@ export default function ContactForm() {
           required
           value={formData.name}
           onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-          className="w-full px-4 py-3 bg-bg-100 border border-paragraph/20 rounded-lg text-paragraph focus:outline-none focus:border-link focus:ring-2 focus:ring-link/30"
-          placeholder="Your name"
+          className="w-full px-4 py-2.5 bg-bg-200/40 border border-paragraph/30 rounded-lg text-paragraph focus:outline-none focus:border-link focus:ring-2 focus:ring-link/30"
+          autoComplete="name"
         />
       </div>
 
@@ -99,7 +99,6 @@ export default function ContactForm() {
         <label htmlFor="email" className="block text-sm font-medium text-headline mb-2">
           Email
         </label>
-        <p className="mb-2 text-sm text-paragraph/75">Your address is included with your message so I can reply.</p>
         <div className="relative">
           <input
             type="email"
@@ -112,8 +111,8 @@ export default function ContactForm() {
             onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
             onFocus={() => setEmailTouched(false)}
             onBlur={() => setEmailTouched(true)}
-            className="peer w-full pl-4 pr-10 py-3 bg-bg-100 border border-paragraph/20 rounded-lg text-paragraph focus:outline-none focus:border-link focus:ring-2 focus:ring-link/30"
-            placeholder="your@email.com"
+            className="peer w-full pl-4 pr-10 py-2.5 bg-bg-200/40 border border-paragraph/30 rounded-lg text-paragraph focus:outline-none focus:border-link focus:ring-2 focus:ring-link/30"
+            autoComplete="email"
           />
           {emailTouched &&
             formData.email.length > 0 &&
@@ -133,53 +132,47 @@ export default function ContactForm() {
         </div>
         {emailHasError && (
           <p id="email-error" className="mt-2 text-sm text-red-500">
-            Enter an email address in the format name@example.com.
+            Enter a valid email address.
           </p>
         )}
       </div>
 
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-headline mb-2">
-          Message
-        </label>
+      <div className="col-span-full">
+        <div className="mb-2 flex items-baseline justify-between">
+          <label htmlFor="message" className="text-sm font-medium text-headline">Message</label>
+          <span id="message-count" className="text-xs tabular-nums text-paragraph">
+            {formData.message.length} / {messageLimit}<span className="sr-only"> characters</span>
+          </span>
+        </div>
         <textarea
           id="message"
           name="message"
-          rows={6}
+          rows={4}
+          aria-describedby="message-count"
           required
-          maxLength={500}
+          maxLength={messageLimit}
           value={formData.message}
           onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-          className="w-full px-4 py-3 bg-bg-100 border border-paragraph/20 rounded-lg text-paragraph focus:outline-none focus:border-link focus:ring-2 focus:ring-link/30 resize-none"
-          placeholder="Hey! I wanted to know more about..."
+          className="block w-full resize-y rounded-lg border border-paragraph/30 bg-bg-200/40 px-4 py-2.5 text-paragraph focus:border-link focus:outline-none focus:ring-2 focus:ring-link/30 [@media(max-height:700px)]:h-24"
         />
-        <div className="mt-1.5 flex min-h-4 items-center justify-between gap-4 text-xs">
-          <p className="text-paragraph/70">A short note is fine (up to 500 characters).</p>
-          {remainingMessageCharacters <= 50 && (
-            <p
-              className={`shrink-0 text-right tabular-nums ${remainingMessageCharacters <= 20 ? "font-medium text-accent-200" : "text-paragraph/70"}`}>
-              {remainingMessageCharacters} characters left
-            </p>
-          )}
-        </div>
       </div>
 
       {status === "error" && (
-        <div className="rounded-lg bg-bg-200 border border-red-500/30 p-4 text-red-400 text-sm">{errorMessage}</div>
+        <div role="alert" className="col-span-full rounded-lg bg-bg-200 border border-red-500/30 p-4 text-red-400 text-sm">{errorMessage}</div>
       )}
 
       <button
         type="submit"
         disabled={status === "loading"}
-        className="group w-full bg-button text-buttonText font-semibold py-3 px-6 rounded-lg hover:opacity-90 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2.5">
+        className="group col-span-full justify-self-start bg-button text-buttonText font-semibold py-3 px-6 rounded-lg hover:opacity-90 transition-opacity duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2.5">
         {status === "loading" ? (
           <>
             <IconSend className="w-4 h-4 animate-pulse" stroke={2} />
-            Sending...
+            Sending…
           </>
         ) : (
           <>
-            Send Message
+            Send message
             <IconSend
               className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
               stroke={2}

@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-16",
+    "version": "1.25.2",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Gave the homepage landscape more room on phones, sharpened the skyline, and added wooded slopes and stone ledges around the temple."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "version": "1.25.1",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the site changelog from Projects to Home. Browse the latest 25 releases five at a time, or open the full history on GitHub."
+      },
+      {
+        "category": "Improvement",
+        "description": "Shortened the contact form and brought email and social links closer to the send button."
+      }
+    ]
+  },
+  {
     "date": "2026-12-14",
     "version": "1.25.0",
     "changes": [

@@ -10,13 +10,16 @@
 .navigation { display: flex; flex-direction: column; gap: 23px; margin-top: 96px; }
 .navigation a { position: relative; display: flex; align-items: center; gap: 12px; font-family: var(--font-serif), sans-serif; font-size: 15px; font-weight: 700; color: var(--headline); }
 .navigation a:hover { color: var(--link); }
-.exchangeArrow { display:inline-flex; width:19px; color:var(--accent-100); vertical-align:middle; }
+.exchangeArrow { display:inline-flex; width:24px; color:var(--accent-100); vertical-align:middle; }
 .exchangeArrow svg { width:100%; fill:none; stroke:currentColor; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
 @media (prefers-reduced-motion:no-preference) { .navigation a:hover .exchangeArrow svg { animation: exchange .7s ease-in-out; } }
 @keyframes exchange { 50% { transform:rotate(12deg) scale(1.12); } }
 .navigation a[aria-current="page"] { color: var(--link); }
 .github { margin-top: auto; padding: 40px 4px 16px; color: var(--headline); }
 .github:hover { color: var(--accent-200); }
+.socialLinks { margin-top:auto; }
+.github span, .mobileSocial { display:none; }
+.mobileGithub { display:none; }
 .paletteRail { position: fixed; top: calc(72px + var(--theme-drawer-offset, 0px)); right: max(56px, calc((100vw - 1600px) / 2 + 56px)); z-index: 80; display: flex; justify-content: center; width: var(--right-rail-width); }
 .theme-drawer-flow { width: 100%; }
 .content { position: relative; grid-column: 2; min-width: 0; width: 100%; max-width: 1000px; justify-self: center; }
@@ -47,6 +50,12 @@
   .navigation { flex-direction: column; gap: 8px; margin-top: 56px; width: 100%; }
   .navigation a { min-height: 44px; gap: 8px; font-size: 16px; }
   .github { display: inline-flex; margin-top: auto; padding: 24px 4px 8px; }
+  .socialLinks { display:flex; flex-wrap:wrap; gap:8px 16px; border-top:1px solid color-mix(in srgb,var(--paragraph) 20%,transparent); padding-top:12px; margin-top:auto; }
+  .socialLinks a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0; margin:0; color:var(--link); font-size:14px; }
+  .github span { display:inline; }
+  .desktopGithub { display:none; }
+  .mobileGithub { display:block; }
+  .socialLinks a:hover { text-decoration:underline; text-underline-offset:4px; }
   .content { padding: 0; }
 }
 @media (max-width: 480px) {
@@ -87,6 +96,7 @@
   .frame[data-home="true"] .navigation { margin:0 0 0 auto; flex-direction:row; gap:clamp(14px,2.6vw,40px) }
   .frame[data-home="true"] .navigation a { font-family:var(--font-sans); font-weight:500; font-size:14px }
   .frame[data-home="true"] .github { padding:0; margin:0 0 0 3vw; display:flex }
+  .frame[data-home="true"] .socialLinks { margin:0; }
 }
 @media(max-width:767px) {
   .mobileBrand { display:flex; align-items:center; justify-content:center; height:68px; font:700 19px var(--font-display-family); color:var(--headline) }

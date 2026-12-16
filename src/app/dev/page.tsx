@@ -4,9 +4,7 @@ import { createProjectsCollectionJsonLd, serializeJsonLd } from "@/lib/metadataH
 import { createDevMetadata } from "@/lib/metadata";
 import { getExistingProjectImages } from "@/lib/projectImages.server";
 
-import { getChangelogSlice } from "@/lib/changelog/entryParser";
 import TrackedLink from "@/components/Analytics/TrackedLink";
-import ChangelogList from "@/components/Changelog/ChangelogList";
 import { allProjects } from "contentlayer/generated";
 import Image from "next/image";
 import styles from "./ProjectList.module.css";
@@ -27,7 +25,6 @@ export const metadata = createDevMetadata();
 
 export default function DevPage() {
   const publishedProjects = getPublishedProjects(allProjects);
-  const entries = getChangelogSlice(0, 5);
 
   const devProjectsJsonLd = createProjectsCollectionJsonLd({
     pagePath: "/dev",
@@ -65,26 +62,6 @@ export default function DevPage() {
           );
         })}
       </section>
-
-      {/* ── Changelog ── */}
-      <div className="mt-24 mb-8">
-        <div className="flex items-center gap-4 mb-6">
-          <div className="flex-1 h-px bg-accent-200/40" />
-        </div>
-
-        <section className="pb-16 max-w-3xl">
-          <h2 className="text-2xl font-semibold font-serif text-headline mb-3 tracking-tight">Changelog</h2>
-          <p className="text-base text-paragraph/70 mb-10 max-w-lg leading-relaxed">
-            Track updates, improvements, and fixes to this blogfolio.
-          </p>
-
-          <div className="space-y-6">
-            <ChangelogList initial={entries} />
-          </div>
-
-          {entries.length === 0 && <p className="text-center text-paragraph/50 py-12">No changelog entries yet.</p>}
-        </section>
-      </div>
     </div>
   );
 }

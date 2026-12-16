@@ -41,8 +41,22 @@ export function paintTemple(
     rect(brass,x-.5,y+5,1,4);
   }
 
-  // Terraced foothill and the worn, staggered stones of the retaining wall.
-  shape(ramp(0,150,slate,shade),`M-82 -4 L82 -4 L240 82 V${ground} H-230 V134 Z`);
+  // Broken granite ledges descend into the wooded valley.
+  const rock = mix(slate, stone, 62);
+  const moss = mix(shade, jade, 68);
+  shape(ramp(0,185,slate,shade),`M-82 -4 H82 L106 16 122 19 145 43 240 82 V${ground}
+    H-970 V380 Q-705 342 -485 238 Q-316 191 -270 144 L-231 132 -206 103 -181 96 -166 69 -137 57 -119 28 -99 23 Z`);
+  shape(rock,"M-99 23 L-119 28 -137 57 -166 69 -181 96 -206 103 -231 132 -186 118 -151 85 -126 82 -87 47 Z");
+  shape(slate,"M-119 28 L-137 57 -166 69 -175 85 -147 68 -132 65 Z M-130 76 L-160 111 -118 93 -77 60 Z");
+  shape(shade,"M-181 96 L-151 85 -186 118 -228 143 -203 114 Z M-111 66 L-146 124 -92 94 -46 65 Z");
+  shape(mix(rock,colors.gold,80),"M-166 69 L-137 57 -119 28 -134 61 Z M-231 132 L-206 103 -181 96 -202 107 Z");
+  shape(moss,"M-305 177 Q-249 134 -210 139 L-165 112 -133 112 -90 79 -38 77 -83 119 -152 146 Z");
+  shape(rock,"M78 4 L106 16 122 19 145 43 113 33 128 75 84 48 Z");
+  shape(ramp(55,90,slate,shade),"M-98 58 H104 L151 115 75 93 44 108 14 100 -36 108 -75 86 -137 116 Z");
+  shape(stone,"M-32 100 L32 100 9 106 -48 113 -72 127 -53 111 Z");
+  shape(rock,"M-48 113 L9 106 -32 116 -87 144 -72 127 Z");
+
+  // The worn, staggered stones of the retaining wall.
   for (let row=0; row<10; row++) {
     const width = 78 + row*3;
     rect(shade,-width,row*6,width*2,6);

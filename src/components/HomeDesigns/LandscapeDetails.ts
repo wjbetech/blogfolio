@@ -1,6 +1,6 @@
 import { temple } from "./Temple";
 
-type Paint = CanvasRenderingContext2D;
+export type Paint = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 export function breeze(x: number, time: number) {
   return .19 * Math.sin(x * .012 - time * 1.3) + .08 * Math.cos(x * .027 - time);
@@ -8,7 +8,7 @@ export function breeze(x: number, time: number) {
 
 // Draw the Taegeukgi once at high resolution, then bend narrow strips of cloth.
 function koreanFlag() {
-  const cloth = document.createElement("canvas");
+  const cloth = typeof document === "undefined" ? new OffscreenCanvas(216, 144) : document.createElement("canvas");
   cloth.width = 216;
   cloth.height = 144;
   const ctx = cloth.getContext("2d")!;

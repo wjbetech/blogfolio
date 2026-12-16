@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-16",
+    "version": "1.25.3",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the animated landscape off the main thread in supported browsers and deferred loading the theme choices until you open the picker."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
     "version": "1.25.2",
     "changes": [
       {

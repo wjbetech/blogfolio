@@ -7,6 +7,7 @@ export function proxy(request: NextRequest) {
 
   const cspHeader = [
     "default-src 'self'",
+    "worker-src 'self'",
     // Host sources are ignored under 'strict-dynamic'; Plausible loads via
     // Next's own nonce'd loader. Listed for documentation and future flexibility.
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""} https://plausible.io`,

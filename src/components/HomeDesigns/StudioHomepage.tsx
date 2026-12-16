@@ -20,13 +20,12 @@ function TitleWithArrow({ title }: { title: string }) {
   return <>{words.length > 0 && `${words.join(" ")} `}<span className={styles.titleEnd}>{last}<Arrow /></span></>;
 }
 
-function ProjectImage({ project, priority = false }: { project: ProjectCardData; priority?: boolean }) {
+function ProjectImage({ project }: { project: ProjectCardData }) {
   return (
     <Image
       src={project.image || "/images/assets/placeholder.png"}
       alt=""
       fill
-      priority={priority}
       sizes="(max-width: 767px) 44vw, 355px"
       className="object-cover"
     />
@@ -84,9 +83,9 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
             <Link href="/dev">View all</Link>
           </div>
           <div>
-            {selectedProjects.map((project, index) => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
+            {selectedProjects.map((project) => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
               <div className={styles.projectTileImage}>
-                <ProjectImage project={project} priority={index === 0} />
+                <ProjectImage project={project} />
               </div>
               <div className={styles.imageCaption}>
                   <div>

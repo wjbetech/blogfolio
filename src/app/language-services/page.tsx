@@ -2,6 +2,7 @@ import { services } from "@/lib/servicesData";
 import ExperienceTimeline from "./ExperienceTimeline";
 import { experienceItems } from "@/lib/experiencesData";
 import { createLanguageServicesMetadata } from "@/lib/metadata";
+import styles from "./Services.module.css";
 
 export const metadata = createLanguageServicesMetadata();
 
@@ -34,22 +35,22 @@ export default function LanguageServicesPage() {
           <section className="my-8">
             <div className="flex items-end justify-between gap-6"></div>
 
-            <div className="mt-4">
+            <div className={`mt-4 ${styles.services}`}>
               {services.map((service, i) => (
                 <div
                   key={service.title}
-                  className="group relative border-t border-paragraph/15 hover:border-accent-300/60 py-7 md:py-9 grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-5 gap-y-3 items-start transition-colors duration-500 animate-in fade-in slide-in-from-bottom-4 animation-duration-[700ms] fill-mode-backwards"
+                  className={`group relative border-t border-paragraph/15 hover:border-accent-300/60 py-7 md:py-9 transition-colors duration-500 animate-in fade-in slide-in-from-bottom-4 animation-duration-[700ms] fill-mode-backwards ${styles.row}`}
                   style={{ animationDelay: `${150 + i * 150}ms` }}>
-                  <div className="md:col-span-5 flex items-center gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <span className="hidden md:flex w-12 h-12 shrink-0 items-center justify-center rounded-full border border-paragraph/25 text-headline transition-all duration-500 group-hover:rotate-360 group-hover:border-accent-300 group-hover:text-accent-300">
                       <service.icon className="w-5 h-5" stroke={1.5} />
                     </span>
-                    <h3 className="font-serif text-2xl md:text-3xl font-semibold tracking-tight text-headline transition-colors duration-300 group-hover:text-accent-300">
+                    <h3 className="font-serif text-[clamp(1.125rem,2.2vw,1.875rem)] font-semibold tracking-tight text-headline transition-colors duration-300 group-hover:text-accent-300">
                       {service.title}
                     </h3>
                   </div>
 
-                  <p className="col-span-2 md:col-span-6 text-paragraph leading-relaxed md:pt-2 mx-0 px-0 sm:mx-4 sm:px-6">
+                  <p className="text-paragraph leading-relaxed">
                     {service.description}
                   </p>
                 </div>

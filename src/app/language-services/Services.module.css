@@ -1,0 +1,6 @@
+.services { container-type: inline-size; }
+.row { display: grid; gap: 12px; }
+@container (min-width: 650px) {
+  .row { grid-template-columns: minmax(250px, 40%) minmax(0, 1fr); gap: 32px; }
+  .row p { padding-top: 6px; }
+}

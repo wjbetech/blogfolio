@@ -35,7 +35,7 @@ src/hooks/           Client hooks for themes and carousel interaction
 src/lib/             Content, metadata, themes, analytics, changelog, and pure helpers
 public/              Static assets, including images/assets/
 scripts/             Content generation and validation wrappers
-changelog/           entries.json used by the /dev changelog
+changelog/           entries.json used by the homepage changelog
 tests/               All Jest suites (lib, components, hooks, pages, routes, content) plus mocks and helpers
 .github/workflows/   CI, image publishing, deployment, and maintenance workflows
 ```
@@ -44,10 +44,10 @@ tests/               All Jest suites (lib, components, hooks, pages, routes, con
 
 | Route | Implementation | Role |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Hero, featured blog carousel, featured project carousel |
+| `/` | `src/app/page.tsx` | Hero, recent writing, featured projects, site changelog |
 | `/blog` | `src/app/blog/page.tsx` and `BlogPageClient.tsx` | Published posts, pagination, tags, yearly archive |
 | `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` | Published post detail, metadata, JSON-LD, post navigation |
-| `/dev` | `src/app/dev/page.tsx` | Published project index, galleries, sidebar, changelog |
+| `/dev` | `src/app/dev/page.tsx` | Published project index |
 | `/dev/[slug]` | `src/app/dev/[slug]/page.tsx` | **Canonical** project detail route |
 | `/portfolio` | `src/app/portfolio/page.tsx` | Legacy redirect to `/dev` |
 | `/portfolio/[slug]` | `src/app/portfolio/[slug]/page.tsx` | Legacy redirect to `/dev/[slug]` |
@@ -123,7 +123,7 @@ Most pages are server components. Client components are used where browser state
 - project image gallery/lightbox
 - blog filtering and pagination controls
 - contact form state
-- changelog incremental loading
+- local changelog pagination
 - Plausible script and page-view tracking
 
 There is no shared client state store. Theme selection is persisted in `localStorage` (`site:theme`); a pre-paint script restores the `data-theme` attribute on `<html>` before first paint and all palette CSS is generated server-side from `src/lib/themes.ts` (see `docs/design-system.md`). The initial SSR theme is the welcome palette.

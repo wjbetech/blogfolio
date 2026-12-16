@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import GithubIcon from "@/components/Icons/GitHubIcon";
+import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import TrackedLink from "@/components/Analytics/TrackedLink";
 import HamburgerIcon from "@/components/Icons/HamburgerIcon";
 import ThemeAside from "@/components/ThemeSelector/ThemeAside/ThemeAside";
@@ -120,15 +121,25 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         </div>
         <nav className={styles.navigation} aria-label="Primary navigation">
           {pages.map(page => {
-            const active = page.href === "/work" ? pathname === "/work" || pathname === "/" : pathname === page.href || pathname.startsWith(`${page.href}/`);
+            const active = pathname === page.href || pathname.startsWith(`${page.href}/`);
             return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
-              {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><svg viewBox="0 0 36 26" fill="none"><path d="M3 9 C8 2 24 2 30 9 M26 5 L30 9 L25 12 M33 17 C27 24 12 24 6 17 M10 21 L6 17 L11 14" /></svg></span> EN</> : page.label}
+              {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><svg viewBox="0 0 46 26" fill="none"><path d="M3 14 C13 14 26 16 26 7 C26 -1 12 5 19 13 C24 19 34 10 43 10 M10 3 L3 14 L10 21 M36 3 L43 10 L36 17" /></svg></span> EN</> : page.label}
             </Link>;
           })}
         </nav>
+        <div className={styles.socialLinks}>
         <TrackedLink href="https://github.com/wjbetech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={styles.github} eventName="Contact Click" eventProps={{ surface: "sidebar", target: "github" }}>
-          <GithubIcon className="size-5" />
+          <GithubIcon className={`size-5 ${styles.desktopGithub}`} />
+          <IconBrandGithub className={styles.mobileGithub} size={20} aria-hidden />
+          <span>GitHub</span>
         </TrackedLink>
+        <TrackedLink href="https://linkedin.com/in/wjbetech" target="_blank" rel="noopener noreferrer" className={styles.mobileSocial} eventName="Contact Click" eventProps={{ surface: "sidebar", target: "linkedin" }}>
+          <IconBrandLinkedin size={20} aria-hidden /> LinkedIn
+        </TrackedLink>
+        <TrackedLink href="mailto:wjbetech@gmail.com" className={styles.mobileSocial} eventName="Contact Click" eventProps={{ surface: "sidebar", target: "mailto" }}>
+          <IconMail size={20} aria-hidden /> Email
+        </TrackedLink>
+        </div>
       </aside>
       <main id="main-content" className={styles.content}>{children}</main>
     </div>

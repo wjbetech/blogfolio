@@ -1,3 +1,5 @@
+import ChangelogList from "@/components/Changelog/ChangelogList";
+import { getChangelogSlice } from "@/lib/changelog/entryParser";
 import HeroLandscape from "./HeroLandscape";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,11 +7,17 @@ import type { BlogCardData, ProjectCardData } from "@/lib/homeCards";
 import styles from "./StudioHomepage.module.css";
 
 function Arrow({ direction = "right" }: { direction?: "right" | "exchange" | "up" }) {
-  return <span aria-hidden="true" className={`${styles.arrow} ${direction === "up" ? styles.arrowUp : ""}`}>
-    <svg viewBox="0 0 36 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      {direction === "exchange" ? <path d="M3 9 C8 2 24 2 30 9 M26 5 L30 9 L25 12 M33 17 C27 24 12 24 6 17 M10 21 L6 17 L11 14" /> : direction === "up" ? <path d="M7 23 C22 24 11 12 18 13 C25 14 22 8 21 3 M15 8 L21 3 L26 8" /> : <path d="M2 22 C16 24 22 6 13 8 C5 10 13 27 32 3 M21 4 L32 3 L31 14" />}
+  return <span aria-hidden="true" className={`${styles.arrow} ${direction === "exchange" ? styles.arrowExchange : ""}`}>
+    <svg viewBox={direction === "exchange" ? "0 0 46 26" : "0 0 36 26"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      {direction === "exchange" ? <><path d="M3 14 C13 14 26 16 26 7 C26 -1 12 5 19 13 C24 19 34 10 43 10" /><path d="M10 3 L3 14 L10 21 M36 3 L43 10 L36 17" /></> : direction === "up" ? <path d="M7 23 C22 24 11 12 18 13 C25 14 22 8 21 3 M15 8 L21 3 L26 8" /> : <path d="M2 22 C16 24 22 6 13 8 C5 10 13 27 32 3 M21 4 L32 3 L31 14" />}
     </svg>
   </span>;
+}
+
+function TitleWithArrow({ title }: { title: string }) {
+  const words = title.trim().split(/\s+/);
+  const last = words.pop();
+  return <>{words.length > 0 && `${words.join(" ")} `}<span className={styles.titleEnd}>{last}<Arrow /></span></>;
 }
 
 function ProjectImage({ project, priority = false }: { project: ProjectCardData; priority?: boolean }) {
@@ -37,6 +45,8 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
     "cabin-chat": "Self-hosted real-time chat",
   };
 
+  const releases = getChangelogSlice(0, 25);
+
   return (
     <div className={styles.body}>
       <section className={styles.introduction} aria-labelledby="home-introduction">
@@ -58,7 +68,7 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
             {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
               <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
               <div>
-                <h3><Link href={`/blog/${post.slug}`}>{post.title}<Arrow /></Link></h3>
+                <h3><Link href={`/blog/${post.slug}`}><TitleWithArrow title={post.title} /></Link></h3>
                 <p className={styles.postBlurb}>{post.homeBlurb}</p>
               </div>
             </article>)}
@@ -90,6 +100,18 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
         </section>}
 
       </div>
+
+      {releases.length > 0 && (
+        <section id="changelog" aria-labelledby="changelog-heading" className={styles.changelog}>
+          <div>
+            <h2 id="changelog-heading">Changelog</h2>
+            <a href="https://github.com/wjbetech/blogfolio/blob/master/changelog/entries.json">
+              Full history on GitHub <Arrow />
+            </a>
+          </div>
+          <ChangelogList entries={releases} />
+        </section>
+      )}
 
       <footer className={styles.footer}>
         <h2><Link href="/contact">Work with me <Arrow /></Link></h2>

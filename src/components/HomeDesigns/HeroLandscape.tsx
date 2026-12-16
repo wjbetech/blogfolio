@@ -84,7 +84,7 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
   // A low sun and its haze sit behind the mountain ridges.
   // Leave room for the centered copy beside the sun on smaller desktops.
   const offset = colors.dark && !mobile ? Math.min(.23, Math.max(.195, .195 + (w - 960) / 8000)) : .23;
-  const sunX = w * offset, sunY = horizon - 123 * unit;
+  const sunX = w * (mobile ? .265 : offset), sunY = horizon - 123 * unit;
   const sunlight = mix("#ffce85", gold, 81);
   const halo = sky.createRadialGradient(sunX, sunY, 0, sunX, sunY, (colors.dark ? 230 : 265) * unit);
   halo.addColorStop(0, "#fff6cb");
@@ -177,10 +177,16 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
   const blocks: { x: number; y: number; width: number }[] = [];
   const windows: { x: number; y: number; phase: number }[] = [];
   // Seoul apartment blocks, rooftop aerials and the observation deck on the hill.
-  for (let i = 0; i < 88; i++) {
-    const x = random() * span * .44;
-    const y = 60 - random() * 68 - 45 * Math.cos(x / span * 5);
-    const width = 5 + random() * 15;
+  const compact = unit < .85;
+  const buildingCount = compact ? Math.min(88, Math.round(w / 10)) : 88;
+  const pixel = 1 / city.getTransform().a;
+  const snap = (value: number) => compact ? Math.round(value / pixel) * pixel : value;
+  const pane = compact ? snap(Math.max(2.4, pixel)) : 1.8;
+  const spacing = compact ? Math.max(5, 2 * pane) : 4;
+  for (let i = 0; i < buildingCount; i++) {
+    const x = snap((compact ? .16 + random() * .28 : random() * .44) * span);
+    const y = snap(60 - random() * 68 - 45 * Math.cos(x / span * 5));
+    const width = snap((compact ? 12 : 5) + random() * 15);
     blocks.push({ x, y, width });
   }
   blocks.sort((a, b) => a.y - b.y);
@@ -202,10 +208,10 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
     city.fillRect(x, y, width, 1);
     city.fillStyle = mix(face, shade, 42);
     for (let row = 0; row < 10; row++) {
-      if (width > 13 && row % 3 === 2) city.fillRect(x, y + 2 + row * 4, width, .7);
-      for (let col = 1; col < width - 2; col += 3.5) {
-        const wx = x + col, wy = y + 3 + row * 4;
-        city.fillRect(wx, wy, 1.8, 1.9);
+      if (!compact && width > 13 && row % 3 === 2) city.fillRect(x, y + 2 + row * 4, width, .7);
+      for (let col = compact ? pane : 1; col < width - pane; col += compact ? spacing : 3.5) {
+        const wx = x + snap(col), wy = y + snap(3 + row * spacing);
+        city.fillRect(wx, wy, pane, compact ? pane : 1.9);
         if (random() > .28 || wx < span * .21 || wy > 72) continue;
         // Never light a window through a building in front of it.
         if (blocks.some((b, j) => j > index && b.y - 3 < wy + 2 && wx + 2 > b.x && wx < b.x + b.width)) continue;
@@ -228,7 +234,8 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
     hill.lineTo(x, y);
     if (Math.abs(x) > 11) pine(forest, x, y + 2, 3 + texture() * 11);
   }
-  hill.lineTo(span * .16, h / unit);
+  hill.quadraticCurveTo(span * .22, 155, span * .32, 189);
+  hill.lineTo(span * .32, h / unit);
   hill.lineTo(-span * .16, h / unit);
   city.fill(hill);
   city.fill(forest);
@@ -241,8 +248,29 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
   city.fillRect(0, 0, w, h);
   city.restore();
 
+  // A wooded ridge hides the bases of the apartment blocks and joins both hills.
+  const valley = new Path2D();
+  const woods = new Path2D();
+  for (let x = 0; x <= span + 4; x += 4) {
+    const t = x / span;
+    const y = 132 - 250 * (t - .49) ** 2 + 8 * Math.sin(t * 19) + 3 * Math.sin(t * 66);
+    valley.lineTo(x, y);
+    pine(woods, x, y + 3, 5 + texture() * 16);
+  }
+  valley.lineTo(span, h / unit);
+  valley.lineTo(0, h / unit);
+  city.fillStyle = mix(shade, jade, 76);
+  city.fill(valley);
+  city.fill(woods);
   city.translate(span * temple.position, temple.base);
   paintTemple(city, colors, h / unit);
+  const grove = new Path2D();
+  for (const [x, y, height] of [[-212,116,30],[-198,108,22],[-157,72,23],[-146,69,36],
+    [-133,63,19],[-110,40,30],[-96,76,23],[-87,81,32],[88,76,21],[103,70,35],[118,73,25],[133,55,28]]) {
+    pine(grove, x, y, height);
+  }
+  city.fillStyle = mix(shade, jade, 82);
+  city.fill(grove);
   city.restore();
   const flags = createFlags(w, horizon, unit, mix("#b83625", gold, 72));
   const openings = new Path2D();
@@ -261,7 +289,7 @@ function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Pal
       ctx.globalAlpha = intensity * .18;
       ctx.fillRect(light.x - 1, light.y - 1, 4, 4);
       ctx.globalAlpha = intensity;
-      ctx.fillRect(light.x, light.y, 1.8, 1.9);
+      ctx.fillRect(light.x, light.y, pane, compact ? pane : 1.9);
     }
     ctx.restore();
   };
@@ -277,14 +305,19 @@ function createGrass(w: number, h: number, colors: Palette) {
   const paints = dark
     ? [mix(roots, jade, 72), mix(roots, violet, 81), mix(roots, jade, 92)]
     : [mix(ink, jade, 45), mix(ink, violet, 64), ink];
-  const blades = Array.from({ length: Math.floor(w * 1.4) }, (_, i) => {
+  // Keep the meadow in proportion to the width-scaled skyline on tall phones.
+  const fullness = Math.min(1, Math.max(0, (w - 900) / 700));
+  const bladeCount = Math.floor(w * (.85 + fullness * .55));
+  const grassHeight = Math.min(h * (.65 + fullness * .35), w * .85);
+  const edgeRise = .055 + fullness * .06;
+  const blades = Array.from({ length: bladeCount }, (_, i) => {
     const x = random() * w;
-    const depth = i / (w * 1.4);
+    const depth = i / bladeCount;
     const edge = Math.abs(2 * x / w - 1);
-    const y = h * ((mobile ? .88 : .82) + depth * .12 - edge ** 2 * .115);
+    const y = h * ((mobile ? .9 : .82) + depth * .12 - edge ** 2 * edgeRise);
     return {
       x, y, depth,
-      length: h * (.014 + random() ** 2 * (mobile ? .075 : .115)) * (.4 + depth + edge * .55),
+      length: grassHeight * (.014 + random() ** 2 * (mobile ? .075 : .115)) * (.4 + depth + edge * .55),
       lean: random() * .45 - .18,
     };
   });
@@ -303,7 +336,7 @@ function createGrass(w: number, h: number, colors: Palette) {
         const { x, y, length, depth, lean } = blades[i];
         const gust = breeze(x, time);
         const bend = length * (lean + gust);
-        const base = 1 + depth * 2.4;
+        const base = (1 + depth * 2.4) * (.65 + fullness * .35);
         if (i % 3 === 0 && length > h * .036) {
           const side = x < w * .23 ? 1 : -1;
           tips.moveTo(x + bend, y - length);
@@ -341,7 +374,7 @@ function createGrass(w: number, h: number, colors: Palette) {
     ctx.beginPath();
     ctx.moveTo(0, h);
     for (let x = 0; x <= w + 2; x += 2) {
-      ctx.lineTo(x, h * ((mobile ? .945 : .888) - .115 * (2 * x / w - 1) ** 2));
+      ctx.lineTo(x, h * ((mobile ? .945 : .888) - edgeRise * (2 * x / w - 1) ** 2));
     }
     ctx.lineTo(w, h);
     ctx.fill();
@@ -429,7 +462,7 @@ export default function HeroLandscape() {
       if (!w || !h) return;
       height = h;
       positionLayers();
-      const ratio = Math.min(devicePixelRatio, 1.5);
+      const ratio = Math.min(devicePixelRatio, w < 768 ? 2 : 1.5);
       for (const { canvas } of layers) {
         canvas.width = w * ratio;
         canvas.height = h * ratio * (canvas === front ? .6 : 1);

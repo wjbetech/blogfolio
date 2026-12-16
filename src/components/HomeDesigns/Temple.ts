@@ -1,7 +1,7 @@
 export const temple = { position: .865, base: -23, pole: 87, flag: -83 };
 
 export function paintTemple(
-  ctx: CanvasRenderingContext2D,
+  ctx: import("./LandscapeDetails").Paint,
   colors: { ink: string; mist: string; gold: string; violet: string },
   ground: number,
 ) {

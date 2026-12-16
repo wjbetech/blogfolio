@@ -6,6 +6,9 @@ import AstutrPage from "@/app/dev/astutr/page";
 import type { BlogCardData, ProjectCardData } from "@/lib/homeCards";
 
 let mockPathname = "/dev/astutr";
+// The browser bundles the canvas worker via import.meta.url. These tests
+// exercise the surrounding page and navigation in Jest's CommonJS runtime.
+jest.mock("@/components/HomeDesigns/HeroLandscape", () => () => null);
 jest.mock("next/navigation", () => ({ usePathname: () => mockPathname }));
 jest.mock("next/image", () => ({ __esModule: true, default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} /> }));
 jest.mock("@/components/ThemeSelector/ThemeAside/ThemeAside", () => ({ __esModule: true, default: () => <button>Theme settings</button> }));

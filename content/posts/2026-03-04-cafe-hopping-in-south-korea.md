@@ -1,7 +1,7 @@
 ---
 id: "5"
 title: "Cafe Hopping in South Korea"
-excerpt: "An art form in and of itself, Korea's cafe culture is stunning, but is there a dark truth behind it all?"
+excerpt: "I can tell you what I’ll order in almost any café in Seoul. How long I’ll stay is another matter."
 homeBlurb: "A look at Seoul's cafe culture, the creative spaces it offers, and the pressures behind it."
 author: "William East"
 tags:
@@ -19,24 +19,36 @@ updatedAt: 2026-08-21
 status: published
 ---
 
-You can buy an iced americano in Korea for as little as what, 1,500 won in some places? You can also drink it under a five-story glass atrium, inside of a converted hanok (traditional Korean home), or surrounded by pieces of art that belong in a gallery.
+I’m a fairly boring person to go for coffee with. If it’s cold, I’ll have a warm latte. If it’s a Korean summer, I’ll have an iced Americano and, ideally, the seat directly under the air conditioner.
 
-All of these can be true at once, and together they capture everything strange and wonderful about Korean cafe culture, and we're only just scratching the tip of the iceberg.
+I am, however, quite happy to spend an unreasonable amount of time deciding where to have it.
 
-I'll admit upfront that I'm no coffee expert. My tastes are fairly bland: a warm latte gets me through the colder months nicely, and an iced americano saves me through the torrid Korean summers. Since moving from the UK to Korea, though, I've thoroughly enjoyed cafe hopping, and it's rarely been about the coffee itself.
+## Shall we get another one?
 
-## So much more than the coffee
+Say you’re in Seongsu for the afternoon. Grab a takeaway coffee from one of the little chain shops and go for a wander. By the time you’ve finished it, there’s a decent chance you’ll have walked past three places you’d quite like to sit down for a coffee.
 
-So why bother? Because cafes in Korea are so much more than what's in the cup. They're havens for artistic expression and ambitious architecture. They're study spots and quiet productivity zones for some, and loud, bustling, snack-laden hangouts for others. From the massive chains that dominate every street with their cheap iced americanos, to the specialist roasters dotted around the ever-changing 'cool' neighbourhoods like Seongsu, cafes are woven into modern Korean life.
+You can see how this gets silly quite quickly.
 
-I've loved visiting any and all of them whenever the need for that sweet caffeine took over.
+One place has a glass front five storeys high and you want to go in just to have a look upstairs. Another has a handful of seats and a counter where you can watch someone take considerably more care over your drink than you did choosing it.
 
-## The dark side of the cafe boom
+Then there are the cafés in converted hanok, traditional Korean houses. Give me a seat looking out into a courtyard and suddenly I’ve got very few plans for the rest of the afternoon.
 
-Unfortunately, there's a dark side to all this. It's no secret that independent cafe owners find it notoriously difficult to stay afloat, especially in an already tough economy where massive chains sell dirt-cheap iced americanos (the most popular drink in the country) at prices no small roaster can match. You bet the average joe on their way to work isn't stopping for artistic latte art.
+Since moving here from the UK, I’ve grown quite fond of how easily “shall we get a coffee?” can take up most of a day. You finish talking about whatever it was you met up to discuss, somebody gets peckish, out comes the cake and eventually someone suggests a change of scenery.
 
-There's a sadder pattern too: cafes being used and abused as study rooms. I blame Korea at large for not having an abundance of cheap or free library-style spaces built purely for studying. As anyone in the Seoul tech scene knows, plenty of developers carry almost their entire work setup around, camping out at their favourite local cafe for hours on end for the price of a single coffee. It's great for us, but it's not a sustainable business model for them.
+Where do you fancy going?
 
-## Go find some hidden gems
+Well, there’s that other café we walked past earlier.
 
-So if you come to Korea, please check out as many local, independent cafes as you can. See what hidden gems you find, and maybe treat yourself to the fancy latte while you're at it.
+## The best seat in the house
+
+Put a plug socket next to that courtyard seat and I’ve got a bit of a dilemma.
+
+Speaking as a developer, I can see the appeal of bringing half your desk along. A decent chair, a bit of background noise and a few uninterrupted hours to get something working sounds lovely. I’d happily put all three in a glowing review of the place.
+
+Now picture walking back in with a friend two hours later. There’s nowhere to sit. One bloke’s got his laptop, charger, mouse and a very empty plastic cup spread across the last table for two.
+
+I find it slightly uncomfortable how easily I can picture being either of those people.
+
+An empty café on a wet Tuesday and a tiny place with a queue out of the door on Saturday are very different propositions. I’d take a look around before settling in for the afternoon. If I’m staying through lunch, I can probably manage to order lunch. If people are waiting and I’ve finished, that seems a fairly good time to pack up.
+
+Besides, there was that other place we walked past.

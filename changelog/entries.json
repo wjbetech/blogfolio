@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-18",
+    "version": "1.25.4",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Updated blog articles and arranged the writing archive with the newest posts first."
+      }
+    ]
+  },
+  {
     "date": "2026-12-16",
     "version": "1.25.3",
     "changes": [

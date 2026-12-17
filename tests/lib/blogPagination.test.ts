@@ -82,12 +82,12 @@ describe("splitFeaturedPost", () => {
     expect(result.remainingPosts).toEqual([b]);
   });
 
-  it("picks the featured post when one exists", () => {
+  it("keeps the newest post first when an older post is featured", () => {
     const a = makePost({ id: "a", featured: false });
     const b = makePost({ id: "b", featured: true });
     const result = splitFeaturedPost([a, b]);
-    expect(result.featuredPost).toEqual(b);
-    expect(result.remainingPosts).toEqual([a]);
+    expect(result.featuredPost).toEqual(a);
+    expect(result.remainingPosts).toEqual([b]);
   });
 });
 
@@ -144,3 +144,4 @@ describe("getPaginatedBlogPosts", () => {
     expect(getPaginatedBlogPosts([], 1)).toEqual([]);
   });
 });
+

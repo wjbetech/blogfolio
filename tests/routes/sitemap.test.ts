@@ -64,4 +64,11 @@ describe("sitemap.xml route", () => {
     expect(body).toContain("/dev");
     expect(body).not.toContain("/portfolio");
   });
+
+  it("includes the service and professional experience pages", async () => {
+    const body = await (await GET()).text();
+    for (const path of ["/language-services", "/work", "/contact", "/dev/astutr"]) {
+      expect(body).toContain(`${path}</loc>`);
+    }
+  });
 });

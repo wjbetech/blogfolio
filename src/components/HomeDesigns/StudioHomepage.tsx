@@ -52,7 +52,7 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
         <HeroLandscape />
         <div className={styles.copy}>
           <h1 id="home-introduction">AI Engineer.<br/><span>Web Developer.</span></h1>
-          <p>I build web applications and write about how they work. I also teach at Seoul University of Foreign Studies and offer <Link href="/language-services">Korean <Arrow direction="exchange" /> English language services</Link>.</p>
+          <p>I’m William East, a web developer in Seoul, South Korea. I build web applications and write about how they work. I also teach at Seoul University of Foreign Studies and offer <Link href="/language-services">Korean-English translation and editing services</Link>.</p>
           <Link className={styles.contact} href="/contact">Get in touch <Arrow /></Link>
         </div>
       </section>

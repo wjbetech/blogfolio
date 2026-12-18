@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconBrain, IconLanguage, IconSchool } from "@tabler/icons-react";
+import { createWorkMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Work | BlogFolio",
-  description:
-    "A brief overview of William East's experience in AI engineering, teaching, and Korean-English language services."
-};
+export const metadata: Metadata = createWorkMetadata();
 
 const experience = [
   {

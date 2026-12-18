@@ -6,12 +6,12 @@ const xmlHeader = `<?xml version="1.0" encoding="UTF-8"?>`;
 const urlsetOpen = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 const urlsetClose = `</urlset>`;
 
-const formatDate = (value?: string) => (value ? new Date(value).toISOString() : new Date().toISOString());
+const formatDate = (value: string) => new Date(value).toISOString();
 
 const createUrlEntry = (path: string, lastmod?: string, priority = "0.7") => `
   <url>
     <loc>${SITE_URL}${path}</loc>
-    <lastmod>${formatDate(lastmod)}</lastmod>
+    ${lastmod ? `<lastmod>${formatDate(lastmod)}</lastmod>` : ""}
     <priority>${priority}</priority>
   </url>`;
 
@@ -27,6 +27,10 @@ export async function GET() {
     createUrlEntry("/", undefined, "1.0"),
     createUrlEntry("/blog", undefined, "0.8"),
     createUrlEntry("/dev", undefined, "0.8"),
+    createUrlEntry("/language-services"),
+    createUrlEntry("/work"),
+    createUrlEntry("/contact"),
+    createUrlEntry("/dev/astutr"),
     ...postEntries,
     ...projectEntries
   ].join("\n");

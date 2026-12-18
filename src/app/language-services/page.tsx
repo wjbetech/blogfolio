@@ -28,13 +28,17 @@ export default function LanguageServicesPage() {
       <div className="max-w-7xl mx-auto mb-12">
         <h1 className="mb-3 text-[22px] font-semibold text-headline">Korean-English Language Services</h1>
         <p className="text-lg text-paragraph mb-8">
-          I’m a Korean-English translator and editor based in Seoul, offering translation, localization, proofreading and consulting for technical, academic and cultural materials.
+          I provide Korean-English translation and editing services based in Seoul. I translate and edit technical, academic and cultural materials for English-speaking audiences.
+        </p>
+        <p className="text-paragraph mb-8">
+          My work includes university documentation, research presentations, public-sector publications and festival materials. See my{" "}
+          <Link href="/work" className="text-link underline">professional experience in Seoul</Link> for more about my background.
         </p>
 
         <div className="space-y-12">
           {/* description of available services */}
           <section className="my-8">
-            <div className="flex items-end justify-between gap-6"></div>
+            <h2 className="text-2xl font-semibold font-serif text-headline">Translation and editing services</h2>
 
             <div className={`mt-4 ${styles.services}`}>
               {services.map((service, i) => (
@@ -62,11 +66,15 @@ export default function LanguageServicesPage() {
           {/* experience */}
           <section className="mt-8 pt-4">
             <div className="mb-4">
-              <h2 className="text-2xl font-semibold font-serif text-headline">Experience</h2>
+              <h2 className="text-2xl font-semibold font-serif text-headline">Selected language services experience</h2>
               <p className="text-paragraph/70">(Not exhaustive; some projects and clients are confidential)</p>
             </div>
             <ExperienceTimeline groups={experienceGroups} />
           </section>
+          <p className="text-paragraph">
+            For an example of how I approach language and clarity, read{" "}
+            <Link href="/blog/verbosity-translating-coding" className="text-link underline">what teaching and translating taught me about readable code</Link>.
+          </p>
           <p className="text-paragraph">
             Have a Korean-English translation or editing project? <Link href="/contact" className="text-link underline">Get in touch</Link>.
           </p>

@@ -19,7 +19,7 @@ export default function BlogPostCard({ card, priority = false }: { card: BlogCar
         <div className="h-48 rounded-md overflow-hidden">
           <Image
             src={imageSrc}
-            alt={card.title}
+            alt=""
             width={320}
             height={192}
             priority={priority}

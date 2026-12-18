@@ -6,27 +6,27 @@ export const services = [
     title: "Translation",
     icon: IconLanguage,
     description:
-      "5+ years of experience working with a diverse range of clients and industries providing translations for technical, academic and clients dealing with the arts and history."
+      "Korean-to-English translation for technical, academic, arts and history materials. I have over five years of experience working with clients across these fields."
   },
   {
     index: "02",
     title: "Localization",
     icon: IconWorld,
     description:
-      "After 10 years of living in Korea and experience with a vast array of Korean content and media, I can provide effective localizations for the web, games, film and more."
+      "I adapt Korean content for English-speaking audiences, including websites, games and film. A decade in Korea informs how I approach cultural references and tone."
   },
   {
     index: "03",
     title: "Proofreading & Editing",
     icon: IconChecklist,
     description:
-      "Experienced freelance proofreader/editor, working with clients including LG, POSCO, POSTECH, and more."
+      "I proofread and edit English-language materials for clarity, consistency and readability. Past clients include LG, POSCO and POSTECH."
   },
   {
     index: "04",
     title: "Consulting",
     icon: IconBriefcase,
     description:
-      "I provide strategic guidance for individuals and organizations looking to expand their international reach."
+      "I advise individuals and organizations on language and cultural context for international audiences, including translation and subtitle review."
   }
 ];

@@ -28,7 +28,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
         <div className="h-40 rounded-md overflow-hidden bg-accent-100">
           <Image
             src={imageSrc}
-            alt={project.title}
+            alt=""
             width={280}
             height={160}
             priority={priority}

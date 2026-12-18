@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-12-18",
+    "version": "1.25.6",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Clarified Korean-English services, improved mobile article spacing and touch icons, deferred the theme picker, and reduced repeated server work."
+      },
+      {
+        "category": "Feature",
+        "description": "Added dinospotter, an interactive fossil atlas, to the development projects."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
     "version": "1.25.5",
     "changes": [
       {

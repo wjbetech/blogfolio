@@ -18,7 +18,8 @@ const projectSummaries: Record<string, string> = {
   "pic-me": "Guess words from pictures in hangman and multiple-choice games.",
   atomology: "Guess periodic elements in a Wordle-inspired browser game.",
   wowcomps: "Plan raid compositions across Classic World of Warcraft expansions.",
-  "cabin-chat": "Self-hosted chat for friends, with reactions and photo sharing."
+  "cabin-chat": "Self-hosted chat for friends, with reactions and photo sharing.",
+  dinospotter: "Explore fossil records by country and geological era on an interactive map."
 };
 
 export const metadata = createDevMetadata();
@@ -45,7 +46,7 @@ export default function DevPage() {
           return (
             <article key={project.id} id={project.slug} className={styles.project}>
               <TrackedLink href={`/dev/${project.slug}`} className={styles.thumbnail} aria-label={`Explore ${project.title}`} eventName="Project Card Click" eventProps={{ slug: project.slug, surface: "dev_image" }}>
-                <Image src={image} alt={`${project.title} preview`} fill sizes="(max-width: 600px) 90vw, 242px" className={styles.image} />
+                <Image src={image} alt="" fill sizes="(max-width: 600px) 90vw, 242px" className={styles.image} />
               </TrackedLink>
               <div>
                 <h2 className={styles.title}>

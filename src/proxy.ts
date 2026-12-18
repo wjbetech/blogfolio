@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getCanonicalRedirect } from "@/lib/canonicalRedirect";
 
 /** Generate and enforce a fresh script nonce on every page response. */
 export function proxy(request: NextRequest) {
+  const canonical = getCanonicalRedirect(
+    request.headers.get("host"),
+    request.headers.get("x-forwarded-proto"),
+    request.nextUrl.pathname,
+    request.nextUrl.search
+  );
+  if (canonical) return NextResponse.redirect(canonical, 308);
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
 

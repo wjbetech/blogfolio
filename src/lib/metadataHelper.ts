@@ -51,6 +51,8 @@ export function createPersonJsonLd() {
     "@type": "Person",
     name: "William East",
     url: SITE_URL,
+    jobTitle: ["Web Developer", "AI Engineer", "Korean-English Translator"],
+    address: { "@type": "PostalAddress", addressLocality: "Seoul", addressCountry: "KR" },
     sameAs: [
       "https://github.com/wjbetech",
       "https://linkedin.com/in/wjbetech",

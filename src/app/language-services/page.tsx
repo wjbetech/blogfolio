@@ -1,4 +1,5 @@
 import { services } from "@/lib/servicesData";
+import Link from "next/link";
 import ExperienceTimeline from "./ExperienceTimeline";
 import { experienceItems } from "@/lib/experiencesData";
 import { createLanguageServicesMetadata } from "@/lib/metadata";
@@ -25,9 +26,9 @@ export default function LanguageServicesPage() {
   return (
     <div className="min-h-screen">
       <div className="max-w-7xl mx-auto mb-12">
-        <h1 className="mb-3 text-[22px] font-semibold text-headline">Language Services</h1>
+        <h1 className="mb-3 text-[22px] font-semibold text-headline">Korean-English Language Services</h1>
         <p className="text-lg text-paragraph mb-8">
-          Professional language services including translation, localization, proofreading, editing and consulting.
+          I’m a Korean-English translator and editor based in Seoul, offering translation, localization, proofreading and consulting for technical, academic and cultural materials.
         </p>
 
         <div className="space-y-12">
@@ -66,6 +67,9 @@ export default function LanguageServicesPage() {
             </div>
             <ExperienceTimeline groups={experienceGroups} />
           </section>
+          <p className="text-paragraph">
+            Have a Korean-English translation or editing project? <Link href="/contact" className="text-link underline">Get in touch</Link>.
+          </p>
         </div>
       </div>
     </div>

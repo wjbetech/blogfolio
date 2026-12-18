@@ -1,5 +1,7 @@
 # SEO and public discovery
 
+For the prioritized implementation and review checklist, see [SEO workflow](./seo-workflow.md).
+
 Blogfolio's SEO surfaces are generated from the application and Contentlayer content. The canonical public domain is:
 
 ```text
@@ -40,7 +42,7 @@ https://wjbeast.com/sitemap.xml
 
 ### Sitemap
 
-`src/app/sitemap.xml/route.ts` emits the home page, blog index, `/dev`, published blog posts, and published project detail URLs.
+The sitemap includes the home page, blog index, projects, language services, work, contact, the ASTUTR work page, and published content URLs.
 
 The intended publication contract is that drafts are excluded. Draft URLs must not be added to the sitemap.
 
@@ -93,6 +95,8 @@ Public discovery must be derived from published content only. A draft must not b
 The publication boundary is enforced centrally through `src/lib/content.ts` and covered by tests (`tests/lib/content.test.ts`, `tests/routes/sitemap.test.ts`, `tests/routes/rss.test.ts`).
 
 ## Known limitations and future work
+
+The homepage targets web development in Seoul, and the language-services page describes Korean-English translation and editing. Submit the sitemap in Google Search Console and review queries and impressions to measure visibility.
 
 - The repository has no automated crawler or deployed-route smoke test.
 - The production domain and homelab are operational, but runtime search-engine indexing cannot be verified from the repository.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Post, Project } from "contentlayer/generated";
 
 const SITE_NAME = "BlogFolio";
-const SITE_DESCRIPTION = "The combined blog // portfolio of William East";
+const SITE_DESCRIPTION = "William East is a web developer and Korean-English translator in Seoul, South Korea. Explore his software projects, experience and language services.";
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wjbeast.com";
 export const SITE_URL = rawSiteUrl.replace(/\/$/, "");
 const DEFAULT_TWITTER_HANDLE = "@wjbetech";
@@ -74,7 +74,7 @@ const buildMetadata = (options: {
 };
 
 export const createSiteMetadata = (): Metadata =>
-  buildMetadata({ title: SITE_NAME, description: SITE_DESCRIPTION, path: "/", images: [DEFAULT_OG_IMAGE] });
+  buildMetadata({ title: "William East | Web Developer & Korean-English Translator in Seoul", description: SITE_DESCRIPTION, path: "/", images: [DEFAULT_OG_IMAGE] });
 
 export const createBlogListMetadata = (): Metadata =>
   buildMetadata({
@@ -108,22 +108,30 @@ export const generateDevProjectMetadata = (project: Project): Metadata => {
 
 export const createDevMetadata = (): Metadata =>
   buildMetadata({
-      title: "Projects | BlogFolio",
-    description: "My projects - apps and software I built for friends, coworkers, or myself.",
+    title: "Web Development Projects | William East",
+    description: "Explore web applications, games and software projects built by William East, a web developer based in Seoul.",
     path: "/dev"
   });
 
 export const createLanguageServicesMetadata = (): Metadata =>
   buildMetadata({
-    title: "Language Services | BlogFolio",
+    title: "Korean-English Translator & Editor in Seoul | William East",
     description:
-      "Korean-English translation, proofreading, and editing by a native Brit with a master's in Korean linguistics and a decade in Korea.",
+      "Korean-English translation, localization, proofreading and editing in Seoul by William East, a British language specialist with a master's in Korean linguistics.",
     path: "/language-services"
   });
 
 export const createContactMetadata = (): Metadata =>
   buildMetadata({
-    title: "Contact | BlogFolio",
+    title: "Contact William East | Web Development & Translation",
     description: "Get in touch about development work, translation and editing, or anything else.",
     path: "/contact"
+  });
+
+export const createWorkMetadata = (): Metadata =>
+  buildMetadata({
+    title: "Professional Experience in Seoul | William East",
+    description:
+      "William East’s professional experience in AI engineering, web development, teaching and Korean-English language services in Seoul.",
+    path: "/work"
   });

@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-18",
+    "version": "1.25.5",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Improved search descriptions and canonical URLs for development and Korean-English language services, and expanded the sitemap."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
     "version": "1.25.4",
     "changes": [
       {

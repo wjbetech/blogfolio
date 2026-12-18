@@ -4,6 +4,7 @@ import {
   createBlogListMetadata,
   createDevMetadata,
   createLanguageServicesMetadata,
+  createWorkMetadata,
   generateDevProjectMetadata,
   generatePostMetadata
 } from "@/lib/metadata";
@@ -64,6 +65,12 @@ const sampleProject: Project = {
 } as Project;
 
 describe("metadata helpers", () => {
+  it("uses the work page URL for canonical and social metadata", () => {
+    const metadata = createWorkMetadata();
+    expect(metadata.alternates?.canonical).toBe(`${BASE_URL}/work`);
+    expect(metadata.openGraph?.url).toBe(`${BASE_URL}/work`);
+  });
+
   it("marks staging metadata noindex", () => {
     process.env.DEPLOYMENT_ENV = "staging";
     try {

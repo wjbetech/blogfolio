@@ -80,7 +80,7 @@ export default function BlogPostView({ post, allPosts }: Props) {
 
       {/* Hero — same width as the blog body (48rem) */}
       <section className="mx-auto w-full max-w-[56rem] mb-6 sm:mb-10 overflow-hidden rounded-xl">
-        <CoverImage src={heroImage} title={post.title} className="rounded-xl" />
+        <CoverImage src={heroImage} className="rounded-xl" />
       </section>
 
       {/* Mobile TOC — collapsible, only below xl where sidebar is hidden */}

@@ -69,7 +69,7 @@ export default function PostContent({ code }: PostContentProps) {
     ),
 
     table: (props: Record<string, unknown>) => (
-      <div className="my-6 sm:my-8 -mx-8 sm:mx-0 overflow-x-auto overscroll-x-contain rounded-xl border border-accent-100/15 px-8 sm:px-0 [scrollbar-width:thin]">
+      <div className="my-6 sm:my-8 -mx-4 sm:mx-0 overflow-x-auto overscroll-x-contain rounded-xl border border-accent-100/15 px-4 sm:px-0 [scrollbar-width:thin]">
         <table className="w-full min-w-[28rem] border-collapse text-left text-[13px] sm:text-sm" {...props} />
       </div>
     ),
@@ -131,7 +131,7 @@ export default function PostContent({ code }: PostContentProps) {
     },
 
     pre: (props: Record<string, unknown>) => (
-      <div className="my-6 sm:my-8 -mx-8 sm:mx-0 overflow-hidden rounded-xl border border-[#e5e7eb]/70 bg-[#f6f8fa]/85 sm:rounded-xl w-[calc(100%+4rem)] sm:w-auto max-w-none sm:max-w-full">
+      <div className="my-6 sm:my-8 -mx-4 sm:mx-0 overflow-hidden rounded-xl border border-[#e5e7eb]/70 bg-[#f6f8fa]/85 sm:rounded-xl w-[calc(100%+2rem)] sm:w-auto max-w-none sm:max-w-full">
         <div className="flex items-center justify-between border-b border-[#e5e7eb]/70 bg-[#eef2f7]/70 px-3 sm:px-4 py-2 text-xs text-[#57606a]">
           <span className="font-mono lowercase tracking-wide">code</span>
           <span className="h-2 w-2 rounded-full bg-accent-200/60" aria-hidden="true" />

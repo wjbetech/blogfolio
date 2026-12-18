@@ -3,11 +3,10 @@ import React from "react";
 
 type Props = {
   src?: string;
-  title: string;
   className?: string;
 };
 
-export default function CoverImage({ src, title, className = "" }: Props) {
+export default function CoverImage({ src, className = "" }: Props) {
   // Simple presentational fallback for missing images
   if (!src) {
     return (
@@ -37,7 +36,7 @@ export default function CoverImage({ src, title, className = "" }: Props) {
 
   return (
     <div className={`relative aspect-video w-full ${className}`}>
-      <Image src={src} alt={title} fill className="object-cover" sizes="(min-width:1024px) 1024px, 100vw" />
+      <Image src={src} alt="" fill className="object-cover" sizes="(min-width:1024px) 1024px, 100vw" />
     </div>
   );
 }

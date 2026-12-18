@@ -29,6 +29,12 @@ describe("getPostSnippet", () => {
     expect(getPostSnippet(post)).toBe("Custom excerpt.");
   });
 
+  it("does not read the body when an excerpt is available", () => {
+    const post = makePost("Body text.", "Custom excerpt.");
+    Object.defineProperty(post, "body", { get: () => { throw new Error("Unexpected body read"); } });
+    expect(getPostSnippet(post)).toBe("Custom excerpt.");
+  });
+
   it("returns first paragraph when no excerpt", () => {
     const post = makePost("First paragraph.\n\nSecond paragraph.");
     expect(getPostSnippet(post)).toBe("First paragraph.");

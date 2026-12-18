@@ -67,7 +67,7 @@ export default function WorkPage() {
                   <Link
                     href={item.href}
                     className="mt-3 inline-block text-sm font-semibold text-link underline-offset-4 hover:underline">
-                    Learn more <span aria-hidden="true">→</span>
+                    {item.href === "/language-services" ? "Korean-English translation services" : `Learn more about ${item.organization}`} <span aria-hidden="true">→</span>
                   </Link>
                 )}
               </div>

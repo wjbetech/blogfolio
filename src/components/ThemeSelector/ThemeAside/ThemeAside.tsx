@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import ThemeDrawer from "@/components/ThemeSelector/ThemeDrawer/ThemeDrawer";
+import dynamic from "next/dynamic";
 import ColorPaletteIcon from "@/components/Icons/ColorPaletteIcon";
 import { useTheme } from "@/lib/theme";
+
+// The palette carousel is only needed after the theme picker is opened.
+const ThemeDrawer = dynamic(() => import("@/components/ThemeSelector/ThemeDrawer/ThemeDrawer"));
 
 export default function ThemeAside({ className }: { className?: string }) {
   const [drawer, setDrawer] = useState<"initial" | "open" | "closed">("initial");

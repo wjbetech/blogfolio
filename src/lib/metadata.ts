@@ -78,9 +78,9 @@ export const createSiteMetadata = (): Metadata =>
 
 export const createBlogListMetadata = (): Metadata =>
   buildMetadata({
-    title: "Blog | BlogFolio",
+    title: "Writing | William East",
     description: "Notes on software, life, and work in Korea.",
-    path: "/blog"
+    path: "/writing"
   });
 
 export const generatePostMetadata = (post: Post): Metadata => {
@@ -90,7 +90,7 @@ export const generatePostMetadata = (post: Post): Metadata => {
     title: `${post.title} | BlogFolio`,
     description: post.excerpt,
     images: primaryImage ? [primaryImage] : undefined,
-    path: `/blog/${post.slug}`,
+    path: `/writing/${post.slug}`,
     type: "article"
   });
 };
@@ -99,18 +99,18 @@ export const generateDevProjectMetadata = (project: Project): Metadata => {
   const primaryImage = project.images?.[0]?.trim();
 
   return buildMetadata({
-    title: `${project.title} | BlogFolio Dev`,
+    title: `${project.title} | William East`,
     description: project.description,
     images: primaryImage ? [primaryImage] : undefined,
-    path: `/dev/${project.slug}`
+    path: `/projects/${project.slug}`
   });
 };
 
-export const createDevMetadata = (): Metadata =>
+export const createProjectsMetadata = (): Metadata =>
   buildMetadata({
     title: "Web Development Projects | William East",
     description: "Explore web applications, games and software projects built by William East, a web developer based in Seoul.",
-    path: "/dev"
+    path: "/projects"
   });
 
 export const createLanguageServicesMetadata = (): Metadata =>

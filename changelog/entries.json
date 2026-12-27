@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-12-27",
+    "version": "1.25.12",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Language Services now pairs Korean and English service names with animated illustrations. The experience timeline shows ongoing projects consistently across screen sizes."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.11",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Writing now features animated illustrations for each article. The archive has its own column on large screens and expands above the articles on smaller screens. Existing blog links redirect to /writing."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.10",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Each project now has its own animated pixel illustration at /projects/[slug]. Browse screenshots with thumbnails, swipes or arrow keys and open them full screen. Old project links redirect automatically."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.9",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the project gallery to /projects. Swipe through full-width screenshots, use the arrow keys, or switch to a compact list. Existing project links still work."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.8",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Redesigned Work with animated keycaps for each role. Open roles individually or expand them all, with a quieter version for visitors who prefer reduced motion."
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "version": "1.25.7",
     "changes": [

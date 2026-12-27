@@ -52,7 +52,9 @@ Use Space Grotesk for the main thesis and section titles, IBM Plex Sans for read
 
 The development preview at `/card-designs` compares five card treatments using published posts and projects: open canvas, inset surface, compact horizontal, image-led, and type-first. The root layout uses a persistent profile sidebar with route-aware navigation and a palette control in the top-right rail. Page layouts must fit the main column left by the profile; project navigation stays in the content flow to keep screenshots readable. On mobile the sidebar becomes a compact profile and navigation header. Project galleries use a responsive 16:9 frame with `object-contain` so screenshots remain fully visible.
 
-The homepage leads with “AI Engineer. / Korean ↔ English Services.” and a short introduction, followed by six project image tiles and three recent articles with dedicated homepage blurbs. Desktop uses five equal grid columns: the profile occupies the first, content spans the middle three, and the palette occupies the last. The Writing archive appears below the palette only on `/blog`, returning to the content flow on mobile. Projects use compact image-and-text rows with an ASTUTR work overview at `/dev/astutr`. Keep primary navigation lower in the desktop profile rail and compact beneath the profile on mobile. Project names and descriptions remain visible without hover. Keep the site's existing reduced-motion support in any interaction or transition.
+The homepage leads with “AI Engineer. / Korean ↔ English Services.” and a short introduction, followed by six project image tiles and three recent articles with dedicated homepage blurbs. Desktop uses five equal grid columns: the profile occupies the first, content spans the middle three, and the palette occupies the last. On `/writing`, the archive occupies the right column below the palette on wide screens. At widths up to 1100px or heights up to 440px, it expands in the flow above the articles. Keep primary navigation lower in the desktop profile rail and compact beneath the profile on mobile.
+
+The `/projects` gallery presents the newest project first. Use the same keycaps as Work to switch between full-width previews and a compact list. Project names and descriptions remain visible without hover. Visitors can swipe, drag or use arrow keys to browse screenshots. Load extra screenshots on demand and respect reduced motion. The ASTUTR work overview remains at `/projects/astutr`.
 
 Important existing interaction systems include:
 
@@ -60,7 +62,7 @@ Important existing interaction systems include:
 - keyboard and focus-aware theme drawer
 - carousels with button and drag interaction
 - project screenshot slider and lightbox
-- client-side blog tag filtering and pagination
+- server-rendered Writing pagination and expandable yearly archive
 
 Preserve these interaction/accessibility behaviors when changing surrounding layouts.
 

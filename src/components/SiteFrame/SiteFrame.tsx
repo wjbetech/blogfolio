@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ExchangeArrow from "@/components/Icons/ExchangeArrow";
 import GithubIcon from "@/components/Icons/GitHubIcon";
 import { IconBrandGithub, IconBrandLinkedin, IconMail } from "@tabler/icons-react";
 import TrackedLink from "@/components/Analytics/TrackedLink";
@@ -13,8 +14,8 @@ import styles from "./SiteFrame.module.css";
 
 const pages = [
   { href: "/work", label: "Work" },
-  { href: "/dev", label: "Projects" },
-  { href: "/blog", label: "Writing" },
+  { href: "/projects", label: "Projects" },
+  { href: "/writing", label: "Writing" },
   { href: "/language-services", label: "KR EN", exchange: true },
   { href: "/contact", label: "Contact" }
 ];
@@ -92,7 +93,6 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
       onClick={() => setNavigationOpen(false)}
     />}
     <div className={styles.frame} data-home={pathname === "/"}>
-      {pathname === "/" && <Link href="/" className={styles.mobileBrand}>William East</Link>}
       <aside
         id="site-navigation-drawer"
         className={styles.sidebar}
@@ -123,7 +123,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
           {pages.map(page => {
             const active = pathname === page.href || pathname.startsWith(`${page.href}/`);
             return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
-              {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><svg viewBox="0 0 46 26" fill="none"><path d="M3 14 C13 14 26 16 26 7 C26 -1 12 5 19 13 C24 19 34 10 43 10 M10 3 L3 14 L10 21 M36 3 L43 10 L36 17" /></svg></span> EN</> : page.label}
+              {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><ExchangeArrow /></span> EN</> : page.label}
             </Link>;
           })}
         </nav>
@@ -141,7 +141,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         </TrackedLink>
         </div>
       </aside>
-      <main id="main-content" className={styles.content}>{children}</main>
+      <main id="main-content" className={styles.content} data-writing={pathname === "/writing"}>{children}</main>
     </div>
   </>;
 }

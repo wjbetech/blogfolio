@@ -16,7 +16,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
 
   return (
     <Link
-      href={`/dev/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="block w-80 shrink-0"
       onClick={() =>
         trackAnalyticsEvent("Project Card Click", {

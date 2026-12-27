@@ -6,7 +6,7 @@ Personal website, developer portfolio, and translation/proofreading résumé —
 
 **blogfolio** is a build-time content-driven personal site for William East. Its near-term purpose is to attract:
 
-- development work through the `/dev` project portfolio
+- development work through the `/projects` portfolio
 - translation, localization, proofreading, editing, and consulting work through `/language-services`
 - supporting credibility through the blog
 
@@ -14,11 +14,11 @@ The blog covers software, life, and working in Korea, but Blogfolio is not prima
 
 ## Important routes
 
-- `/dev` — project index
-- `/dev/[slug]` — canonical project detail route
-- `/portfolio` — legacy redirect to `/dev`
-- `/portfolio/[slug]` — legacy redirect to `/dev/[slug]`
-- `/blog` — published blog posts
+- `/projects` — project index
+- `/projects/[slug]` — canonical project detail route
+- `/dev` and `/portfolio` — legacy redirects to `/projects`
+- `/dev/[slug]` and `/portfolio/[slug]` — legacy redirects to `/projects/[slug]`
+- `/writing` — published blog posts
 - `/language-services` — language-service résumé and experience
 - `/contact` — contact form
 

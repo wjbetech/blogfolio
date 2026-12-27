@@ -59,13 +59,11 @@ function paintTower(ctx: Paint, body: string, light: string) {
   ctx.fillRect(-1.5, -159, 3, 2);
 }
 
-function paintHorizon(sky: Paint, city: Paint, w: number, h: number, colors: Palette) {
+function paintHorizon(sky: Paint, city: Paint, { w, h, colors, unit, horizon }: Scene) {
   const random = randomSource();
   const { ink, mist, jade, gold, violet } = colors;
   const shade = colors.dark ? mix(mist, "#0c1120", 50) : ink;
   const mobile = w < 768;
-  const unit = Math.min(w / 1120, h / 720, 1.7);
-  const horizon = h * (mobile ? .79 : .7);
   sky.clearRect(0, 0, w, h);
   sky.save();
 
@@ -298,23 +296,31 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
   const bladeCount = Math.floor(w * (.85 + fullness * .55));
   const grassHeight = Math.min(h * (.65 + fullness * .35), w * .85);
   const edgeRise = .055 + fullness * .06;
+  const meadowY = (edge: number) => h * ((mobile ? .945 : .888) - edgeRise * edge ** 2);
   const blades = Array.from({ length: bladeCount }, (_, i) => {
     const x = random() * w;
     const depth = i / bladeCount;
     const edge = Math.abs(2 * x / w - 1);
     const y = h * ((mobile ? .9 : .82) + depth * .12 - edge ** 2 * edgeRise);
+    const length = grassHeight * (.014 + random() ** 2 * (mobile ? .075 : .115)) * (.4 + depth + edge * .55);
+    const lean = random() * .45 - .18;
+    const seed = i % 17 === 0 && length > h * .08;
+    // The opaque meadow covers the roots. Test the entire sway of each blade
+    // (including the seed head) once, keeping its original paint order and layer.
+    const reach = length * (Math.abs(lean) + .27) * 1.2 + 4;
+    const ground = meadowY(Math.max(0, edge - 2 * reach / w)) + 2;
+    if (y - length - (seed ? 10 : 0) > ground) return null;
     return {
       x, y, base: (1 + depth * 2.4) * (.65 + fullness * .35),
       sinA: .19 * Math.sin(x * .012), cosA: .19 * Math.cos(x * .012),
       sinB: .08 * Math.sin(x * .027), cosB: .08 * Math.cos(x * .027),
-      length: grassHeight * (.014 + random() ** 2 * (mobile ? .075 : .115)) * (.4 + depth + edge * .55),
-      lean: random() * .45 - .18,
+      length, lean, seed, extend: y < ground,
     };
   });
   const meadow = new Path2D();
   meadow.moveTo(0, h);
   for (let x = 0; x <= w + 2; x += 2) {
-    meadow.lineTo(x, h * ((mobile ? .945 : .888) - edgeRise * (2 * x / w - 1) ** 2));
+    meadow.lineTo(x, meadowY(2 * x / w - 1));
   }
   meadow.lineTo(w, h);
   const gradients = paints.map(paint => {
@@ -341,7 +347,9 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
       const tips = new Path2D();
       ctx.beginPath();
       for (let i = Math.floor(blades.length * layer / 3); i < Math.floor(blades.length * (layer + 1) / 3); i++) {
-        const { x, y, length, base, lean, sinA, cosA, sinB, cosB } = blades[i];
+        const blade = blades[i];
+        if (!blade) continue;
+        const { x, y, length, base, lean, sinA, cosA, sinB, cosB, seed, extend } = blade;
         const gust = sinA * cosWind - cosA * sinWind + cosB * cosTime + sinB * sinTime;
         const bend = length * (lean + gust);
         if (i % 3 === 0 && length > h * .036) {
@@ -350,7 +358,7 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
           tips.quadraticCurveTo(x + bend * .63 + side * base * .6, y - length * .86,
             x + bend * .36 + side * base * .64, y - length * .65);
         }
-        if (i % 17 === 0 && length > h * .08) {
+        if (seed) {
           // Tapered seed heads follow the moving tip of the same stem.
           const tip = x + bend, top = y - length;
           ctx.moveTo(tip, top + 1);
@@ -360,8 +368,10 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
         ctx.moveTo(x - base, y);
         ctx.quadraticCurveTo(x, y - length * .68, x + bend, y - length);
         ctx.quadraticCurveTo(x + base, y - length * .6, x + base, y);
-        ctx.lineTo(x + base, h);
-        ctx.lineTo(x - base, h);
+        if (extend) {
+          ctx.lineTo(x + base, h);
+          ctx.lineTo(x - base, h);
+        }
         ctx.closePath();
       }
       ctx.fill();
@@ -378,7 +388,10 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
   };
 }
 
-export type Scene = { w: number; h: number; ratio: number; colors: Palette };
+export type Scene = {
+  w: number; h: number; ratio: number; colors: Palette;
+  unit: number; horizon: number; offsets: number[];
+};
 export type Update = { scene: Scene } | { playing: boolean } | { moving: boolean };
 
 // The worker and the main-thread fallback run exactly the same drawing code.
@@ -387,17 +400,20 @@ export function createRenderer(layers: (HTMLCanvasElement | OffscreenCanvas)[]) 
   let moving = false;
   let paint: (() => void) | undefined;
 
-  function resize({ w, h, ratio, colors }: Scene) {
+  function resize(scene: Scene) {
+    const { w, h, ratio, colors, offsets } = scene;
     const [sky, city, air, field] = layers.map((canvas, index) => {
-      canvas.width = w * ratio;
-      canvas.height = h * ratio * (index === 3 ? .6 : 1);
+      const width = Math.floor(w * ratio);
+      const height = Math.floor((h - offsets[index]) * ratio);
+      // Reuse backing buffers on theme changes instead of resetting all four.
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Landscape canvas unavailable");
-      ctx.scale(ratio, ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, -offsets[index] * ratio);
       return ctx;
     });
-    field.translate(0, -h * .4);
-    const details = paintHorizon(sky, city, w, h, colors);
+    const details = paintHorizon(sky, city, scene);
     const weather = createWeather(w, h, colors.ink);
     const grass = createGrass(field, w, h, colors);
     grassTime = time;

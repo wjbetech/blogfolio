@@ -9,8 +9,7 @@ const directoryFor = (pathname: string) => {
   if (pathname === "/font-playground") return "blogfolio/type-study";
   if (pathname === "/contact") return "blogfolio/contact";
   if (pathname === "/language-services" || pathname.startsWith("/language-services/")) return "blogfolio/language";
-  if (pathname === "/dev" || pathname.startsWith("/dev/")) return `blogfolio${pathname}`;
-  if (pathname === "/blog" || pathname.startsWith("/blog/")) return `blogfolio${pathname}`;
+  if (pathname === "/writing" || pathname.startsWith("/writing/")) return `blogfolio${pathname}`;
   return `blogfolio${pathname}`;
 };
 

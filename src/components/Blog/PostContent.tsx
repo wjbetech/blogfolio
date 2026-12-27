@@ -163,6 +163,8 @@ export default function PostContent({ code }: PostContentProps) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt={caption}
+            loading="lazy"
+            decoding="async"
             className="h-auto w-full max-w-full rounded-lg border border-accent-100/10 object-cover"
             {...props}
           />

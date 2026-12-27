@@ -6,7 +6,7 @@ import { getPublishedBlogCards, getPublishedProjectCards } from "@/lib/homeCards
 export default function Page() {
   const personJsonLd = createPersonJsonLd();
   const webSiteJsonLd = createWebSiteJsonLd();
-  const blogCards = getPublishedBlogCards();
+  const blogCards = getPublishedBlogCards(3);
   const projectCards = getPublishedProjectCards();
 
   return (

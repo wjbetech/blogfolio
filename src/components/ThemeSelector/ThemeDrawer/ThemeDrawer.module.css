@@ -12,7 +12,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding-block: 8px;
+  padding-block: 4px;
+}
+
+.drawerGrid button:focus-visible,
+.closeButton:focus-visible {
+  outline: 2px solid var(--headline);
+  outline-offset: 3px;
 }
 
 .carouselArea {
@@ -25,17 +31,15 @@
 
 .closeButton {
   position: absolute;
-  top: 0;
+  top: 4px;
   right: calc(max(24px, (100vw - 1440px) / 2 + 24px) + (min(100vw, 1440px) - 144px) / 10 - 24px);
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
 }
 
 @media (max-width: 767px) {
   .drawerGrid { padding-inline: 16px; }
   .closeButton {
     right: 12px;
-    width: 40px;
-    height: 40px;
   }
 }

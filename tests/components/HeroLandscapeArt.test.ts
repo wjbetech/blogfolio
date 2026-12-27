@@ -1,4 +1,5 @@
 import { createFlags, createWeather, breeze } from "@/components/HomeDesigns/LandscapeDetails";
+import { createRenderer } from "@/components/HomeDesigns/LandscapeRenderer";
 import { paintTemple } from "@/components/HomeDesigns/Temple";
 
 function canvasContext() {
@@ -19,13 +20,61 @@ function canvasContext() {
 }
 
 beforeAll(() => {
-  Object.defineProperty(globalThis, "Path2D", { configurable: true, value: class Path {} });
+  Object.defineProperty(globalThis, "Path2D", { configurable: true, value: class Path {
+    moveTo() {}
+    lineTo() {}
+    closePath() {}
+    quadraticCurveTo() {}
+    rect() {}
+    addPath() {}
+  } });
+  Object.defineProperty(globalThis, "DOMMatrix", { configurable: true, value: class Matrix {
+    translate() { return this; }
+  } });
   jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => canvasContext().context);
 });
 
 afterAll(() => {
   jest.restoreAllMocks();
   Reflect.deleteProperty(globalThis, "Path2D");
+  Reflect.deleteProperty(globalThis, "DOMMatrix");
+});
+
+it("crops transparent rows, reuses the buffers on palette changes and stops painting on pause", () => {
+  jest.useFakeTimers();
+  try {
+    const contexts = Array.from({ length: 4 }, canvasContext);
+    const layers = contexts.map(({ context }) => {
+      const canvas = document.createElement("canvas");
+      Object.defineProperty(canvas, "getContext", { value: () => context });
+      return canvas;
+    });
+    const render = createRenderer(layers);
+    const scene = {
+      w: 320, h: 600, ratio: 2, unit: 320 / 1120, horizon: 474,
+      offsets: [360, 410, 0, 438],
+      colors: { ink: "#243654", mist: "#F2F5F8", jade: "#356F82", gold: "#87552C", violet: "#6D5C82", dark: false },
+    };
+    render({ scene });
+    expect(layers.map(layer => layer.height)).toEqual([480, 380, 1200, 324]);
+    const field = contexts[3].calls;
+    expect(field.get("setTransform")).toHaveBeenCalledWith(2, 0, 0, 2, 0, -876);
+    const height = jest.spyOn(layers[3], "height", "set");
+    render({ scene: { ...scene, colors: { ...scene.colors, dark: true } } });
+    expect(height).not.toHaveBeenCalled();
+    const clears = field.get("clearRect")!;
+    jest.advanceTimersByTime(80);
+    expect(clears).toHaveBeenCalledTimes(2);
+    render({ playing: true });
+    jest.advanceTimersByTime(80);
+    const painted = clears.mock.calls.length;
+    expect(painted).toBeGreaterThan(2);
+    render({ playing: false });
+    jest.advanceTimersByTime(80);
+    expect(clears).toHaveBeenCalledTimes(painted);
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 it("paints the temple with the selected theme colors", () => {

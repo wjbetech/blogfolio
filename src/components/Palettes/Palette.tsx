@@ -33,6 +33,8 @@ export default function Palette({
   return (
     <div className="flex flex-col items-center gap-2 shrink-0" style={{ width: PALETTE_CARD_WIDTH }}>
       <button
+        type="button"
+        aria-label={palette.name}
         onClick={() => onSelect(palette.id)}
         aria-pressed={selected}
         className={

@@ -23,7 +23,7 @@ const BlogCarousel = React.forwardRef<CarouselHandle, BlogCarouselProps>(functio
     <section className="mt-12">
       <div className="flex items-center justify-between">
         <div className="flex items-center pl-6">
-          <h2 className="text-2xl font-semibold font-serif text-headline">Blogs</h2>
+          <h2 className="text-2xl font-semibold font-serif text-headline">Writing</h2>
           <CarouselControls
             onPrev={() => innerRef.current?.scrollLeft()}
             onNext={() => innerRef.current?.scrollRight()}
@@ -32,9 +32,9 @@ const BlogCarousel = React.forwardRef<CarouselHandle, BlogCarouselProps>(functio
         </div>
         <div>
           <Link
-            href="/blog"
+            href="/writing"
             className="flex items-baseline gap-2 relative pb-1 text-sm lg:text-lg transition-colors text-link after:absolute after:bottom-px after:-left-1.5 after:right-0 after:h-3 after:bg-accent-100/50 after:origin-left after:transform after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100 after:-z-10">
-            <span>See all blogs</span>
+            <span>See all articles</span>
           </Link>
         </div>
       </div>

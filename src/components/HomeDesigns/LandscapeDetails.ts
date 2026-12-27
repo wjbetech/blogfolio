@@ -48,18 +48,18 @@ function koreanFlag() {
 
 export function createFlags(width: number, horizon: number, unit: number, red: string) {
   const flag = koreanFlag();
+  const tower = width * .126;
+  const size = Math.max(23, unit * 42);
   return (ctx: Paint, time: number) => {
-    const tower = width * .126;
-    const size = Math.max(23, unit * 42);
-    const wave = (u: number, x: number) => u * (
-      .08 * Math.sin(u * 7 - time * 3.2 + x * .012) + breeze(x, time) * .32
-    );
+    // All strips on a flag share the same wind at its pole.
+    const wind = breeze(tower, time) * .32;
+    const phase = tower * .012 - time * 3.2;
     ctx.save();
     ctx.translate(tower, horizon - unit * 214);
     for (let i = 0; i < 36; i++) {
       const u = i / 36;
-      const y = wave(u, tower) * size;
-      const fold = Math.cos(u * 7 - time * 3.2 + tower * .012);
+      const y = u * (.08 * Math.sin(u * 7 + phase) + wind) * size;
+      const fold = Math.cos(u * 7 + phase);
       ctx.drawImage(flag, i * 6, 0, 6, 144, u * size, y, size / 36 + .55, size * 2 / 3);
       ctx.fillStyle = fold > 0 ? "#fff3bd" : "#20274a";
       ctx.globalAlpha = fold > 0 ? .16 * fold : -.24 * fold;
@@ -70,18 +70,23 @@ export function createFlags(width: number, horizon: number, unit: number, red: s
 
     for (const side of [-1, 1]) {
       const x = width * temple.position + side * temple.pole * unit;
+      const wind = breeze(x, time) * .32;
+      const phase = x * .012 - time * 3.2;
       ctx.save();
       ctx.translate(x, horizon + (temple.base + temple.flag) * unit);
       ctx.scale(side * unit, unit);
       for (let i = 0; i < 34; i++) {
         const u = i / 34;
-        const y = wave(u, x) * 46 + 4 * u;
+        const wave = Math.sin(7 * u + phase);
+        const y = u * (.08 * wave + wind) * 46 + 4 * u;
         const cut = Math.max(0, i - 23) * .72;
         ctx.fillStyle = red;
         ctx.fillRect(i, y, 1.35, 7.5 - cut);
         ctx.fillRect(i, y + 7.5 + cut, 1.35, 7.5 - cut);
-        ctx.fillStyle = "rgba(30,10,10," + (.12 + .11 * Math.sin(7 * u - time * 3.2 + x * .012)) + ")";
+        ctx.fillStyle = "#1e0a0a";
+        ctx.globalAlpha = .12 + .11 * wave;
         ctx.fillRect(i, y, 1.35, 7.5 - cut);
+        ctx.globalAlpha = 1;
       }
       ctx.restore();
     }
@@ -98,6 +103,7 @@ export function createWeather(w: number, h: number, ink: string) {
   return (ctx: Paint, time: number) => {
     const phase = (initial + .18 + time / 30) % 4;
     const season = Math.floor(phase);
+    const speed = [.052, .42, .073, .043][season];
     const strength = Math.min(1, (1 - phase % 1) * 6, phase % 1 * 6);
     ctx.save();
     ctx.fillStyle = ["#db809a", ink, "#bd6023", "#fff"][season];
@@ -105,7 +111,7 @@ export function createWeather(w: number, h: number, ink: string) {
     ctx.lineWidth = .65;
     ctx.beginPath();
     for (const p of particles) {
-      const y = ((p.y + time * p.speed * [.052, .42, .073, .043][season]) % 1) * h;
+      const y = ((p.y + time * p.speed * speed) % 1) * h;
       const x = p.x * w + Math.sin(time * .8 + p.y * 20) * 18 + breeze(p.x * w, time) * 26;
       const edge = Math.min(1, Math.abs(x / w - .5) * 3);
       if (season === 1) {

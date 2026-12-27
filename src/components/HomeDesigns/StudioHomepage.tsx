@@ -35,6 +35,10 @@ function ProjectImage({ project }: { project: ProjectCardData }) {
 export default function StudioHomepage({ posts, projects }: { posts: BlogCardData[]; projects: ProjectCardData[] }) {
   const featured = projects.find((project) => project.slug === "wordweb") ?? projects[0];
   const selectedProjects = [...(featured ? [featured] : []), ...projects.filter((project) => project.slug !== featured?.slug)].slice(0, 6);
+  const dinospotter = projects.find((project) => project.slug === "dinospotter");
+  if (dinospotter && !selectedProjects.some((project) => project.slug === dinospotter.slug)) {
+    selectedProjects.push(dinospotter);
+  }
   const projectSubtitles: Record<string, string> = {
     "wordweb": "Explore meanings",
     "orbit": "Personal productivity",
@@ -42,6 +46,7 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
     "atomology": "Periodic table game",
     "wowcomps": "Classic WoW raid planning",
     "cabin-chat": "Self-hosted real-time chat",
+    "dinospotter": "Interactive fossil atlas",
   };
 
   const releases = getChangelogSlice(0, 25);
@@ -67,12 +72,12 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
             {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
               <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
               <div>
-                <h3><Link href={`/blog/${post.slug}`}><TitleWithArrow title={post.title} /></Link></h3>
+                <h3><Link href={`/writing/${post.slug}`}><TitleWithArrow title={post.title} /></Link></h3>
                 <p className={styles.postBlurb}>{post.homeBlurb}</p>
               </div>
             </article>)}
             <div className={styles.morePosts}>
-              <Link href="/blog">View more articles</Link>
+              <Link href="/writing">View more articles</Link>
             </div>
           </div>
         </section>
@@ -80,10 +85,10 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
         {selectedProjects.length > 0 && <section className={styles.featured} aria-labelledby="projects-heading">
           <div className={styles.sectionHeading}>
             <h2 id="projects-heading">Projects</h2>
-            <Link href="/dev">View all</Link>
+            <Link href="/projects">View all</Link>
           </div>
           <div>
-            {selectedProjects.map((project) => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
+            {selectedProjects.map((project) => <Link key={project.slug} href={`/projects/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
               <div className={styles.projectTileImage}>
                 <ProjectImage project={project} />
               </div>
@@ -118,8 +123,8 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
           <div>
             <h3>Development</h3>
             <Link href="/work">Work experience</Link>
-            <Link href="/dev">All projects</Link>
-            <Link href="/blog">Writing archive</Link>
+            <Link href="/projects">All projects</Link>
+            <Link href="/writing">Writing archive</Link>
           </div>
           <div>
             <h3>Language services</h3>

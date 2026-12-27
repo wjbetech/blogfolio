@@ -5,9 +5,9 @@ This file is the short handoff for the next coding agent. It records decisions a
 ## Settled product decisions
 
 - Blogfolio serves development, language-service, and supporting blog goals.
-- `/dev/[slug]` is the canonical project-detail route.
-- `/portfolio` redirects to `/dev`.
-- `/portfolio/[slug]` redirects to `/dev/[slug]`.
+- `/projects/[slug]` is the canonical project-detail route.
+- `/portfolio` and `/dev` redirect to `/projects`.
+- `/portfolio/[slug]` and `/dev/[slug]` redirect to `/projects/[slug]`.
 - `draft` is a real publication state.
 - Drafts must not be publicly generated, listed, navigable, included in RSS, included in the sitemap, or included in JSON-LD collections.
 - `content/posts/2026-08-22-state-of-models-agentic-coding.md` is `published` (2026-08-22); there are currently no drafts.
@@ -28,12 +28,12 @@ This file is the short handoff for the next coding agent. It records decisions a
 
 The canonical route and publication contract is now in place:
 
-- `/dev/[slug]` is the canonical project-detail route everywhere.
-- `/portfolio` → `/dev` and `/portfolio/[slug]` → `/dev/[slug]` redirects are preserved and verified.
+- `/projects/[slug]` is the canonical project-detail route everywhere.
+- Both legacy sections redirect directly to the corresponding index or detail page under `/projects`.
 - Draft posts and projects are not publicly generated or listed; draft slugs return 404.
 - The publication boundary is centralized in `src/lib/content.ts` and applied to pages, carousels, archives, navigation, RSS, sitemap, and JSON-LD.
-- `scripts/validate-content.mjs` validates project routes against `/dev/[slug]`.
-- Tests added in `tests/routes/` cover sitemap/RSS draft exclusion and legacy redirects; the JSON-LD collection fixtures use `/dev`.
+- `scripts/validate-content.mjs` validates project routes against `/projects/[slug]`.
+- Tests in `tests/routes/` cover sitemap/RSS draft exclusion and legacy redirects. The JSON-LD collection fixtures use `/projects`.
 
 ## Phase 2 — Controlled Markdown/MDX article system ✅ (complete, merged via PR #95)
 

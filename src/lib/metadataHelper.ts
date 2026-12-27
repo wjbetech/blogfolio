@@ -22,7 +22,7 @@ export function serializeJsonLd(value: unknown) {
 export function createBlogPostingJsonLd(
   post: Pick<Post, "slug" | "title" | "excerpt" | "coverImage" | "images" | "publishedAt" | "updatedAt" | "tags">
 ) {
-  const postUrl = toAbsoluteStructuredDataUrl(`/blog/${post.slug}`);
+  const postUrl = toAbsoluteStructuredDataUrl(`/writing/${post.slug}`);
   const images = toAbsoluteStructuredDataUrls([post.coverImage, ...(post.images ?? [])]);
 
   return {
@@ -42,7 +42,7 @@ type ProjectsCollectionJsonLdOptions = {
   pagePath: string;
   pageTitle: string;
   pageDescription: string;
-  projects: Array<Pick<Project, "title" | "description" | "images" | "link" | "repo" | "status">>;
+  projects: Array<Pick<Project, "title" | "description" | "images" | "slug" | "status">>;
 };
 
 export function createPersonJsonLd() {
@@ -71,7 +71,7 @@ export function createWebSiteJsonLd() {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/blog?q={search_term_string}`
+        urlTemplate: `${SITE_URL}/writing?q={search_term_string}`
       },
       "query-input": "required name=search_term_string"
     }
@@ -93,7 +93,7 @@ export function createProjectsCollectionJsonLd({
       "@type": "CreativeWork",
       name: project.title,
       description: project.description?.trim() || undefined,
-      url: toAbsoluteStructuredDataUrl(project.link || project.repo),
+      url: toAbsoluteStructuredDataUrl(`/projects/${project.slug}`),
       image: toAbsoluteStructuredDataUrls(project.images ?? [])[0] || undefined
     }
   }));

@@ -1,24 +1,27 @@
-export const temple = { position: .865, base: -23, pole: 87, flag: -83 };
+import { glow, mix, randomSource, type Paint } from "./LandscapeScene";
+
+export const temple = { position: .84, base: -23, pole: 87, flag: -83 };
 
 export function paintTemple(
-  ctx: import("./LandscapeDetails").Paint,
+  ctx: Paint,
   colors: { ink: string; mist: string; gold: string; violet: string },
   ground: number,
+  span = 1100,
+  bank = 80,
 ) {
-  const mix = (a: string, b: string, n = 70) => `color-mix(in srgb, ${a} ${n}%, ${b})`;
+  const random = randomSource(43);
   const shade = mix("#121321", colors.violet, 87);
-  const slate = mix("#394154", colors.violet);
-  const jade = mix("#277267", colors.violet, 78);
-  const lacquer = mix("#902f21", colors.gold, 83);
-  const brass = mix("#ffce77", colors.gold);
-  const stone = mix("#716471", colors.mist);
+  const slate = mix("#283650", colors.violet, 79);
+  const jade = mix("#12887a", colors.violet, 82);
+  const lacquer = mix("#b13623", colors.gold, 91);
+  const brass = mix("#ffd483", colors.gold, 77);
+  const stone = mix("#77697a", colors.mist, 77);
   const light = "#fff0b5";
-  type Paint = string | CanvasGradient;
-  function rect(fill: Paint, x: number, y: number, w: number, h: number) {
+  function rect(fill: string | CanvasGradient, x: number, y: number, w: number, h: number) {
     ctx.fillStyle = fill;
     ctx.fillRect(x,y,w,h);
   }
-  function shape(fill: Paint, d: string) {
+  function shape(fill: string | CanvasGradient, d: string) {
     ctx.fillStyle = fill;
     ctx.fill(new Path2D(d));
   }
@@ -27,15 +30,9 @@ export function paintTemple(
     stops.forEach((color,i) => g.addColorStop(i/(stops.length-1),color));
     return g;
   }
-  function glow(x: number,y: number,r: number,color: string) {
-    const g = ctx.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,color);
-    g.addColorStop(1,"transparent");
-    rect(g,x-r,y-r,2*r,2*r);
-  }
   function lantern(x: number,y: number) {
     rect(shade,x-.5,y-12,1,18);
-    glow(x,y,18,"#ff923999");
+    glow(ctx,x,y,17,"#ff7321",.73);
     rect(lacquer,x-3,y-5,6,10);
     rect(ramp(y-4,8,"#ff7438",light,"#ff9335"),x-3.6,y-4,7.2,8);
     rect(brass,x-.5,y+5,1,4);
@@ -44,8 +41,17 @@ export function paintTemple(
   // Broken granite ledges descend into the wooded valley.
   const rock = mix(slate, stone, 62);
   const moss = mix(shade, jade, 68);
-  shape(ramp(0,185,slate,shade),`M-82 -4 H82 L106 16 122 19 145 43 240 82 V${ground}
-    H-970 V380 Q-705 342 -485 238 Q-316 191 -270 144 L-231 132 -206 103 -181 96 -166 69 -137 57 -119 28 -99 23 Z`);
+  const shore = bank + 22;
+  const inlet = -span * .21;
+  const cliff = new Path2D(`M-82 -4 H82 L106 16 122 19 145 43 ${span * .18} 61 V${ground}
+    H${-span * .46} Q${-span * .342} ${ground * .85} ${-span * .29} ${shore + (ground - shore) * .55}
+    L${inlet * 1.2} ${shore + (ground - shore) * .44} ${inlet} ${shore + 21}
+    L${inlet * 1.06} ${shore + 12} ${inlet * .91} ${shore + 6}
+    L${inlet * .85} ${shore - 7} -141 82 -132 79 -122 60 -114 51 -98 23 Z`);
+  ctx.save();
+  ctx.fillStyle = ramp(0,195,slate,shade);
+  ctx.fill(cliff);
+  ctx.clip(cliff);
   shape(rock,"M-99 23 L-119 28 -137 57 -166 69 -181 96 -206 103 -231 132 -186 118 -151 85 -126 82 -87 47 Z");
   shape(slate,"M-119 28 L-137 57 -166 69 -175 85 -147 68 -132 65 Z M-130 76 L-160 111 -118 93 -77 60 Z");
   shape(shade,"M-181 96 L-151 85 -186 118 -228 143 -203 114 Z M-111 66 L-146 124 -92 94 -46 65 Z");
@@ -55,14 +61,38 @@ export function paintTemple(
   shape(ramp(55,90,slate,shade),"M-98 58 H104 L151 115 75 93 44 108 14 100 -36 108 -75 86 -137 116 Z");
   shape(stone,"M-32 100 L32 100 9 106 -48 113 -72 127 -53 111 Z");
   shape(rock,"M-48 113 L9 106 -32 116 -87 144 -72 127 Z");
+  shape(moss,"M-201 134 L-133 80 -107 72 -84 52 -54 60 -28 79 -100 91 -139 128 Z M37 86 L73 41 129 58 154 130 94 102 Z");
+  shape(moss,`M${inlet} ${shore} L-127 97 -82 84 -142 117 -152 140 Z`);
+  shape(rock,"M-137 108 L-87 85 -78 68 -51 53 -74 86 Z M38 105 L61 82 96 79 63 87 Z");
+  // A narrow path winds out of the landing and disappears between the pines.
+  shape(mix(slate, stone, 52),"M-31 100 H32 Q-97 131 -89 145 L-68 157 Q-36 175 -156 207 L-85 165 -119 154 Q-158 137 -31 100 Z");
+  shape(stone, "M-31 100 H32 Q-25 108 -92 136 L-112 136 Q-98 123 -31 100 Z M-115 150 L-87 149 -67 162 -98 157 Z");
+  for (const [x, y] of [[-53,116],[-82,124],[-112,136],[-104,151],[-78,161]]) {
+    rect(shade,x-1,y-9,2,10);
+    glow(ctx,x,y-9,9,"#ff9836",.5);
+    rect(light,x-1.6,y-11,3.2,4);
+  }
+  ctx.restore();
 
   // The worn, staggered stones of the retaining wall.
-  for (let row=0; row<10; row++) {
-    const width = 78 + row*3;
-    rect(shade,-width,row*6,width*2,6);
-    for (let x=-width; x<width-10; x+=14) {
-      const left = x + row%2*6;
-      rect(ramp(6*row,6,stone,slate,shade),left,row*6,13.4,5.6);
+  shape(shade,"M-76 0 H76 L88 52 H-88Z");
+  for (let row=0; row<9; row++) {
+    const width = 75 + row*1.3;
+    for (let x=-width; x<width-7; x+=13) {
+      const left = x + row%2*5;
+      rect(mix(slate,stone,38+random()*46),left,row*5.7,12.3,5.2);
+      rect("#ffc8874d",left,row*5.7,12.3,.75);
+    }
+  }
+  rect(stone,-82,-2,164,5);
+  rect(brass,-82,-2,164,.95);
+  for (const side of [-1,1]) {
+    rect(lacquer,side < 0 ? -81 : 14,-10,67,2);
+    rect(brass,side < 0 ? -81 : 14,-10,67,.7);
+    for (let i=0;i<=7;i++) {
+      const x=side*(15 + i*9.2);
+      rect(lacquer,x-1,-10,2,9);
+      rect(brass,x-1.5,-12,3,2);
     }
   }
   // The middle doorway spans x = -12 to 12. Keep the landing and
@@ -112,16 +142,25 @@ export function paintTemple(
     ctx.save();
     ctx.translate(0,y);
     ctx.scale(scale,scale);
-    shape(shade,"M-99 -18 Q-75 9 0 7 Q75 9 99 -18 Q50 -5 0 -36 Z");
-    shape(ramp(-36,40,shade,slate,shade),"M-99 -18 Q-62 -15 -38 -36 H38 Q62 -15 99 -18 Q68 1 0 0 Q-68 1 -99 -18");
+    shape(shade,"M-102 -23 Q-73 12 0 8 Q73 12 102 -23 Q50 -5 0 -36 Z");
+    shape(jade,"M-98 -19 Q-68 5 0 3 Q68 5 98 -19 Q69 9 0 6 Q-69 9 -98 -19");
+    shape(ramp(-36,40,shade,slate,shade),"M-102 -23 Q-63 -16 -38 -36 H38 Q63 -16 102 -23 Q68 1 0 0 Q-68 1 -102 -23");
+    const tile = mix(slate, "#b7b4bf", 81);
     for(let i=-32;i<=32;i++) {
-      const u=i/32, x=u*96, edge=-16*Math.abs(u)**3;
-      shape(mix(slate,colors.ink,76),`M${u*38} -35 Q${x*.72} -12 ${x} ${edge} h1.35 Q${x*.72+1} -12 ${u*38} -35`);
+      const u=i/32, x=u*97, edge=-19*Math.abs(u)**3;
+      shape(tile,`M${u*38} -35 Q${x*.72} -13 ${x} ${edge} h1.15 Q${x*.72+1} -13 ${u*38} -35`);
       rect(i%3===0?brass:jade,x,edge+1,1.8,2);
     }
-    shape(brass,"M-100 -19 Q-71 0 0 0 Q71 0 100 -19 Q72 2 0 1 Q-72 2 -100 -19");
-    shape(slate,"M-46 -44 Q-39 -36 0 -39 Q39 -36 46 -44 L40 -33 H-40 Z");
-    rect(brass,-41,-37,82,1);
+    shape(brass,"M-103 -24 Q-68 0 0 0 Q68 0 103 -24 Q67 2 0 1 Q-67 2 -103 -24");
+    shape(slate,"M-46 -48 Q-39 -36 0 -39 Q39 -36 46 -48 L40 -33 H-40 Z");
+    rect(brass,-40,-37,80,1);
+    for (const side of [-1,1]) {
+      ctx.save();
+      ctx.scale(side,1);
+      shape(shade,"M35 -35 Q52 -43 45 -50 Q48 -43 38 -42 Z M88 -21 Q104 -20 102 -29 L99 -25 94 -24Z");
+      shape(side < 0 ? brass : tile,"M38 -36 Q55 -18 100 -22 Q58 -16 38 -34Z");
+      ctx.restore();
+    }
     ctx.restore();
   }
   for(const side of [-1,1]) {
@@ -129,13 +168,14 @@ export function paintTemple(
     rect(shade,x-1,temple.flag,2,87);
     rect(brass,x-1,temple.flag-3,2,4);
   }
-  hall(-49,3);
-  roof(-92,.72);
+  hall(-56,3);
+  roof(-99,.76);
   hall(0,5);
   roof(-43,1);
   for(const side of [-1,1]) {
     lantern(side*68,-36);
-    lantern(side*48,-86);
+    lantern(side*48,-93);
   }
-  glow(0,-15,41,"#ffae434d");
+  glow(ctx,0,-15,41,"#ffae43",.27);
+  return cliff;
 }

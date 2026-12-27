@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
 import styles from "./StudioHomepage.module.css";
-import type { Scene, Update } from "./LandscapeRenderer";
+import { landscapeLayout, type Scene } from "./LandscapeScene";
+import type { Update } from "./LandscapeRenderer";
 
 // The palette data uses six-digit hex. Judge the background, not the accent hue.
 function isDarkBackground(hex: string) {
@@ -82,24 +83,13 @@ export default function HeroLandscape() {
       const mist = token("bg-100");
       const colors = { ink: token("headline"), mist, dark: isDarkBackground(mist), jade: token("accent-100"),
         gold: token("accent-200"), violet: token("accent-300") };
-      host.toggleAttribute("data-dark", colors.dark);
-      const mobile = w < 768;
-      const ratio = Math.min(devicePixelRatio, mobile ? 2 : 1.5);
-      const unit = Math.min(w / 1120, h / 720, 1.7);
-      const horizon = h * (mobile ? .79 : .7);
-      // Skip transparent rows above the sun's halo, tower and tallest seed heads.
-      // Weather still needs the entire sky. Align each crop to a backing pixel.
-      const offsets = [
-        horizon - (123 + 265) * unit,
-        horizon - 214 * unit,
-        0,
-        h * (mobile ? .75 : .55) - 10,
-      ].map(top => Math.max(0, Math.floor((top - 2) * ratio) / ratio));
+      host.dataset.tone = colors.dark ? "dark" : "light";
+      const layout = landscapeLayout(w, h, Math.min(devicePixelRatio, w < 768 ? 2 : 1.5));
       layers.forEach((canvas, i) => {
-        canvas.style.top = offsets[i] + "px";
-        canvas.style.height = h - offsets[i] + "px";
+        canvas.style.top = layout.offsets[i] + "px";
+        canvas.style.height = h - layout.offsets[i] + "px";
       });
-      scene = { w, h, colors, ratio, unit, horizon, offsets };
+      scene = { ...layout, colors };
       render?.({ scene });
       onScroll();
     }

@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-27",
+    "version": "1.25.13",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Redrew the homepage view of Seoul with layered mountains, a lantern-lit temple and reflections on the Han River. The landscape frames the introduction on both phones and larger screens."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "version": "1.25.12",
     "changes": [
       {

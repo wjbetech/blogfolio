@@ -14,15 +14,18 @@
   display:grid;
   place-items:center;
   min-height:calc(100svh - 88px);
-  padding:5.5svh 0 23.5svh;
+  padding:3svh 0 27svh;
   text-align:center;
   isolation:isolate;
 }
 .body section { position:relative }
 .copy p { margin-inline:auto }
-.scene:has([data-dark]) ~ .copy p {
+.scene:has([data-tone="dark"]) ~ .copy p {
   color:color-mix(in srgb,var(--paragraph) 58%,white);
 }
+/* Keep bright accent inks legible against the pale sky in light palettes. */
+.scene:has([data-tone="light"]) ~ .copy h1 span { color:oklch(from var(--link) min(l,.56) c h) }
+.scene:has([data-tone="light"]) ~ .copy p a { color:color-mix(in srgb,var(--link) 72%,black) }
 
 .scene {
   position:absolute;
@@ -33,10 +36,9 @@
   z-index:-1;
   overflow:hidden;
   background:
-    radial-gradient(ellipse 45% 58% at 50% 40%,var(--bg-100) 15%,transparent 100%),
-    radial-gradient(ellipse 60% 25% at 35% 68%,color-mix(in srgb,var(--accent-200) 32%,transparent),transparent),
-    linear-gradient(transparent,color-mix(in srgb,var(--accent-300) 22%,transparent) 28%,var(--bg-200) 64%,var(--bg-100));
-  mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent 100%);
+    radial-gradient(ellipse 48% 62% at 50% 38%,var(--bg-100) 28%,transparent),
+    linear-gradient(transparent,color-mix(in srgb,var(--accent-300) 16%,transparent) 44%,var(--bg-200));
+  mask-image:linear-gradient(transparent,#000 15%,#000 84%,#000e 88%,#0007 94%,#0001 99%,transparent);
 }
 .layers,.layers canvas { position:absolute; inset:0; width:100%; height:100% }
 .layers canvas:last-child { top:40%; height:60% }
@@ -59,7 +61,7 @@
 .pause:focus-visible { outline:2px solid var(--link); outline-offset:3px }
 .postMeta { font:500 15px var(--font-sans),sans-serif }
 .body h1 {
-  font-size:clamp(42px,7.8vw,108px);
+  font-size:clamp(56px,min(7.8vw,12.5svh),108px);
   letter-spacing:-.065em;
   line-height:1.02;
   margin:24px 0;
@@ -129,8 +131,14 @@
 @keyframes unfold { from { transform:translateX(-6vw); opacity:.1 } }
 @keyframes reveal { from { clip-path:inset(0 0 75% 0) } to { clip-path:inset(0) } }
 @media(prefers-reduced-motion:reduce) { .pause { display:none } }
+@media(min-width:768px) and (max-height:820px) {
+  .introduction { padding:2.5svh 0 26svh }
+  .body h1 { margin:20px 0 }
+  .copy p { line-height:1.55 }
+  .contact { margin-top:24px }
+}
 @media(max-width:767px) {
-  .introduction { --hero-start:68px; min-height:calc(100svh - 68px); padding:6svh 0 max(30svh, 190px, 38vw) }
+  .introduction { --hero-start:68px; min-height:calc(100svh - 68px); padding:4svh 0 max(34svh, 246px, 145px + 28vw) }
   .copy p { font-size:15px; line-height:1.6 }
   .contact { font-size:14px; padding:11px 18px; gap:18px; margin-top:24px }
   .body h1 { font-size:clamp(35px,11.6vw,72px); margin:18px 0 }
@@ -143,10 +151,16 @@
   .imageCaption p { font-size:14px }
   .imageCaption span { display:none }
 }
-@media (max-height:500px) and (max-width:950px) and (orientation:landscape) {
-  .introduction { padding:8px 0 max(48px, 12svh) }
+@media(max-width:480px) and (max-height:680px) {
+  .introduction { padding-top:2svh }
+  .body h1 { margin:12px 0 }
+  .copy p { line-height:1.5 }
+  .contact { margin-top:18px }
+}
+@media (max-height:500px) and (min-width:560px) and (max-width:950px) and (orientation:landscape) {
+  .introduction { padding:8px 0 max(112px, 25svh) }
   .body h1 { font-size:clamp(35px,6vw,46px); margin:10px 0 }
-  .copy p { font-size:15px; max-width:52ch; line-height:1.5 }
+  .copy p { font-size:15px; max-width:min(52ch,44vw); line-height:1.5 }
   .contact { margin-top:16px; font-size:14px; padding:11px 18px; gap:18px }
 }
 .footer {
@@ -194,7 +208,7 @@
     radial-gradient(ellipse 13% 6% at 84% 55%,var(--vapor),transparent),
     radial-gradient(ellipse 8% 7% at 80% 53%,var(--vapor),transparent);
   background-size:50% 100%;
-  opacity:.52;
+  opacity:.16;
 }
 
 .arrow { display:inline-block; width:1.6em; vertical-align:-.24em }

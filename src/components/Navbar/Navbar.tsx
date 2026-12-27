@@ -8,17 +8,17 @@ import ColorPaletteIcon from "../Icons/ColorPaletteIcon";
 import HamburgerIcon from "../Icons/HamburgerIcon";
 
 const navLinks = [
-  { id: "blog", href: "/blog", label: "Blog" },
-  { id: "dev", href: "/dev", label: "Dev" },
+  { id: "writing", href: "/writing", label: "Writing" },
+  { id: "projects", href: "/projects", label: "Projects" },
   { id: "language", href: "/language-services", label: "Language" },
   { id: "contact", href: "/contact", label: "Contact" }
 ];
 
 function getRouteFallback(pathname: string) {
   if (pathname === "/") return "William East";
-  if (pathname.startsWith("/dev")) return "Dev";
+  if (pathname === "/projects" || pathname.startsWith("/projects/")) return "Projects";
   if (pathname.startsWith("/language-services")) return "Language Services";
-  if (pathname.startsWith("/blog")) return "Blog";
+  if (pathname.startsWith("/writing")) return "Writing";
   if (pathname.startsWith("/contact")) return "Get in Touch";
   if (pathname.startsWith("/font-playground")) return "Font Playground";
   return "Blogfolio";
@@ -26,18 +26,18 @@ function getRouteFallback(pathname: string) {
 
 export default function Navbar({ onToggle, isDrawerOpen }: { onToggle?: () => void; isDrawerOpen?: boolean; activePalette?: string | null }) {
   const pathname = usePathname() ?? "";
-  const isBlogPost = pathname.startsWith("/blog/");
-  const isDevProject = pathname.startsWith("/dev/");
-  const hasBackLink = isBlogPost || isDevProject;
+  const isBlogPost = pathname.startsWith("/writing/");
+  const isProject = pathname.startsWith("/projects/");
+  const hasBackLink = isBlogPost || isProject;
   const [heading, setHeading] = useState<{ pathname: string; text: string } | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLElement>(null);
   const mobileNavId = useId();
   const isActiveLink = (href: string) =>
-    href === "/blog" || href === "/dev" || href === "/language-services"
+    href === "/writing" || href === "/language-services"
       ? pathname === href || pathname.startsWith(`${href}/`)
-      : pathname === href;
+      : pathname === href || (href === "/projects" && isProject);
 
   const handleLinkClick = () => setMobileMenuOpen(false);
 
@@ -97,17 +97,17 @@ export default function Navbar({ onToggle, isDrawerOpen }: { onToggle?: () => vo
     <header className="relative isolate z-50 px-4 sm:px-6" style={{ willChange: "transform", backfaceVisibility: "hidden" }}>
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between">
         <Link
-          href={isBlogPost ? "/blog" : isDevProject ? "/dev" : "/"}
+          href={isBlogPost ? "/writing" : isProject ? "/projects" : "/"}
           onClick={handleLinkClick}
-          aria-label={isBlogPost ? "Back to all blogs" : isDevProject ? "Back to all projects" : pathname === "/" ? "William East home" : `Return home from ${heading?.pathname === pathname ? heading.text : getRouteFallback(pathname)}`}
-          title={isBlogPost ? "Back to all blogs" : isDevProject ? "Back to all projects" : heading?.pathname === pathname ? heading.text : getRouteFallback(pathname)}
+          aria-label={isBlogPost ? "Back to Writing" : isProject ? "Back to all projects" : pathname === "/" ? "William East home" : `Return home from ${heading?.pathname === pathname ? heading.text : getRouteFallback(pathname)}`}
+          title={isBlogPost ? "Back to Writing" : isProject ? "Back to all projects" : heading?.pathname === pathname ? heading.text : getRouteFallback(pathname)}
           className={`inline-flex min-w-0 items-center gap-2 truncate font-bold tracking-tight text-headline ${
             hasBackLink ? "max-w-[60%] text-base sm:text-lg" : "max-w-[50%] text-xl sm:text-2xl"
           }`}>
           {hasBackLink ? (
             <>
               <ArrowLeftIcon className="size-4 shrink-0" />
-              <span className="truncate">{isBlogPost ? "Back to all blogs" : "Back to all projects"}</span>
+              <span className="truncate">{isBlogPost ? "Back to Writing" : "Back to all projects"}</span>
             </>
           ) : (
             heading?.pathname === pathname ? heading.text : getRouteFallback(pathname)

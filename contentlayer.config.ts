@@ -58,7 +58,7 @@ const Post = defineDocumentType(() => ({
     },
     url: {
       type: "string",
-      resolve: (post) => `/blog/${getDocumentSlug(post)}`
+      resolve: (post) => `/writing/${getDocumentSlug(post)}`
     }
   }
 }));
@@ -92,7 +92,7 @@ const Project = defineDocumentType(() => ({
     },
     url: {
       type: "string",
-      resolve: (project) => `/dev/${getDocumentSlug(project)}`
+      resolve: (project) => `/projects/${getDocumentSlug(project)}`
     }
   }
 }));

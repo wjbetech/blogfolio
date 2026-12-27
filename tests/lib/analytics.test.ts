@@ -11,7 +11,7 @@ describe("analytics helpers", () => {
   });
 
   it("builds absolute analytics URLs", () => {
-    expect(buildAnalyticsPath("/blog", "?tag=nextjs")).toBe(`${BASE_URL}/blog?tag=nextjs`);
+    expect(buildAnalyticsPath("/writing", "?tag=nextjs")).toBe(`${BASE_URL}/writing?tag=nextjs`);
   });
 
   it("sends manual page views when plausible is available", () => {

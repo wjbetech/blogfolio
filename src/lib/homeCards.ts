@@ -54,8 +54,11 @@ export function getProjectCardData(project: Project): ProjectCardData {
   };
 }
 
-export function getPublishedBlogCards(): BlogCardData[] {
-  return getPublishedPosts(allPosts).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).map(getBlogCardData);
+export function getPublishedBlogCards(limit?: number): BlogCardData[] {
+  return getPublishedPosts(allPosts)
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, limit)
+    .map(getBlogCardData);
 }
 
 export function getPublishedProjectCards(): ProjectCardData[] {

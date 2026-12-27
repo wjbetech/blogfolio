@@ -17,7 +17,7 @@ function makePost(bodyRaw: string, excerpt?: string): Post {
     body: { raw: bodyRaw } as Post["body"],
     slug: "test",
     readingTime: 1,
-    url: "/blog/test",
+    url: "/writing/test",
     excerpt,
     homeBlurb: "A short home card description."
   } as Post;

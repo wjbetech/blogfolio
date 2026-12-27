@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useImperativeHandle, forwardRef, useCallback } from "react";
+import { useRef, useImperativeHandle, forwardRef } from "react";
 import PaletteItem, { PALETTE_CARD_WIDTH } from "../../Palettes/Palette";
 import { ColorThemes } from "@/lib/theme";
 import { themeToPalette } from "@/lib/themePalette";
@@ -17,92 +17,45 @@ export type ThemeDrawerCarouselHandle = {
   scrollToActive: () => void;
 };
 
+const palettes = ColorThemes.map(themeToPalette);
+const scrollDistance = PALETTE_CARD_WIDTH + 16; // gap-4
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}
+
 const ThemeDrawerCarousel = forwardRef<ThemeDrawerCarouselHandle, Props>(({ active, onSelect }, ref) => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const dragHandlers = useCarouselDrag(scrollerRef);
 
-  const cardGap = 16;
-  const scrollDistance = PALETTE_CARD_WIDTH + cardGap;
-  const scrollLeft = useCallback(() => {
-    const element = scrollerRef.current;
-    if (!element) return;
+  useImperativeHandle(ref, () => ({
+    scrollLeft: () => scrollerRef.current?.scrollBy({ left: -scrollDistance, behavior: scrollBehavior() }),
+    scrollRight: () => scrollerRef.current?.scrollBy({ left: scrollDistance, behavior: scrollBehavior() }),
+    scrollToActive() {
+      const container = scrollerRef.current;
+      const target = container?.querySelector<HTMLElement>(`[data-palette-id="${active}"]`);
+      if (!container || !target) return;
 
-    element.scrollBy({
-      left: -scrollDistance,
-      behavior: "smooth"
-    });
-  }, [scrollDistance]);
-
-  const scrollRight = useCallback(() => {
-    const element = scrollerRef.current;
-    if (!element) return;
-
-    element.scrollBy({
-      left: scrollDistance,
-      behavior: "smooth"
-    });
-  }, [scrollDistance]);
-
-  const scrollToActive = useCallback(() => {
-    const container = scrollerRef.current;
-    if (!container || !active) return;
-
-    const target = container.querySelector<HTMLElement>(`[data-palette-id="${active}"]`);
-    if (!target) return;
-
-    const targetCenter = target.offsetLeft + target.offsetWidth / 2;
-    const nextScrollLeft = targetCenter - container.clientWidth / 2;
-    const maxScrollLeft = container.scrollWidth - container.clientWidth;
-    const scrollLeftTo = Math.max(0, Math.min(nextScrollLeft, maxScrollLeft));
-
-    if (typeof target.scrollIntoView === "function") {
-      try {
-        target.scrollIntoView({
-          behavior: "smooth",
-          inline: "center",
-          block: "nearest"
-        });
-        return;
-      } catch (error) {
-        console.error("scrollIntoView failed, falling back to manual scroll. Error:", error);
-      }
+      // Only scroll horizontally, even while the drawer is expanding.
+      const left = target.offsetLeft + (target.offsetWidth - container.clientWidth) / 2;
+      container.scrollTo?.({ left, behavior: scrollBehavior() });
     }
-
-    if (typeof container.scrollTo === "function") {
-      container.scrollTo({
-        left: scrollLeftTo,
-        behavior: "smooth"
-      });
-    } else {
-      container.scrollLeft = scrollLeftTo;
-    }
-  }, [active]);
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      scrollLeft,
-      scrollRight,
-      scrollToActive
-    }),
-    [scrollLeft, scrollRight, scrollToActive]
-  );
+  }), [active]);
 
   return (
     <div>
       <div
         ref={scrollerRef}
         {...dragHandlers}
-        className="flex gap-4 overflow-x-auto themed-scrollbar pb-4 scroll-pl-6 px-6 cursor-grab active:cursor-grabbing select-none"
+        className="relative flex gap-4 overflow-x-auto themed-scrollbar pt-1.5 pb-4 px-6 cursor-grab active:cursor-grabbing select-none"
         style={{
           WebkitOverflowScrolling: "touch",
           scrollSnapType: "x mandatory",
-          scrollBehavior: "smooth",
           touchAction: "pan-y"
         }}>
-        {ColorThemes.map((t) => (
-          <div key={t.id} className="flex-none" data-palette-id={t.id} style={{ scrollSnapAlign: "center" }}>
-            <PaletteItem palette={themeToPalette(t)} onSelect={onSelect} selected={active === t.id} />
+        {palettes.map((palette) => (
+          <div key={palette.id} className="flex-none" data-palette-id={palette.id} style={{ scrollSnapAlign: "center" }}>
+            <PaletteItem palette={palette} onSelect={onSelect} selected={active === palette.id} />
           </div>
         ))}
       </div>

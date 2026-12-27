@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Project, Post } from "contentlayer/generated";
 import {
   createBlogListMetadata,
-  createDevMetadata,
+  createProjectsMetadata,
   createLanguageServicesMetadata,
   createWorkMetadata,
   generateDevProjectMetadata,
@@ -89,6 +89,7 @@ describe("metadata helpers", () => {
     const metadata = generatePostMetadata(post);
 
     expect(getOgImageUrl(metadata)).toBe("https://cdn.example.com/cover.png");
+    expect(metadata.alternates?.canonical).toBe(`${BASE_URL}/writing/sample-post`);
   });
 
   it("falls back to the first image when coverImage is blank", () => {
@@ -116,18 +117,19 @@ describe("metadata helpers", () => {
   it("generates canonical data for a project", () => {
     const metadata = generateDevProjectMetadata(sampleProject);
 
-    expect(metadata.alternates?.canonical).toContain(`/dev/${sampleProject.slug}`);
+    expect(metadata.alternates?.canonical).toContain(`/projects/${sampleProject.slug}`);
     expect(getOgImageUrl(metadata)).toBeDefined();
     expect((metadata as Metadata).description).toBe(sampleProject.description);
   });
 
   it("provides canonical entries for list pages", () => {
     const blogMetadata = createBlogListMetadata();
-    const devMetadata = createDevMetadata();
+    const projectsMetadata = createProjectsMetadata();
     const languageServicesMetadata = createLanguageServicesMetadata();
 
-    expect(blogMetadata.alternates?.canonical).toContain("/blog");
-    expect(devMetadata.alternates?.canonical).toContain("/dev");
+    expect(blogMetadata.alternates?.canonical).toContain("/writing");
+    expect(projectsMetadata.alternates?.canonical).toBe(`${BASE_URL}/projects`);
+    expect(projectsMetadata.openGraph?.url).toBe(`${BASE_URL}/projects`);
     expect(languageServicesMetadata.alternates?.canonical).toContain("/language-services");
   });
 });
@@ -143,20 +145,22 @@ describe("structured data helpers", () => {
     );
 
     expect(jsonLd["@type"]).toBe("BlogPosting");
+    expect(jsonLd.url).toBe(`${BASE_URL}/writing/sample-post`);
     expect(jsonLd.image).toEqual([`${BASE_URL}/images/posts/sample.png`]);
     expect(jsonLd.dateModified).toBe("2026-01-01");
   });
 
   it("builds CollectionPage JSON-LD for published projects using real current URLs", () => {
     const jsonLd = createProjectsCollectionJsonLd({
-      pagePath: "/dev",
-      pageTitle: "Dev Portfolio | BlogFolio",
+      pagePath: "/projects",
+      pageTitle: "Projects",
       pageDescription: "Project listing",
       projects: [
         sampleProject,
         {
           ...sampleProject,
           title: "Repo Only Project",
+          slug: "repo-only",
           link: "",
           repo: "https://github.com/example/repo-only",
           images: [],
@@ -172,7 +176,7 @@ describe("structured data helpers", () => {
     });
 
     expect(jsonLd["@type"]).toBe("CollectionPage");
-    expect(jsonLd.url).toBe(`${BASE_URL}/dev`);
+    expect(jsonLd.url).toBe(`${BASE_URL}/projects`);
     expect(jsonLd.mainEntity.numberOfItems).toBe(2);
     expect(jsonLd.mainEntity.itemListElement[0]).toEqual(
       expect.objectContaining({
@@ -181,7 +185,7 @@ describe("structured data helpers", () => {
         item: expect.objectContaining({
           "@type": "CreativeWork",
           name: "Sample Project",
-          url: "https://example.com"
+          url: `${BASE_URL}/projects/${sampleProject.slug}`
         })
       })
     );
@@ -190,7 +194,7 @@ describe("structured data helpers", () => {
         position: 2,
         item: expect.objectContaining({
           name: "Repo Only Project",
-          url: "https://github.com/example/repo-only",
+          url: `${BASE_URL}/projects/repo-only`,
           image: undefined
         })
       })
@@ -198,7 +202,7 @@ describe("structured data helpers", () => {
   });
 
   it("converts relative URL to absolute URL", () => {
-    expect(toAbsoluteStructuredDataUrl("/blog/sample-post")).toBe(`${BASE_URL}/blog/sample-post`);
+    expect(toAbsoluteStructuredDataUrl("/writing/sample-post")).toBe(`${BASE_URL}/writing/sample-post`);
   });
 
   it("leaves absolute URLs unchaned", () => {

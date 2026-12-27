@@ -3,8 +3,6 @@ import { formatDate } from "@/lib/date";
 import CoverImage from "@/components/Blog/CoverImage";
 import PostContent from "@/components/Blog/PostContent";
 import BlogToc from "@/components/Blog/BlogToc";
-import BlogTocMobile from "@/components/Blog/BlogTocMobile";
-import { Button } from "@/components/ui/button";
 import ArrowLeftIcon from "@/components/Icons/ArrowLeftIcon";
 import CalendarIcon from "@/components/Icons/CalendarIcon";
 import { IconClock } from "@tabler/icons-react";
@@ -28,7 +26,7 @@ function RelatedPosts({ posts, currentSlug }: { posts: Post[]; currentSlug: stri
         {related.map((p) => (
           <Link
             key={p.slug}
-            href={`/blog/${p.slug}`}
+            href={`/writing/${p.slug}`}
             className="group rounded-xl border border-accent-100/10 bg-bg-200/30 p-4 transition-colors hover:bg-bg-200/60"
           >
             <h3 className="mb-1.5 text-sm font-semibold leading-snug text-headline group-hover:text-accent-200 transition-colors">
@@ -78,26 +76,21 @@ export default function BlogPostView({ post, allPosts }: Props) {
         </div>
       </header>
 
-      {/* Hero — same width as the blog body (48rem) */}
+      {/* Cover */}
       <section className="mx-auto w-full max-w-[56rem] mb-6 sm:mb-10 overflow-hidden rounded-xl">
         <CoverImage src={heroImage} className="rounded-xl" />
       </section>
 
-      {/* Mobile TOC — collapsible, only below xl where sidebar is hidden */}
-      <div className="min-[1360px]:hidden mx-auto w-full max-w-[42rem] mb-6 sm:mb-8">
-        <BlogTocMobile key={`mobile-${post.slug}`} />
-      </div>
-
-      {/* Readable body (48rem) + TOC pushed to the right edge of the navbar frame */}
-      <div className="mx-auto grid w-full max-w-[56rem] grid-cols-1 gap-8 min-[1360px]:grid-cols-[minmax(0,42rem)_12rem]">
-        <div className="w-full min-w-0">
-          <PostContent code={post.body.code} />
-        </div>
-        <aside className="hidden min-[1360px]:block">
-          <div className="sticky top-40 w-48">
+      {/* One table of contents, above the article or beside it on wide screens. */}
+      <div className="mx-auto grid w-full max-w-[56rem] grid-cols-1 gap-6 sm:gap-8 min-[1360px]:grid-cols-[minmax(0,42rem)_12rem]">
+        <aside className="mx-auto w-full max-w-[42rem] min-[1360px]:order-last">
+          <div className="min-[1360px]:sticky min-[1360px]:top-40">
             <BlogToc key={post.slug} />
           </div>
         </aside>
+        <div className="w-full min-w-0">
+          <PostContent code={post.body.code} />
+        </div>
       </div>
 
       {/* Related posts */}
@@ -106,11 +99,9 @@ export default function BlogPostView({ post, allPosts }: Props) {
       </div>
 
       <footer className="mt-8 sm:mt-10 flex items-center pb-2 sm:pb-0">
-        <Link href="/blog">
-          <Button variant="ghost" className="gap-2 bg-bg-100 text-link hover:text-headline cursor-pointer">
-            <ArrowLeftIcon className="w-4 h-4" />
-            Back to all blogs
-          </Button>
+        <Link href="/writing" className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-link transition-colors hover:text-headline">
+          <ArrowLeftIcon className="w-4 h-4" />
+          Back to Writing
         </Link>
       </footer>
     </article>

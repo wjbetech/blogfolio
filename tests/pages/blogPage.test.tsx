@@ -1,7 +1,11 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
-import BlogPageClient from "@/app/blog/BlogPageClient";
-import type { Post } from "contentlayer/generated";
+import { render, screen, within } from "@testing-library/react";
+import BlogPage from "@/app/writing/page";
+import { allPosts, type Post } from "contentlayer/generated";
+import { redirect } from "next/navigation";
+
+jest.mock("contentlayer/generated", () => ({ allPosts: [] }));
+jest.mock("next/navigation", () => ({ redirect: jest.fn() }));
 
 type MockLinkProps = React.PropsWithChildren<Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">> & {
   href: string | { pathname?: string };
@@ -104,11 +108,22 @@ function makePost(overrides: Partial<Post>): Post {
   } as Post;
 }
 
-describe("BlogPageClient", () => {
-  it("renders the single featured post and four regular posts on page 1", () => {
-    render(<BlogPageClient posts={posts} currentPage={1} />);
+function page(number: string | string[]) {
+  return BlogPage({ searchParams: Promise.resolve({ page: number }) });
+}
 
-    // expect the featured post
+describe("Writing index", () => {
+  beforeEach(() => {
+    allPosts.splice(0, allPosts.length, ...posts);
+  });
+
+  it("renders the single featured post and four regular posts on page 1", async () => {
+    render(await BlogPage({}));
+
+    expect(screen.getByRole("heading", { name: "Writing" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Subscribe via RSS" })).toHaveAttribute("href", "/rss.xml");
+    const articles = within(screen.getByRole("region", { name: "Articles" }));
+    expect(articles.getByRole("link", { name: "Introductions" })).toHaveAttribute("href", "/writing/introductions");
     expect(screen.getByRole("heading", { name: "Introductions" })).toBeInTheDocument();
 
     // expect the four normal posts
@@ -120,10 +135,11 @@ describe("BlogPageClient", () => {
     // expect no fifth or sixth post
     expect(screen.queryByText("Summary for post 5")).not.toBeInTheDocument();
     expect(screen.queryByText("Summary for post 6")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute("href", "/writing?page=2");
   });
 
-  it("renders remaining regular posts on page 2", () => {
-    render(<BlogPageClient posts={posts} currentPage={2} />);
+  it("renders remaining regular posts on page 2", async () => {
+    render(await page(["2", "1"]));
 
     // expect the remaining normal posts (featured post should not appear)
     expect(screen.getByText("Summary for post 5")).toBeInTheDocument();
@@ -134,39 +150,55 @@ describe("BlogPageClient", () => {
 
     // expect no featured post
     expect(screen.queryByRole("heading", { name: "Introductions" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", "/writing");
   });
 
-  it("shows the featured post only on page 1", () => {
-    const { rerender } = render(<BlogPageClient posts={posts} currentPage={1} />);
-
-    expect(screen.getByRole("heading", { name: "Introductions" })).toBeInTheDocument();
-    expect(screen.getByText("Featured article summary")).toBeInTheDocument();
-
-    // change to page 2 via rerender
-    rerender(<BlogPageClient posts={posts} currentPage={2} />);
-
-    expect(screen.queryByRole("heading", { name: "Introductions" })).not.toBeInTheDocument();
-    expect(screen.queryByText("Featured article summary")).not.toBeInTheDocument();
+  it("redirects out-of-range requests to a valid page", async () => {
+    await page("20");
+    expect(redirect).toHaveBeenCalledWith("/writing?page=2");
+    await page("-1");
+    expect(redirect).toHaveBeenCalledWith("/writing");
   });
 
-  it("does not render draft posts", () => {
+  it("excludes drafts from both articles and the archive", async () => {
     const draft = makePost({
       id: "draft",
       title: "Unfinished post",
       excerpt: "This should stay hidden",
       slug: "unfinished-post",
-      status: "draft"
+      status: "draft",
+      publishedAt: "2027-01-01"
     });
 
-    render(<BlogPageClient posts={[...posts, draft]} currentPage={1} />);
+    allPosts.push(draft);
+    render(await page("1"));
 
-    expect(screen.queryByRole("heading", { name: "Unfinished post" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Unfinished post")).not.toBeInTheDocument();
+    expect(screen.queryByText("2027")).not.toBeInTheDocument();
     expect(screen.queryByText("This should stay hidden")).not.toBeInTheDocument();
   });
 
-  it("shows the archive without topic controls", () => {
-    render(<BlogPageClient posts={posts} currentPage={1} />);
-    expect(screen.getByRole("complementary", { name: "Writing archive" })).toBeInTheDocument();
+  it("groups the full archive by year in descending order without topic controls", async () => {
+    allPosts.unshift(makePost({ title: "Oldest", publishedAt: "2025-01-01" }));
+    render(await page("2"));
+    const archive = screen.getByRole("complementary", { name: "Writing archive" });
+    expect(Array.from(archive.querySelectorAll("summary"), el => el.textContent)).toEqual(["2026", "2025"]);
+    expect(within(archive).getByText("Introductions")).toHaveAttribute("href", "/writing/introductions");
     expect(screen.queryByText("Topics")).not.toBeInTheDocument();
+  });
+
+  it("keeps compiled and raw post bodies out of the page props", async () => {
+    allPosts.push(makePost({ body: { raw: "raw markdown", code: "compiled code" } }));
+    const payload = JSON.stringify((await page("1")).props);
+    expect(payload).not.toContain("raw markdown");
+    expect(payload).not.toContain("compiled code");
+  });
+
+  it("handles an empty publication list", async () => {
+    allPosts.length = 0;
+    render(await BlogPage({}));
+    expect(screen.getByText(/No posts yet/)).toBeVisible();
+    expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 });

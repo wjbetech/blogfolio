@@ -22,25 +22,15 @@ function isKnownThemeId(id: string | null): boolean {
 }
 
 export default function useTheme(): UseThemeResult {
-  const [themeId, setThemeId] = useState<string | null>(DEFAULT_THEME_ID);
+  const [selectedId, setThemeId] = useState<string | null>(null);
+  const themeId = selectedId ?? DEFAULT_THEME_ID;
 
-  // Hydrate saved theme after mount (avoids SSR hydration mismatch). The
-  // pre-paint script in the layout has already restored the visual theme.
+  // The pre-paint script has already applied the saved theme. Never write the
+  // default over it while the first storage read is still being reconciled.
   useEffect(() => {
     const saved = loadSavedThemeId();
-    if (saved !== null && !isKnownThemeId(saved)) {
-      // Self-heal: drop selections for themes that no longer exist
-      saveThemeId(null);
-      return;
-    }
-    if (isKnownThemeId(saved) && saved !== themeId) {
-      // One-shot post-mount sync from storage; synchronous setState here is
-      // intentional (storage is not readable during SSR render).
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setThemeId(saved);
-    }
-    // Only run on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- storage isn't available during SSR
+    setThemeId(isKnownThemeId(saved) ? saved : DEFAULT_THEME_ID);
   }, []);
 
   // derive current theme from id
@@ -66,10 +56,10 @@ export default function useTheme(): UseThemeResult {
 
   // Keep the DOM attribute and storage in sync with the selected theme
   useEffect(() => {
-    if (!themeId) return;
-    setThemeAttribute(themeId);
-    saveThemeId(themeId);
-  }, [themeId]);
+    if (!selectedId) return;
+    setThemeAttribute(selectedId);
+    saveThemeId(selectedId);
+  }, [selectedId]);
 
   return {
     theme,

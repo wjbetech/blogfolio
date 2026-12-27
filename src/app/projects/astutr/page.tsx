@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ProjectArrow from "../ProjectArrow";
+import ProjectMark from "../ProjectMark";
+import styles from "../ProjectDetail.module.css";
 import { SITE_URL } from "@/lib/metadata";
 
 const description =
@@ -8,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title: "Engineering at ASTUTR | William East",
   description,
-  alternates: { canonical: `${SITE_URL}/dev/astutr` },
-  openGraph: { title: "Engineering at ASTUTR", description, url: `${SITE_URL}/dev/astutr`, type: "website" }
+  alternates: { canonical: `${SITE_URL}/projects/astutr` },
+  openGraph: { title: "Engineering at ASTUTR", description, url: `${SITE_URL}/projects/astutr`, type: "website" }
 };
 
 const areas = [
@@ -41,29 +44,27 @@ const areas = [
 
 export default function AstutrPage() {
   return (
-    <article className="max-w-3xl pb-12">
-      <Link href="/work" className="text-sm font-semibold text-link underline-offset-4 hover:underline">
-        ← Back to Work
-      </Link>
-      <header className="mt-8 mb-10">
-        <p className="mb-3 text-sm text-paragraph">AI Engineer · Gangnam, Seoul</p>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-headline sm:text-4xl">
-          Engineering at ASTUTR.
-        </h1>
-        <p className="mt-5 text-base leading-7 text-paragraph">
+    <article className={`${styles.detail} ${styles.overview}`}>
+      <header>
+        <div className={styles.top}>
+          <Link href="/work" aria-label="← Back to Work"><ProjectArrow direction="left" /> Back to Work</Link>
+          <span>AI Engineer · Gangnam, Seoul</span>
+        </div>
+        <h1 className={styles.title}>Engineering at ASTUTR.<ProjectMark slug="astutr" /></h1>
+        <p className={styles.intro}>
           ASTUTR is an international medical tourism company. I engineer customer-facing platforms and build internal
           systems, working across software, data, infrastructure, and applied AI.
         </p>
       </header>
-      <div className="space-y-8">
-        {areas.map((area) => (
-          <section key={area.title} className="border-t border-paragraph/10 pt-6">
-            <h2 className="font-serif text-xl font-semibold text-headline">{area.title}</h2>
-            <p className="mt-3 text-base leading-7 text-paragraph">{area.detail}</p>
-            {area.supporting && <p className="mt-3 text-base leading-7 text-paragraph">{area.supporting}</p>}
-          </section>
-        ))}
-      </div>
+      {areas.map((area) => (
+        <section key={area.title}>
+          <h2>{area.title}</h2>
+          <div className={styles.story}>
+            <p>{area.detail}</p>
+            {area.supporting && <p>{area.supporting}</p>}
+          </div>
+        </section>
+      ))}
     </article>
   );
 }

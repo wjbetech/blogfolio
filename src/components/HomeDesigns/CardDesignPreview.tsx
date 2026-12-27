@@ -75,8 +75,8 @@ function DesignCard({ entry, design }: { entry: Entry; design: Design }) {
 export default function CardDesignPreview({ posts, projects }: { posts: BlogCardData[]; projects: ProjectCardData[] }) {
   const [collection, setCollection] = useState<"writing" | "projects">("writing");
   const entries: Entry[] = collection === "writing"
-    ? posts.map(post => ({ href: `/blog/${post.slug}`, title: post.title, description: post.snippet, image: post.image }))
-    : projects.map(project => ({ href: `/dev/${project.slug}`, title: project.title, description: project.description, image: project.image }));
+    ? posts.map(post => ({ href: `/writing/${post.slug}`, title: post.title, description: post.snippet, image: post.image }))
+    : projects.map(project => ({ href: `/projects/${project.slug}`, title: project.title, description: project.description, image: project.image }));
 
   return <div className="space-y-12 pb-16 pt-8">
     <header className="space-y-5">

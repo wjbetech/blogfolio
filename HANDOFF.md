@@ -6,7 +6,7 @@ This file is temporary transition context for the next coding agent. The reposit
 
 Blogfolio is William East's personal website with three connected purposes:
 
-1. attract development work through `/dev`
+1. attract development work through `/projects`
 2. attract translation, proofreading, editing, and language-service work through `/language-services`
 3. use the blog as supporting evidence of expertise and personality
 
@@ -14,9 +14,9 @@ The blog is not the primary product or a high-volume publishing platform.
 
 ## Settled decisions
 
-- Canonical project detail route: `/dev/[slug]`.
-- Legacy `/portfolio` route: redirect to `/dev`.
-- Legacy `/portfolio/[slug]` route: redirect to `/dev/[slug]`.
+- Canonical project detail route: `/projects/[slug]`.
+- Both `/dev` and `/portfolio` redirect to `/projects`.
+- Both `/dev/[slug]` and `/portfolio/[slug]` redirect to `/projects/[slug]`.
 - `draft` is a real publication state.
 - Drafts must not be publicly generated, listed, navigable, included in RSS, included in the sitemap, or included in JSON-LD collections.
 - `content/posts/2026-08-22-state-of-models-agentic-coding.md` is `published`; there are currently no drafts.
@@ -37,7 +37,7 @@ The blog is not the primary product or a high-volume publishing platform.
 
 All five phases of the Blogfolio roadmap are complete (merged via PRs #94–#98), followed by ad-hoc improvements through PR #104:
 
-- `/dev/[slug]` is the canonical project-detail route; drafts are excluded from all public surfaces.
+- `/projects/[slug]` is the canonical project-detail route; drafts are excluded from all public surfaces.
 - Blog bodies render through a controlled `PostContent` component map (headings/anchors, lists, links, code, blockquotes, dividers, images) with editorial polish (drop cap, reading time, responsive title).
 - Placeholder project copy and links have been replaced with accurate content; contact paths are consistent; both audiences are reachable from the home hero.
 - Lint is repaired, all typecheck errors are fixed, dead dependencies removed, and CI validation gates image publication.

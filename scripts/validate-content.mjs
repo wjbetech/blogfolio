@@ -361,14 +361,17 @@ async function main() {
 
   const knownRoutes = new Set([
     "/",
-    "/blog",
+    "/writing",
     "/contact",
+    "/projects",
+    "/projects/astutr",
+    "/work",
     "/dev",
     "/language-services",
     "/portfolio",
     "/sitemap.xml",
-    ...postDocs.map((document) => `/blog/${document.slug}`),
-    ...projectDocs.map((document) => `/dev/${document.slug}`)
+    ...postDocs.map((document) => `/writing/${document.slug}`),
+    ...projectDocs.map((document) => `/projects/${document.slug}`)
   ]);
 
   await validateLinks([...postDocs, ...projectDocs], knownRoutes, errors);

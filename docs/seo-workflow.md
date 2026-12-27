@@ -5,7 +5,7 @@ Use this workflow to attract web development and Korean-English language-service
 ## 1. Verify production first
 
 - [ ] Check HTTP and HTTPS for both `wjbeast.com` and `www.wjbeast.com`. Each alternate should permanently redirect to `https://wjbeast.com` with the path and query preserved. Check a deep URL such as `/language-services` too. Configure redirects at the Cloudflare edge if needed and avoid loops.
-- [ ] Check that the canonical homepage, `/dev`, `/language-services` and `/work` return 200. Inspect their rendered canonical tags, titles and descriptions. Confirm `/robots.txt` allows production crawling and `/sitemap.xml` lists canonical published URLs only.
+- [ ] Check that the canonical homepage, `/projects`, `/language-services` and `/work` return 200. Verify that `/dev` and `/portfolio` redirect to `/projects`. Inspect the rendered canonical tags, titles and descriptions. Confirm `/robots.txt` allows production crawling and `/sitemap.xml` lists canonical published URLs only.
 - [ ] Verify the domain in Google Search Console using the supplied DNS TXT record, then submit `https://wjbeast.com/sitemap.xml`. Check its status and inspect the homepage and service page URLs. Keep staging blocked from indexing.
 
 ## 2. Improve pages as they are edited

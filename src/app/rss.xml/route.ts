@@ -21,14 +21,16 @@ function formatRssDate(value?: string) {
 }
 
 function createItemXml(post: (typeof allPosts)[number]) {
-  const link = `${SITE_URL}/blog/${post.slug}`;
+  const link = `${SITE_URL}/writing/${post.slug}`;
+  // Keep feed IDs stable so subscribers don't see old articles as new.
+  const guid = `${SITE_URL}/blog/${post.slug}`;
   const description = post.excerpt?.trim() || "";
 
   return `
     <item>
       <title>${escapeXml(post.title)}</title>
       <link>${link}</link>
-      <guid>${link}</guid>
+      <guid>${guid}</guid>
       <description>${escapeXml(description)}</description>
       <pubDate>${formatRssDate(post.publishedAt)}</pubDate>
     </item>`;
@@ -43,8 +45,8 @@ export async function GET() {
   const body = `${xmlHeader}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>William East — Blog</title>
-    <link>${SITE_URL}/blog</link>
+    <title>William East — Writing</title>
+    <link>${SITE_URL}/writing</link>
     <description>Writing on software engineering, language, and life in Korea by William East.</description>
     <language>en-us</language>
     <lastBuildDate>${formatRssDate(lastBuildDateSource)}</lastBuildDate>

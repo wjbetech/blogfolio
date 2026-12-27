@@ -26,7 +26,7 @@ function makePost(overrides: Partial<Post> = {}): Post {
     body: { raw: "" } as Post["body"],
     slug: overrides.slug ?? "test",
     readingTime: 1,
-    url: "/blog/test",
+    url: "/writing/test",
     ...overrides
   } as Post;
 }

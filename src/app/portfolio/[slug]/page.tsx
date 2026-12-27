@@ -6,5 +6,5 @@ type LegacyProjectPageProps = {
 
 export default async function LegacyProjectPage({ params }: LegacyProjectPageProps) {
   const { slug } = await params;
-  permanentRedirect(`/dev/${slug}`);
+  permanentRedirect(`/projects/${encodeURIComponent(slug)}`);
 }

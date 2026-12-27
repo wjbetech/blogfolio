@@ -25,6 +25,7 @@ export default function HeroLandscape() {
     let worker: Worker | undefined;
     let render: ((update: Update) => void) | undefined;
     let scene: Scene | undefined;
+    let needsRefresh = false;
     let disposed = false, visible = false, stopped = false, playing = false, moving = false;
     let scroll = 0, frame = 0, last = 0;
 
@@ -59,6 +60,7 @@ export default function HeroLandscape() {
       if (playing && !frame) frame = requestAnimationFrame(follow);
     }
     function sync() {
+      if (needsRefresh && visible && !document.hidden) refresh();
       playing = visible && !document.hidden && !stopped && !reduced.matches;
       if (reduced.matches) {
         scroll = 0;
@@ -70,6 +72,9 @@ export default function HeroLandscape() {
     }
     function refresh() {
       if (!host) return;
+      // A resize or palette change below the fold can wait until the hero returns.
+      needsRefresh = !visible || document.hidden;
+      if (needsRefresh) return;
       const w = host.clientWidth, h = host.clientHeight;
       if (!w || !h) return;
       const style = getComputedStyle(document.documentElement);
@@ -78,7 +83,23 @@ export default function HeroLandscape() {
       const colors = { ink: token("headline"), mist, dark: isDarkBackground(mist), jade: token("accent-100"),
         gold: token("accent-200"), violet: token("accent-300") };
       host.toggleAttribute("data-dark", colors.dark);
-      scene = { w, h, colors, ratio: Math.min(devicePixelRatio, w < 768 ? 2 : 1.5) };
+      const mobile = w < 768;
+      const ratio = Math.min(devicePixelRatio, mobile ? 2 : 1.5);
+      const unit = Math.min(w / 1120, h / 720, 1.7);
+      const horizon = h * (mobile ? .79 : .7);
+      // Skip transparent rows above the sun's halo, tower and tallest seed heads.
+      // Weather still needs the entire sky. Align each crop to a backing pixel.
+      const offsets = [
+        horizon - (123 + 265) * unit,
+        horizon - 214 * unit,
+        0,
+        h * (mobile ? .75 : .55) - 10,
+      ].map(top => Math.max(0, Math.floor((top - 2) * ratio) / ratio));
+      layers.forEach((canvas, i) => {
+        canvas.style.top = offsets[i] + "px";
+        canvas.style.height = h - offsets[i] + "px";
+      });
+      scene = { w, h, colors, ratio, unit, horizon, offsets };
       render?.({ scene });
       onScroll();
     }
@@ -93,7 +114,7 @@ export default function HeroLandscape() {
       layers = mount(host);
       position();
       render = createRenderer(layers);
-      if (scene) render({ scene });
+      refresh();
       render({ moving });
       render({ playing });
     }

@@ -1,0 +1,32 @@
+.arrow {
+  --sign: 1;
+  width: var(--arrow-width, 32px);
+  stroke-width: var(--arrow-stroke, 3);
+  flex: none;
+  overflow: visible;
+}
+
+.arrow[data-direction="left"] { --sign: -1; }
+
+.arrow[data-direction="up-right"] {
+  width: 1.38em;
+  stroke-width: 3.6;
+  rotate: -38deg;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .arrow { transition: transform 240ms var(--out); }
+  :is(button, a):active > .arrow { transform: scale(.86); transition-duration: 90ms; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(button, a):hover:not(:active) > .arrow {
+    transform: translateX(calc(8% * var(--sign))) rotate(calc(-7deg * var(--sign)));
+  }
+  :is(button, a):hover > .arrow path:first-child { animation: draw 380ms var(--out); }
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}

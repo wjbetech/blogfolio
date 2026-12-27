@@ -1,28 +1,31 @@
+import LegacyDevPage from "@/app/dev/page";
+import LegacyDevProject from "@/app/dev/[slug]/page";
 import PortfolioPage from "@/app/portfolio/page";
 import LegacyProjectPage from "@/app/portfolio/[slug]/page";
 
-const redirectMock = jest.fn();
 const permanentRedirectMock = jest.fn();
 
 jest.mock("next/navigation", () => ({
-  redirect: (...args: unknown[]) => redirectMock(...args),
   permanentRedirect: (...args: unknown[]) => permanentRedirectMock(...args),
   notFound: jest.fn()
 }));
 
-describe("legacy /portfolio routes", () => {
+describe("legacy project routes", () => {
   beforeEach(() => {
-    redirectMock.mockClear();
     permanentRedirectMock.mockClear();
   });
 
-  it("redirects /portfolio to /dev", () => {
+  it("redirects /portfolio and /dev directly to /projects", () => {
     PortfolioPage();
-    expect(redirectMock).toHaveBeenCalledWith("/dev");
+    LegacyDevPage();
+    expect(permanentRedirectMock).toHaveBeenNthCalledWith(1, "/projects");
+    expect(permanentRedirectMock).toHaveBeenNthCalledWith(2, "/projects");
   });
 
-  it("redirects /portfolio/[slug] to /dev/[slug]", async () => {
-    await LegacyProjectPage({ params: Promise.resolve({ slug: "wordweb" }) });
-    expect(permanentRedirectMock).toHaveBeenCalledWith("/dev/wordweb");
+  it.each(["wordweb", "astutr"])("redirects both old detail paths directly to /projects/%s", async slug => {
+    const params = Promise.resolve({ slug });
+    await LegacyProjectPage({ params });
+    await LegacyDevProject({ params });
+    expect(permanentRedirectMock.mock.calls).toEqual([[`/projects/${slug}`], [`/projects/${slug}`]]);
   });
 });

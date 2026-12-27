@@ -49,16 +49,16 @@ The current conventions are:
 - prefer the image with order prefix `1.` for project-card imagery
 - use the local placeholder when no valid image exists
 
-The `/dev` project index and `/dev/[slug]` detail page use the project image slider/lightbox. The detail page can display a larger gallery; project cards use the primary image.
+The `/projects` index starts with each project's primary screenshot and loads other shots on demand. The compact list uses the selected shot as a thumbnail. The `/projects/[slug]` detail page has a larger gallery and lightbox.
 
-The slider `gallery` variant is `900×440` centered (`max-h-[440px] max-w-[900px]`, letterboxed — not cropped) and the card is `h-64` with `object-cover` (cropped). Screenshots larger than `1280px` are wasted bandwidth.
+The project viewer fits complete screenshots in the main column. Only the small thumbnail strip crops images. The full-screen dialog requests the original image when opened.
 
 ### Project screenshot workflow — uniform, low-memory
 
 **Target (keeps cards + lightbox uniform):**
 
 - **Capture:** Playwright Chromium, viewport `1440×900`, `deviceScaleFactor:2`, clip `1440×810` (16:9) — no browser chrome, hide cookie/chat widgets
-- **Export:** `1280×720` WebP `quality 78, effort 6` → **~120–180 KB** (vs ~1 MB PNG). Lightbox caps at `80vh/80vw`, gallery caps at `900×440`, so `1280` is retina-crisp with no downscale waste.
+- **Export:** `1280×720` WebP `quality 78, effort 6` → **~120–180 KB** (vs ~1 MB PNG).
 - **Budget:** each project < 800 KB total (e.g. 3× WebP). Prefer WebP over PNG/JPG; keep PNG only if lossless is required.
 
 **Automated (preferred):**

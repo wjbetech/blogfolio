@@ -33,6 +33,19 @@ describe("useTheme hook", () => {
     expect(localStorage.getItem("site:theme")).toBe("gnome");
   });
 
+  it("never writes the default over the saved theme during Strict Mode mounting", () => {
+    localStorage.setItem("site:theme", "kiln");
+    const write = jest.spyOn(Storage.prototype, "setItem");
+    try {
+      render(<React.StrictMode><TestComponent /></React.StrictMode>);
+      expect(screen.getByTestId("theme-id")).toHaveTextContent("kiln");
+      expect(write).not.toHaveBeenCalledWith("site:theme", "welcome");
+      expect(document.documentElement.getAttribute("data-theme")).toBe("kiln");
+    } finally {
+      write.mockRestore();
+    }
+  });
+
   it("ignores an invalid saved id and clears it", async () => {
     localStorage.setItem("site:theme", "deleted-theme");
 

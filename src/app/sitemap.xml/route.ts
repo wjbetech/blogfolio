@@ -17,20 +17,20 @@ const createUrlEntry = (path: string, lastmod?: string, priority = "0.7") => `
 
 export async function GET() {
   const postEntries = getPublishedPosts(allPosts).map((post) =>
-    createUrlEntry(`/blog/${post.slug}`, post.updatedAt ?? post.publishedAt)
+    createUrlEntry(`/writing/${post.slug}`, post.updatedAt ?? post.publishedAt)
   );
   const projectEntries = getPublishedProjects(allProjects).map((project) =>
-    createUrlEntry(`/dev/${project.slug}`, project.updatedAt ?? project.publishedAt, "0.6")
+    createUrlEntry(`/projects/${project.slug}`, project.updatedAt ?? project.publishedAt, "0.6")
   );
 
   const urls = [
     createUrlEntry("/", undefined, "1.0"),
-    createUrlEntry("/blog", undefined, "0.8"),
-    createUrlEntry("/dev", undefined, "0.8"),
+    createUrlEntry("/writing", undefined, "0.8"),
+    createUrlEntry("/projects", undefined, "0.8"),
     createUrlEntry("/language-services"),
     createUrlEntry("/work"),
     createUrlEntry("/contact"),
-    createUrlEntry("/dev/astutr"),
+    createUrlEntry("/projects/astutr"),
     ...postEntries,
     ...projectEntries
   ].join("\n");

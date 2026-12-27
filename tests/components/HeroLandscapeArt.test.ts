@@ -1,5 +1,6 @@
 import { createFlags, createWeather, breeze } from "@/components/HomeDesigns/LandscapeDetails";
 import { createRenderer } from "@/components/HomeDesigns/LandscapeRenderer";
+import { landscapeLayout } from "@/components/HomeDesigns/LandscapeScene";
 import { paintTemple } from "@/components/HomeDesigns/Temple";
 
 function canvasContext() {
@@ -51,14 +52,13 @@ it("crops transparent rows, reuses the buffers on palette changes and stops pain
     });
     const render = createRenderer(layers);
     const scene = {
-      w: 320, h: 600, ratio: 2, unit: 320 / 1120, horizon: 474,
-      offsets: [360, 410, 0, 438],
+      ...landscapeLayout(320, 600, 2),
       colors: { ink: "#243654", mist: "#F2F5F8", jade: "#356F82", gold: "#87552C", violet: "#6D5C82", dark: false },
     };
     render({ scene });
-    expect(layers.map(layer => layer.height)).toEqual([480, 380, 1200, 324]);
+    expect(layers.map(layer => layer.height)).toEqual([626, 466, 1200, 484]);
     const field = contexts[3].calls;
-    expect(field.get("setTransform")).toHaveBeenCalledWith(2, 0, 0, 2, 0, -876);
+    expect(field.get("setTransform")).toHaveBeenCalledWith(2, 0, 0, 2, 0, -716);
     const height = jest.spyOn(layers[3], "height", "set");
     render({ scene: { ...scene, colors: { ...scene.colors, dark: true } } });
     expect(height).not.toHaveBeenCalled();
@@ -69,11 +69,30 @@ it("crops transparent rows, reuses the buffers on palette changes and stops pain
     jest.advanceTimersByTime(80);
     const painted = clears.mock.calls.length;
     expect(painted).toBeGreaterThan(2);
+    // Only the birds, lights, flags, weather and grass animate. The mountains
+    // and buildings should only have been painted once for each palette.
+    expect(contexts[0].calls.get("clearRect")).toHaveBeenCalledTimes(2);
+    expect(contexts[1].calls.get("clearRect")).toHaveBeenCalledTimes(2);
+    expect(contexts[2].calls.get("clearRect")).toHaveBeenCalledTimes(painted);
     render({ playing: false });
     jest.advanceTimersByTime(80);
     expect(clears).toHaveBeenCalledTimes(painted);
+    expect(contexts[2].calls.get("clearRect")).toHaveBeenCalledTimes(painted);
   } finally {
     jest.useRealTimers();
+  }
+});
+
+it.each([[390, 776], [844, 390], [1440, 812]])("keeps seasonal weather clear of the introduction at %i × %i", (w, h) => {
+  const { context, calls } = canvasContext();
+  const weather = createWeather(w, h, "#243654");
+  for (const time of [0, 30, 60, 90]) weather(context, time);
+
+  // A raindrop starts with moveTo. Petals, leaves and snow use ellipse.
+  for (const mark of ["moveTo", "ellipse"]) {
+    const particles = calls.get(mark)!.mock.calls;
+    expect(particles.length).toBeGreaterThan(0);
+    expect(particles.some(([x, y]) => y < h * .62 && Math.abs(x / w - .5) < .22)).toBe(false);
   }
 });
 

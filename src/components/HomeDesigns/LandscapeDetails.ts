@@ -1,6 +1,5 @@
 import { temple } from "./Temple";
-
-export type Paint = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+import type { Paint } from "./LandscapeScene";
 
 export function breeze(x: number, time: number) {
   return .19 * Math.sin(x * .012 - time * 1.3) + .08 * Math.cos(x * .027 - time);
@@ -93,11 +92,36 @@ export function createFlags(width: number, horizon: number, unit: number, red: s
   };
 }
 
+// A few swifts bank in the updraft above the eastern ridge. Vary both the
+// foreshortening and the beat so they don't move in lockstep.
+const swifts = [[0,0,1], [23,-14,.74], [36,6,.52], [58,-6,.62], [73,-21,.41]];
+export function paintSwifts(ctx: Paint, span: number, time: number, shade: string) {
+  ctx.fillStyle = shade;
+  for (const [x, y, size] of swifts) {
+    const phase = time * .29 + x * .042;
+    const wing = -4 + Math.sin(time * 4.2 + x) * (1.9 + 1.8 * Math.cos(phase));
+    ctx.save();
+    ctx.globalAlpha = .48 + size * .34;
+    ctx.translate(span * .802 + x + 12 * Math.sin(phase), -207 + y + 5 * Math.cos(phase));
+    ctx.rotate(-.14 + Math.sin(phase) * .28);
+    ctx.scale(size, size);
+    ctx.beginPath();
+    ctx.moveTo(-11, wing);
+    ctx.quadraticCurveTo(-4, wing - 1, 0, .2);
+    ctx.quadraticCurveTo(4, wing - 2, 12, wing - 3);
+    ctx.quadraticCurveTo(5, wing + 1, 1, 2);
+    ctx.lineTo(-1, 2);
+    ctx.quadraticCurveTo(-4, wing + 1, -11, wing);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 // Spring petals, summer showers, autumn leaves and winter snow share one particle pool.
 export function createWeather(w: number, h: number, ink: string) {
   const month = new Date().getMonth();
   const initial = Math.floor(((month + 10) % 12) / 3);
-  const particles = Array.from({ length: Math.min(110, Math.ceil(w / 12)) }, (_, i) => ({
+  const particles = Array.from({ length: Math.min(76, Math.ceil(w / 19)) }, (_, i) => ({
     x: (i * .618034) % 1, y: (i * .3819 + i * i * .023) % 1, speed: .7 + (i % 11) / 14,
   }));
   return (ctx: Paint, time: number) => {
@@ -113,14 +137,18 @@ export function createWeather(w: number, h: number, ink: string) {
     for (const p of particles) {
       const y = ((p.y + time * p.speed * speed) % 1) * h;
       const x = p.x * w + Math.sin(time * .8 + p.y * 20) * 18 + breeze(p.x * w, time) * 26;
-      const edge = Math.min(1, Math.abs(x / w - .5) * 3);
+      const edge = Math.min(1, Math.max(0, Math.abs(x / w - .5) * 5 - 1.2));
+      const clearing = w < 768 ? .62 : .68;
+      const below = Math.min(1, Math.max(0, (y / h - clearing) * 10));
+      const visibility = Math.max(below, w < 768 ? 0 : edge);
+      if (!visibility) continue;
       if (season === 1) {
-        if (edge > .7 || y > h * .66) {
+        if (visibility > .7) {
           ctx.moveTo(x, y);
           ctx.lineTo(x - 3, y + 13 * p.speed);
         }
       } else {
-        ctx.globalAlpha = strength * (.08 + .65 * edge ** 3);
+        ctx.globalAlpha = strength * visibility * (.15 + .43 * edge ** 2);
         ctx.beginPath();
         const snow = season === 3;
         ctx.ellipse(x, y, (snow ? 2 : 3.5) * p.speed, 1.6 * p.speed,

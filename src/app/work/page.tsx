@@ -113,7 +113,27 @@ export default function WorkPage() {
             and <Link className="text-link underline underline-offset-4" href="/projects/wordweb">an interactive word map</Link>.
           </span></li>
           <li><IconSchool size={21} aria-hidden /> Higher education, experiential learning, and international and cultural relations</li>
-          <li><IconLanguage size={21} aria-hidden /> Korean ↔ English translation, proofreading, and editing</li>
+          <li>
+            <IconLanguage size={21} aria-hidden />
+            <span>
+              <span className="whitespace-nowrap">
+                Korean{" "}
+                <svg
+                  className="inline-block align-middle"
+                  width="1.8em" height=".9em" viewBox="0 0 48 24"
+                  fill="none" stroke="currentColor" strokeWidth="2.5"
+                  strokeLinecap="round" strokeLinejoin="round"
+                  role="img" aria-label="to and from"
+                >
+                  <path d="M3 15C11 23 28 16 27 8C26 1 17 5 20 12S36 21 45 9" />
+                  <path d="M9 11Q5 12 2 14.5L5 21M38 8L46 7Q46 11 44 15" />
+                  <path fill="var(--accent-200)" stroke="none" d="M12 1Q12.5 5 16 5.5Q12.5 6 12 10Q11.5 6 8 5.5Q11.5 5 12 1Z" />
+                </svg>{" "}
+                English
+              </span>{" "}
+              translation, proofreading, and editing
+            </span>
+          </li>
         </ul>
       </section>
 

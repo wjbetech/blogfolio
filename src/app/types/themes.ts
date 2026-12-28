@@ -7,10 +7,10 @@ export type ColorTheme = {
   headline: string;
   paragraph: string;
   button: string;
-  buttonText?: string;
-  link?: string;
+  buttonText: string;
+  link: string;
   "accent-100": string;
-  "accent-200"?: string;
-  "accent-300"?: string;
-  "palette-border"?: string;
+  "accent-200": string;
+  "accent-300": string;
+  "palette-border": string;
 };

@@ -27,6 +27,7 @@ function ProjectImage({ project }: { project: ProjectCardData }) {
       alt=""
       fill
       sizes="(max-width: 767px) 44vw, 355px"
+      fetchPriority="low"
       className="object-cover"
     />
   );
@@ -66,7 +67,7 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
         <section aria-labelledby="recent-writing">
           <div className={styles.sectionHeading}>
             <h2 id="recent-writing">Recent writing</h2>
-            <Link href="/rss.xml">RSS</Link>
+            <a href="/rss.xml">RSS</a>
           </div>
           <div>
             {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>

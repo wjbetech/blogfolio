@@ -7,6 +7,8 @@ const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL 
 try {
   for (const width of [390, 1366]) {
     const page = await browser.newPage({ viewport: { width, height: 820 } });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
     await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.addInitScript(() => {
       window.metrics = { shift: 0, largestPaintMs: 0 };
@@ -43,6 +45,7 @@ try {
     await work.press("Enter");
     await page.waitForURL(origin + "/work");
     await page.getByRole("heading", { name: "Work", exact: true }).waitFor();
+    assert.deepEqual(errors, [], `Unexpected browser errors at ${width}px`);
     await page.close();
   }
 } finally {

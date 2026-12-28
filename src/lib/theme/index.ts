@@ -13,6 +13,7 @@ import { ColorThemes } from "./palettes";
 import type { ColorTheme } from "@/app/types/themes";
 
 export { ColorThemes } from "./palettes";
+export { themeTone } from "./tone";
 export { getThemeCss, buildThemeCss } from "./css";
 export { default as useTheme } from "./hook";
 export type { UseThemeResult } from "./hook";

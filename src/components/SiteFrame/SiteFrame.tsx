@@ -119,7 +119,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         </button>
         <div className={styles.profile}>
           <Link href="/" {...prefetchOnIntent("/")} aria-label="William East, home" className={styles.avatar}>
-            <Image src="/images/assets/profile-portrait.png" alt="William East" fill sizes={`(max-width: 767px) 72px, ${pathname === "/" ? 40 : 96}px`} className="object-cover object-[50%_38%]" />
+            <Image src="/images/assets/profile-portrait.png" alt="William East" fill fetchPriority="low" sizes={`(max-width: 767px) 72px, ${pathname === "/" ? 40 : 96}px`} className="object-cover object-[50%_38%]" />
           </Link>
           <div>
             <p className={styles.name}>William East</p>

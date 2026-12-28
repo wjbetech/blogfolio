@@ -102,6 +102,9 @@
 }
 
 .print img { object-fit: contain; }
+/* The preview already reserves its aspect ratio. Skip the offscreen image
+   surfaces while keeping the headings and links in normal document flow. */
+.project + .project .print { content-visibility: auto; }
 .pending { opacity: 0; }
 
 .preview[data-stacked="true"] { touch-action: pan-y pinch-zoom; }

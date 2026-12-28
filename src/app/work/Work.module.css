@@ -234,7 +234,7 @@
   .place::before { content: " · "; }
   .description { margin-left: 0; font-size: 15px; padding-bottom: 24px; }
   .focus li { align-items: flex-start; font-size: 15px; }
-  .focus svg { margin-top: 2px; }
+  .focus li > svg { margin-top: 2px; }
 }
 
 @media (hover: hover) and (pointer: fine) {

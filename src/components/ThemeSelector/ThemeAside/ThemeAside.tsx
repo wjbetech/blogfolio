@@ -18,12 +18,13 @@ export default function ThemeAside({ className }: { className?: string }) {
       <button
         type="button"
         aria-label="Theme settings"
+        title="Change theme"
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-controls={drawer === "initial" ? undefined : "theme-drawer"}
         onClick={() => setDrawer(open ? "closed" : "open")}
-        className="grid size-11 cursor-pointer place-items-center rounded-full text-link hover:text-headline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link">
-        <ColorPaletteIcon className="size-6" />
+        className="group grid size-11 cursor-pointer place-items-center rounded-full text-link transition-colors hover:bg-bg-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link motion-reduce:transition-none max-md:border max-md:border-paragraph/20 max-md:bg-bg-200">
+        <ColorPaletteIcon className="size-7 motion-safe:transition-transform motion-safe:group-hover:-rotate-12" aria-hidden />
       </button>
     </aside>
     <div className="theme-drawer-flow">

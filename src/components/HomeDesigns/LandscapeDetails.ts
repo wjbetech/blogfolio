@@ -6,11 +6,11 @@ export function breeze(x: number, time: number) {
 }
 
 // Draw the Taegeukgi once at high resolution, then bend narrow strips of cloth.
-function koreanFlag() {
+function koreanFlag(options?: CanvasRenderingContext2DSettings) {
   const cloth = typeof document === "undefined" ? new OffscreenCanvas(216, 144) : document.createElement("canvas");
   cloth.width = 216;
   cloth.height = 144;
-  const ctx = cloth.getContext("2d")!;
+  const ctx = cloth.getContext("2d", options)!;
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, 216, 144);
   ctx.translate(108, 72);
@@ -45,8 +45,8 @@ function koreanFlag() {
   return cloth;
 }
 
-export function createFlags(width: number, horizon: number, unit: number, red: string) {
-  const flag = koreanFlag();
+export function createFlags(width: number, horizon: number, unit: number, red: string, options?: CanvasRenderingContext2DSettings) {
+  const flag = koreanFlag(options);
   const tower = width * .126;
   const size = Math.max(23, unit * 42);
   return (ctx: Paint, time: number) => {

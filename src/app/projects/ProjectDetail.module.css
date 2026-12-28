@@ -50,31 +50,6 @@
 
 .title > span:first-child { display: inline-block; }
 
-.mark {
-  display: inline-block;
-  position: relative;
-  width: 1.02em;
-  height: 1em;
-  margin-left: .22em;
-  vertical-align: baseline;
-}
-
-.mark::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  inset-inline: 9%;
-  height: .07em;
-  background: var(--accent-100);
-}
-
-.mark svg {
-  width: 100%;
-  position: absolute;
-  bottom: 0;
-  transform-origin: 50% 92%;
-}
-
 .intro {
   text-wrap: pretty;
   font-size: clamp(16px, 3.3cqi, 21px);
@@ -182,10 +157,6 @@
   .repository svg { transition: transform 240ms var(--out); }
   .title > span:first-child { animation: arrive 410ms var(--out) backwards; }
   .intro { animation: arrive 420ms var(--out) 70ms backwards; }
-  .mark { animation: land 650ms var(--out) 160ms backwards; }
-  .mark svg { animation: bounce 650ms ease-in-out 830ms 2; }
-  .mark::before { transform-origin: left; animation: platform 380ms var(--out) backwards; }
-  .title:active .mark svg { transform: scale(1.14, .72); }
   .top a:active, .pager a:active { transform: scale(.98); }
 
   @supports (animation-timeline: view()) {
@@ -199,28 +170,8 @@
 
 @media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .repository:hover svg { transform: translate(2px, -2px); }
-  .title:hover .mark svg { animation: hop 520ms ease-in-out; }
 }
 
 @keyframes arrive {
   from { transform: translateY(14px); opacity: .25; }
-}
-
-@keyframes land {
-  from { transform: translate(36%, -20%) rotate(15deg); opacity: 0; }
-  46% { transform: translate(6%, 5%) rotate(-6deg); opacity: 1; }
-  68% { transform: translateY(-8%) rotate(3deg); }
-}
-
-@keyframes platform { from { transform: scaleX(0); } }
-
-@keyframes bounce {
-  42% { transform: translateY(-5%) rotate(-4deg); }
-  75% { transform: scale(1.04, .95); }
-}
-
-@keyframes hop {
-  15% { transform: scale(1.1, .8); }
-  46% { transform: translateY(-35%) rotate(12deg); }
-  78% { transform: scale(1.08, .92) rotate(-4deg); }
 }

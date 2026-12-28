@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-28",
+    "version": "1.25.15",
+    "changes": [
+      {
+        "category": "Fix",
+        "description": "Protected email links from Cloudflare rewrites, reduced page styles, improved landscape startup and prioritised the first gallery image."
+      },
+      {
+        "category": "Improvement",
+        "description": "Refreshed all 23 themes for clearer contrast. Open the painter’s palette to compare color swatches, filter light and dark themes, and browse with the arrow keys."
+      },
+      {
+        "category": "Improvement",
+        "description": "Simplified the project headings and updated the Korean–English translation icon on the Work page."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
     "version": "1.25.14",
     "changes": [
       {

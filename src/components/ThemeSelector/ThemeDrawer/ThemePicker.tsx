@@ -15,18 +15,13 @@ export default function ThemePicker({ open, onClose }: { open: boolean; onClose:
 
     const root = document.documentElement;
     const measure = () => root.style.setProperty("--theme-drawer-height", `${element.offsetHeight}px`);
-    const updateScroll = () => root.style.setProperty("--theme-drawer-scroll", `${window.scrollY}px`);
     measure();
-    updateScroll();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     observer?.observe(element);
-    window.addEventListener("scroll", updateScroll, { passive: true });
 
     return () => {
       observer?.disconnect();
-      window.removeEventListener("scroll", updateScroll);
       root.style.removeProperty("--theme-drawer-height");
-      root.style.removeProperty("--theme-drawer-scroll");
     };
   }, [open]);
 

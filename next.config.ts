@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // Required for Docker standalone build (copies only necessary files into .next/standalone)
   output: "standalone",
   poweredByHeader: false,
+  // Keep the webpack release build from bundling unrelated page styles
+  // together. Development uses Turbopack's default chunking strategy.
+  experimental: process.env.NODE_ENV === "production" ? { cssChunking: false } : {},
   async redirects() {
     return [{ source: "/blog/:path*", destination: "/writing/:path*", permanent: true }];
   },

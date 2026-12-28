@@ -10,10 +10,16 @@ The runtime mechanism is:
 
 1. The root layout renders `<ThemeStyles />`, a server-generated `<style>` block containing one `[data-theme="<id>"]` rule per theme, generated directly from the palette data (a `:root` rule mirrors welcome as the fallback default).
 2. A tiny pre-paint script at the top of `<body>` reads the saved theme id from `localStorage` (`site:theme`) and sets the `data-theme` attribute on `<html>` before first paint, so there is no theme flash.
-3. Selecting a theme (`useThemeHook` → `applyTheme.ts`) sets the `data-theme` attribute and persists the id to `localStorage`. Clearing reverts to the welcome default.
+3. Selecting a theme through `useTheme` sets the `data-theme` attribute and persists the id to `localStorage`. Clearing reverts to the welcome default.
 4. Components use Tailwind utilities whose colors resolve through the CSS variables.
 
 The server does not participate in theme selection; `<html data-theme="welcome">` is the SSR default and carries `suppressHydrationWarning` because the pre-paint script may change it before hydration. There is no theme cookie. Do not add palette variables to `globals.css`; edit `src/lib/theme/palettes.ts`, the active source of truth.
+
+### Theme drawer
+
+The painter’s palette opens a lazy-loaded dialog. Each preview has its own `data-theme` scope. Five overlapping swatches show the heading color, three accents and button color against that theme’s page background. The background determines the Light and Dark filters and the CSS `color-scheme` used by native controls and the homepage landscape.
+
+Swipe, drag or use the paging buttons to browse. Tab enters the row at the selected theme when visible. Left, Right, Home and End move focus. Enter or Space applies the focused theme and keeps the drawer open for comparison. Escape or a click outside closes it.
 
 ## Color tokens
 
@@ -29,10 +35,12 @@ The active custom token groups are:
 | `button` | `bg-button` | Primary action background |
 | `buttonText` | `text-buttonText` | Primary action text |
 | `link` | `text-link` | Links |
-| `accent-100` | `text-accent-100`, `bg-accent-100` | Soft accent |
-| `accent-200` | `text-accent-200`, `bg-accent-200` | Mid accent and highlights |
+| `accent-100` | `text-accent-100`, `bg-accent-100` | Focus rings, scrollbars and landscape |
+| `accent-200` | `text-accent-200`, `bg-accent-200` | Link hover text, markers and highlights |
 | `accent-300` | `text-accent-300`, `bg-accent-300` | Strong accent/decorative use |
 | `palette-border` | `border-palette-border` | Active palette selection |
+
+Each theme supplies all twelve colors in six-digit hex. Keep existing IDs stable for returning readers. `tests/lib/themeContrast.test.ts` checks each theme for 4.5:1 contrast between text and its backgrounds, including button labels. It also checks focus and selection colors at 3:1 and catches duplicate palettes.
 
 Use the custom tokens for site-level styling. Platform-specific controls, such as the GitHub action button and dark lightbox backdrop, currently use deliberate raw colors; they are not evidence that a general new color system is needed.
 

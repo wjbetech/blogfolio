@@ -101,7 +101,7 @@
 .postBlurb { line-height:1.65; max-width:60ch; font-size:17px }
 .morePosts { margin-top:28px }
 .featured > div:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 26px }
-.projectTileImage { position:relative; aspect-ratio:1.65; overflow:hidden; border-radius:6px; background:var(--bg-200) }
+.projectTileImage { position:relative; aspect-ratio:1.65; content-visibility:auto; overflow:hidden; border-radius:6px; background:var(--bg-200) }
 .imageCaption { display:flex; align-items:start; justify-content:space-between; gap:8px; margin-top:16px }
 .imageCaption h3 { font-size:24px }
 .imageCaption p { font-size:15px; margin-top:4px }

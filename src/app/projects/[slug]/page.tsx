@@ -12,7 +12,6 @@ import { serializeJsonLd, siteOwner, toAbsoluteStructuredDataUrl } from "@/lib/m
 import { getExistingProjectImages } from "@/lib/projectImages.server";
 import { shouldShowLiveDemo } from "@/lib/projectLinks";
 import styles from "../ProjectDetail.module.css";
-import ProjectMark from "../ProjectMark";
 import ScreenshotViewer from "./ScreenshotViewer";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -90,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         <h1 className={styles.title}>
-          <span>{project.title}</span><ProjectMark slug={slug} />
+          <span>{project.title}</span>
         </h1>
         <p className={styles.intro}>{project.description}</p>
       </header>

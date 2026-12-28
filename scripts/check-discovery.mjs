@@ -30,6 +30,15 @@ for (const url of urls) {
   assert.ok(!seen.has(path), `Duplicate URL ${path}`);
   seen.add(path);
   const { body, headers } = await read(path);
+  // Check the response before hydration. React can repair a rewritten email
+  // link in the browser while leaving a CSP violation and a hydration error.
+  const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const emails = [...markup.matchAll(/<!--email_off-->([\s\S]*?)<!--\/email_off-->/g)];
+  assert.equal(emails.length, path === "/contact" ? 2 : 1, `Missing Cloudflare exclusions on ${path}`);
+  for (const [, block] of emails) {
+    assert.match(block, /<a\b[^>]*href="mailto:[^"]+"[^>]*>[\s\S]*?<\/a>/, path);
+  }
+  assert.doesNotMatch(body, /email-decode\.min\.js|\/cdn-cgi\/l\/email-protection/, path);
   const canonical = body.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, `Missing canonical on ${path}`);
   assert.equal(new URL(canonical).href, url.href, `Wrong canonical on ${path}`);

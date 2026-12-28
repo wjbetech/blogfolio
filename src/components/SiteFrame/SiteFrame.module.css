@@ -21,7 +21,6 @@
 .github span, .mobileSocial { display:none; }
 .mobileGithub { display:none; }
 .paletteRail { position: fixed; top: calc(72px + var(--theme-drawer-offset, 0px)); right: max(56px, calc((100vw - 1600px) / 2 + 56px)); z-index: 80; display: flex; justify-content: center; width: var(--right-rail-width); }
-.theme-drawer-flow { width: 100%; }
 .content { position: relative; grid-column: 2; min-width: 0; width: 100%; max-width: 1000px; justify-self: center; }
 .navigationToggle, .drawerClose, .backdrop { display: none; }
 @media (width > 1100px) and (height > 440px) {
@@ -104,4 +103,5 @@
   .frame[data-home="true"] { padding-top:68px }
   .homePalette { top:calc(14px + var(--theme-drawer-height, 0px)); right:16px }
 }
+.navigationToggle { top:calc(10px + var(--theme-drawer-height, 0px)) }
 .navigationToggle[data-home="true"] { position:absolute; top:calc(12px + var(--theme-drawer-height, 0px)) }

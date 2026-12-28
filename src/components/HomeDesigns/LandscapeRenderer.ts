@@ -36,7 +36,7 @@ function paintTower(ctx: Paint, body: string, light: string) {
   ctx.fillRect(-1.5, -159, 3, 2);
 }
 
-function paintHorizon(sky: Paint, city: Paint, scene: Scene) {
+function paintHorizon(sky: Paint, city: Paint, scene: Scene, options?: CanvasRenderingContext2DSettings) {
   const { w, h, colors, unit, horizon } = scene;
   const { dark, ink, mist, jade, gold } = colors;
   const span = w / unit;
@@ -73,7 +73,7 @@ function paintHorizon(sky: Paint, city: Paint, scene: Scene) {
   redPine(city, span + 12, 69, Math.min(1.1, span / 1060), -1, shade, rim);
   city.restore();
 
-  const flags = createFlags(w, horizon, unit, mix("#c74530", gold, 80));
+  const flags = createFlags(w, horizon, unit, mix("#c74530", gold, 80), options);
   const openings = new Path2D();
   openings.rect(0, -horizon / unit, span, h / unit);
   openings.addPath(hill);
@@ -204,21 +204,28 @@ export function createRenderer(layers: (HTMLCanvasElement | OffscreenCanvas)[]) 
   let time = 0, grassTime = 0, frame = 0, last = 0;
   let moving = false;
   let paint: (() => void) | undefined;
+  let options: CanvasRenderingContext2DSettings | undefined;
 
   function resize(scene: Scene) {
     const { w, h, ratio, colors, offsets } = scene;
+    // Small canvases start faster with CPU-backed drawing in the worker.
+    // Bound that cost by the largest layer's physical pixel count (Full HD).
+    // The backing store is fixed at creation. Keep the flag texture in sync.
+    if (!paint && typeof document === "undefined" && w * h * ratio ** 2 <= 1920 * 1080) {
+      options = { willReadFrequently: true };
+    }
     const [sky, city, air, field] = layers.map((canvas, index) => {
       const width = Math.floor(w * ratio);
       const height = Math.floor((h - offsets[index]) * ratio);
       // Reuse backing buffers on theme changes instead of resetting all four.
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", options);
       if (!ctx) throw new Error("Landscape canvas unavailable");
       ctx.setTransform(ratio, 0, 0, ratio, 0, -offsets[index] * ratio);
       return ctx;
     });
-    const details = paintHorizon(sky, city, scene);
+    const details = paintHorizon(sky, city, scene, options);
     const weather = createWeather(w, h, colors.ink);
     const grass = createGrass(field, w, h, colors);
     grassTime = time;

@@ -24,9 +24,10 @@ describe("Theme deep module — public seam", () => {
     for (const t of ColorThemes) {
       expect(css).toContain(`[data-theme="${t.id}"]`);
     }
-    // verify fallback chain for palette-border is present
     expect(css).toContain("--palette-border:");
     expect(css).toContain("--link:");
+    expect(css).toContain('[data-theme="welcome"]{color-scheme:light;');
+    expect(css).toContain('[data-theme="kiln"]{color-scheme:dark;');
   });
 
   it("buildThemeCss is a deprecated alias for getThemeCss", () => {

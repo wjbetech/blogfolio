@@ -2,7 +2,7 @@ import { getThemeCss } from "@/lib/theme";
 
 /**
  * Server-rendered stylesheet containing every theme as a [data-theme] block,
- * generated from themes.ts. Rendered at the top of <body> so the CSS is
+ * generated from theme/palettes.ts. Rendered at the top of <body> so the CSS is
  * parsed before any content paints; the pre-paint script flips the attribute
  * before this point, so the saved theme applies with no flash.
  */

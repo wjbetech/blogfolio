@@ -101,6 +101,7 @@ export function useScreenshots(images: string[], eager: boolean, interactive = t
             sizes={sizes}
             draggable={false}
             loading={eager || i !== visible ? "eager" : "lazy"}
+            fetchPriority={eager || i !== visible ? "high" : "low"}
             className={i === visible ? styles.shot : styles.pending}
             onLoad={i === index && i !== visible ? () => setVisible(i) : undefined}
           />

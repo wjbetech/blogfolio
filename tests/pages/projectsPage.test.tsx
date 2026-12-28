@@ -29,8 +29,8 @@ jest.mock("@/lib/projectImages.server", () => ({ getExistingProjectImages: (imag
 jest.mock("@/components/NonceJsonLd", () => ({ html }: { html: string }) => <script data-testid="collection">{html}</script>);
 jest.mock("next/image", () => ({
   __esModule: true,
-  default: ({ src, alt, loading, onLoad }: React.ImgHTMLAttributes<HTMLImageElement>) =>
-    <img src={src} alt={alt} loading={loading} onLoad={onLoad} />
+  default: ({ src, alt, loading, fetchPriority, onLoad }: React.ImgHTMLAttributes<HTMLImageElement>) =>
+    <img src={src} alt={alt} loading={loading} fetchPriority={fetchPriority} onLoad={onLoad} />
 }));
 
 it("shows only published projects, newest first, with matching canonical collection links", () => {
@@ -42,6 +42,7 @@ it("shows only published projects, newest first, with matching canonical collect
   expect(within(older).queryByRole("link", { name: "Live demo" })).toBeNull();
   expect(within(older).queryByRole("button")).toBeNull();
   expect(older.querySelector("img")).toHaveAttribute("src", "/images/assets/placeholder.png");
+  expect(older.querySelector("img")).toHaveAttribute("fetchpriority", "low");
   expect(screen.queryByText("Draft project")).toBeNull();
 
   const collection = JSON.parse(screen.getByTestId("collection").textContent!);
@@ -57,8 +58,10 @@ it("loads shots on demand, wraps with arrow keys and preserves the current shot 
   const link = screen.getByRole("link", { name: "Explore Latest project" });
   expect(link.querySelectorAll("img")).toHaveLength(1);
   expect(link.querySelector("img")).toHaveAttribute("loading", "eager");
+  expect(link.querySelector("img")).toHaveAttribute("fetchpriority", "high");
   await user.click(screen.getByRole("button", { name: "Previous screenshot" }));
   expect(link.querySelectorAll("img")).toHaveLength(2);
+  expect(link.querySelector('img[src="/three.webp"]')).toHaveAttribute("fetchpriority", "high");
   fireEvent.load(link.querySelector('img[src="/three.webp"]')!);
   expect(link.querySelector("img")).toHaveAttribute("src", "/three.webp");
 

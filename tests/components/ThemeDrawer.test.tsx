@@ -2,11 +2,6 @@ import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import ThemeDrawer from "@/components/ThemeSelector/ThemeDrawer/ThemeDrawer";
 
-jest.mock("@/lib/applyTheme", () => ({
-  applyTheme: jest.fn(),
-  loadSavedThemeId: jest.fn(() => null)
-}));
-
 // Mock the internal carousel component to avoid DOM scroll behaviors in tests
 const mockScrollToActive = jest.fn();
 jest.mock("@/components/ThemeSelector/ThemeCarousel/ThemeDrawerCarousel", () => {
@@ -19,13 +14,6 @@ jest.mock("@/components/ThemeSelector/ThemeCarousel/ThemeDrawerCarousel", () => 
     }));
     return <div data-testid="theme-drawer-carousel">mock-carousel</div>;
   });
-});
-
-// Mock the UpArrowIcon to a simple element
-jest.mock("@/components/Icons/UpArrowIcon", () => {
-  return function DummyUpArrow() {
-    return <span>^</span>;
-  };
 });
 
 describe("ThemeDrawer", () => {

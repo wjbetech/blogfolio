@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ProjectArrow from "../ProjectArrow";
-import ProjectMark from "../ProjectMark";
 import styles from "../ProjectDetail.module.css";
 import { createAstutrMetadata } from "@/lib/metadata";
 
@@ -41,7 +40,7 @@ export default function AstutrPage() {
           <Link href="/work" aria-label="← Back to Work"><ProjectArrow direction="left" /> Back to Work</Link>
           <span>AI Engineer · Gangnam, Seoul</span>
         </div>
-        <h1 className={styles.title}>Engineering at ASTUTR.<ProjectMark slug="astutr" /></h1>
+        <h1 className={styles.title}>Engineering at ASTUTR.</h1>
         <p className={styles.intro}>
           ASTUTR is an international medical tourism company. I engineer customer-facing platforms and build internal
           systems, working across software, data, infrastructure, and applied AI.

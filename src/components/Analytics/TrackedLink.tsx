@@ -37,9 +37,22 @@ export default function TrackedLink({
     );
   }
 
-  return (
+  const link = (
     <a href={href} onClick={handleClick} {...rest}>
       {children}
     </a>
+  );
+
+  if (!href.startsWith("mailto:")) return link;
+
+  // Cloudflare rewrites mailto links before React hydrates and injects an
+  // unnonced decoder. Scope its documented opt-out to the whole anchor.
+  // Only the two fixed comments are raw HTML. React still escapes the link.
+  return (
+    <>
+      <span hidden dangerouslySetInnerHTML={{ __html: "<!--email_off-->" }} />
+      {link}
+      <span hidden dangerouslySetInnerHTML={{ __html: "<!--/email_off-->" }} />
+    </>
   );
 }

@@ -6,12 +6,6 @@ import styles from "./StudioHomepage.module.css";
 import { landscapeLayout, type Scene } from "./LandscapeScene";
 import type { Update } from "./LandscapeRenderer";
 
-// The palette data uses six-digit hex. Judge the background, not the accent hue.
-function isDarkBackground(hex: string) {
-  const rgb = parseInt(hex.slice(1), 16);
-  return .2126 * (rgb >> 16) + .7152 * ((rgb >> 8) & 255) + .0722 * (rgb & 255) < 128;
-}
-
 const lags = [.09, .05, .05, .012];
 
 export default function HeroLandscape() {
@@ -77,7 +71,7 @@ export default function HeroLandscape() {
       const style = getComputedStyle(document.documentElement);
       const token = (name: string) => style.getPropertyValue("--" + name).trim();
       const mist = token("bg-100");
-      const colors = { ink: token("headline"), mist, dark: isDarkBackground(mist), jade: token("accent-100"),
+      const colors = { ink: token("headline"), mist, dark: style.colorScheme === "dark", jade: token("accent-100"),
         gold: token("accent-200"), violet: token("accent-300") };
       host.dataset.tone = colors.dark ? "dark" : "light";
       const layout = landscapeLayout(w, h, Math.min(devicePixelRatio, w < 768 ? 2 : 1.5));

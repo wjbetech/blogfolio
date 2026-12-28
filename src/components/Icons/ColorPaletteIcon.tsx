@@ -1,23 +1,18 @@
-import React from "react";
+import type { SVGProps } from "react";
 
-export default function ColorPaletteIcon(props: React.SVGProps<SVGSVGElement>) {
+export default function ColorPaletteIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="icon icon-tabler icons-tabler-outline icon-tabler-paint"
-      {...props}>
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -2" />
-      <path d="M19 6h1a2 2 0 0 1 2 2a5 5 0 0 1 -5 5l-5 0v2" />
-      <path d="M10 16a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -4" />
+    <svg viewBox="0 0 28 28" width="24" height="24" {...props}>
+      <path
+        d="M14 2.25C7.35 2.25 2 7.5 2 14.1S7.32 25.75 14 25.75c2.1 0 3.25-1.35 3.25-2.89 0-1.6-1.64-2.45-1.64-4.1 0-1.52 1.12-2.51 2.84-2.51h2.28c3.38 0 5.27-2.02 5.27-4.93C26 6.3 20.06 2.25 14 2.25Z"
+        fill="var(--bg-100)"
+        stroke="var(--headline)"
+        strokeWidth="2"
+      />
+      <circle cx="7.7" cy="16.6" r="2.25" fill="var(--accent-100)" />
+      <circle cx="8.9" cy="10" r="2.25" fill="var(--accent-200)" />
+      <circle cx="15.1" cy="7.6" r="2.25" fill="var(--accent-300)" />
+      <circle cx="20.7" cy="11" r="2.25" fill="var(--button)" />
     </svg>
   );
 }

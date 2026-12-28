@@ -1,37 +1,38 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import ThemeAside from "@/components/ThemeSelector/ThemeAside/ThemeAside";
-
-// Mock next/navigation usePathname used by Navbar
-jest.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 describe("Theme interaction", () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute("data-theme");
-    jest.clearAllMocks();
   });
 
-  it("applies theme when palette is clicked", async () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it("measures the lazy drawer on first open, then applies a named palette without losing focus", async () => {
+    jest.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(308);
     render(<ThemeAside />);
 
-    // open the drawer via the palette button
     const themeToggle = screen.getByRole("button", { name: "Theme settings" });
+    expect(screen.queryByText("Welcome Theme")).not.toBeInTheDocument();
     fireEvent.click(themeToggle);
 
-    // wait for a palette title to appear (Welcome Theme exists in ColorThemes)
-    const title = await screen.findByText("Welcome Theme");
-
-    // the title's previous sibling is the palette button
-    const paletteButton = title.previousElementSibling as HTMLButtonElement | null;
-    expect(paletteButton).toBeTruthy();
-    if (!paletteButton) return;
-
+    const paletteButton = await screen.findByRole("button", { name: "Blackrock Kiln" });
+    expect(document.documentElement.style.getPropertyValue("--theme-drawer-height")).toBe("308px");
+    paletteButton.focus();
     fireEvent.click(paletteButton);
+    expect(paletteButton).toHaveFocus();
+    expect(paletteButton).toHaveAttribute("aria-pressed", "true");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("kiln");
+    expect(localStorage.getItem("site:theme")).toBe("kiln");
 
-    await waitFor(() => {
-      expect(document.documentElement.getAttribute("data-theme")).toBe("welcome");
-      expect(localStorage.getItem("site:theme")).toBe("welcome");
-    });
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(themeToggle).toHaveFocus();
+    expect(document.documentElement.style.getPropertyValue("--theme-drawer-height")).toBe("");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(themeToggle);
+    expect(paletteButton).toHaveAttribute("aria-pressed", "true");
+    expect(document.documentElement.style.getPropertyValue("--theme-drawer-height")).toBe("308px");
   });
 });

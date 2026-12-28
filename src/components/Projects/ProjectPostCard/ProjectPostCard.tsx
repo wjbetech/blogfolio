@@ -16,7 +16,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
 
   return (
     <Link
-      href={`/dev/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="block w-80 shrink-0"
       onClick={() =>
         trackAnalyticsEvent("Project Card Click", {
@@ -28,7 +28,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
         <div className="h-40 rounded-md overflow-hidden bg-accent-100">
           <Image
             src={imageSrc}
-            alt={project.title}
+            alt=""
             width={280}
             height={160}
             priority={priority}

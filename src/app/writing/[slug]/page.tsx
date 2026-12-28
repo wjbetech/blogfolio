@@ -1,7 +1,8 @@
+import NonceJsonLd from "@/components/NonceJsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { createBlogListMetadata, generatePostMetadata } from "@/lib/metadata";
+import { generatePostMetadata } from "@/lib/metadata";
 import { createBlogPostingJsonLd, serializeJsonLd } from "@/lib/metadataHelper";
 import { getPublishedPosts } from "@/lib/content";
 
@@ -17,9 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPublishedPosts(allPosts).find((candidate) => candidate.slug === slug);
-  if (!post) {
-    return createBlogListMetadata();
-  }
+  if (!post) notFound();
 
   return generatePostMetadata(post);
 }
@@ -42,7 +41,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <>
       {/* JSON-LD (application/ld+json) is data, not executable script — no CSP nonce needed. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingJsonLd) }} />
+      <NonceJsonLd html={serializeJsonLd(blogPostingJsonLd)} />
       <BlogPostView post={post} allPosts={allPublished} />
     </>
   );

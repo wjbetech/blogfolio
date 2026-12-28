@@ -12,8 +12,7 @@ function getParagraphs(text: string) {
 }
 
 export function getPostSnippet(post: Post, maxLength = 160) {
-  const paragraphs = getParagraphs(normalizeBodyRaw(post.body?.raw));
-  const base = (post.excerpt ?? paragraphs[0] ?? "").trim();
+  const base = (post.excerpt ?? getParagraphs(normalizeBodyRaw(post.body?.raw))[0] ?? "").trim();
   if (!base) return "";
   if (base.length <= maxLength) return base;
   return `${base.slice(0, maxLength).trim()}…`;

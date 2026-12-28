@@ -17,14 +17,21 @@ function makePost(bodyRaw: string, excerpt?: string): Post {
     body: { raw: bodyRaw } as Post["body"],
     slug: "test",
     readingTime: 1,
-    url: "/blog/test",
-    excerpt
+    url: "/writing/test",
+    excerpt,
+    homeBlurb: "A short home card description."
   } as Post;
 }
 
 describe("getPostSnippet", () => {
   it("returns excerpt when available", () => {
     const post = makePost("Body text here.", "Custom excerpt.");
+    expect(getPostSnippet(post)).toBe("Custom excerpt.");
+  });
+
+  it("does not read the body when an excerpt is available", () => {
+    const post = makePost("Body text.", "Custom excerpt.");
+    Object.defineProperty(post, "body", { get: () => { throw new Error("Unexpected body read"); } });
     expect(getPostSnippet(post)).toBe("Custom excerpt.");
   });
 

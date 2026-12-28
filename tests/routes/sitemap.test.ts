@@ -45,23 +45,33 @@ describe("sitemap.xml route", () => {
     const response = await GET();
     const body = await response.text();
 
-    expect(body).toContain("/blog/published-post");
-    expect(body).toContain("/dev/published-project");
+    expect(body).toContain("/writing/published-post");
+    expect(body).not.toContain("/blog/");
+    expect(body).toContain("/projects/published-project");
   });
 
   it("excludes draft posts and projects", async () => {
     const response = await GET();
     const body = await response.text();
 
-    expect(body).not.toContain("/blog/draft-post");
-    expect(body).not.toContain("/dev/draft-project");
+    expect(body).not.toContain("/writing/draft-post");
+    expect(body).not.toContain("/projects/draft-project");
   });
 
-  it("uses /dev as the canonical project section", async () => {
+  it("lists /projects as the only project index", async () => {
     const response = await GET();
     const body = await response.text();
 
-    expect(body).toContain("/dev");
+    expect(body).toContain("/projects</loc>");
+    expect(body).not.toContain("/dev</loc>");
+    expect(body).not.toContain("/dev/");
     expect(body).not.toContain("/portfolio");
+  });
+
+  it("includes the service and professional experience pages", async () => {
+    const body = await (await GET()).text();
+    for (const path of ["/language-services", "/work", "/contact", "/projects/astutr"]) {
+      expect(body).toContain(`${path}</loc>`);
+    }
   });
 });

@@ -1,5 +1,7 @@
 # SEO and public discovery
 
+For the prioritized implementation and review checklist, see [SEO workflow](./seo-workflow.md).
+
 Blogfolio's SEO surfaces are generated from the application and Contentlayer content. The canonical public domain is:
 
 ```text
@@ -16,7 +18,7 @@ The `NEXT_PUBLIC_SITE_URL` environment variable controls absolute URL generation
 
 - the site
 - the blog index
-- the `/dev` project index
+- the `/projects` project index
 - blog posts
 - project detail pages
 
@@ -25,10 +27,10 @@ Metadata includes titles, descriptions, canonical URLs, Open Graph data, Twitter
 Project detail metadata must use:
 
 ```text
-/dev/[slug]
+/projects/[slug]
 ```
 
-`/portfolio/[slug]` is a legacy redirect and must not be emitted as a canonical URL.
+`/portfolio/[slug]` and `/dev/[slug]` are legacy redirects. Exclude them from canonical URLs and sitemap entries.
 
 ### Robots
 
@@ -40,14 +42,14 @@ https://wjbeast.com/sitemap.xml
 
 ### Sitemap
 
-`src/app/sitemap.xml/route.ts` emits the home page, blog index, `/dev`, published blog posts, and published project detail URLs.
+The sitemap includes the home page, blog index, projects, language services, work, contact, the ASTUTR work page, and published content URLs.
 
 The intended publication contract is that drafts are excluded. Draft URLs must not be added to the sitemap.
 
 The project URL form is:
 
 ```text
-https://wjbeast.com/dev/[slug]
+https://wjbeast.com/projects/[slug]
 ```
 
 ### RSS
@@ -61,9 +63,9 @@ https://wjbeast.com/dev/[slug]
 - `BlogPosting` data for blog posts
 - `Person` data for the site owner
 - `WebSite` data for the homepage
-- `CollectionPage`/`ItemList` data for the `/dev` project collection
+- `CollectionPage`/`ItemList` data for the `/projects` project collection
 
-Project structured-data URLs must use `/dev/[slug]`, and draft projects must be excluded from collections.
+Project structured-data URLs must use `/projects/[slug]`, and draft projects must be excluded from collections.
 
 JSON-LD is serialized with `<` escaped before insertion into the page.
 
@@ -94,8 +96,10 @@ The publication boundary is enforced centrally through `src/lib/content.ts` and 
 
 ## Known limitations and future work
 
+The homepage targets web development in Seoul, and the language-services page describes Korean-English translation and editing. Submit the sitemap in Google Search Console and review queries and impressions to measure visibility.
+
 - The repository has no automated crawler or deployed-route smoke test.
 - The production domain and homelab are operational, but runtime search-engine indexing cannot be verified from the repository.
 - Blog structured data can be improved once the article renderer and author/image model are settled.
 - Project content and links need a content-quality review before treating every project as polished portfolio evidence.
-- `/portfolio` redirects should remain available for legacy links, but `/dev` is the only canonical project section.
+- Keep `/portfolio` and `/dev` as permanent redirects to `/projects`. Individual projects remain at `/projects/[slug]`.

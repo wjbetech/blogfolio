@@ -45,8 +45,10 @@ describe("ThemeDrawer", () => {
   it("should be visually hidden when closed", () => {
     render(<ThemeDrawer open={false} onClose={mockOnClose} onSelect={mockOnSelect} active={null} />);
 
-    const drawer = screen.getByRole("dialog");
-    expect(drawer).toHaveClass("max-h-0");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const drawer = screen.getByRole("dialog", { hidden: true });
+    expect(drawer).toHaveAttribute("inert");
+    expect(drawer).toHaveStyle({ height: "var(--theme-drawer-height, 0px)" });
     expect(drawer).toHaveClass("opacity-0");
   });
 
@@ -66,16 +68,17 @@ describe("ThemeDrawer", () => {
     expect(screen.getByTestId("theme-drawer-carousel")).toBeInTheDocument();
   });
 
-  it("calls scrollToActive when opened with an active palette", () => {
-    jest.useFakeTimers();
-
-    render(<ThemeDrawer open={true} onClose={mockOnClose} onSelect={mockOnSelect} active="welcome" />);
-
-    // advance timers to let the setTimeout in the drawer run
-    jest.advanceTimersByTime(100);
-
-    expect(mockScrollToActive).toHaveBeenCalled();
-
-    jest.useRealTimers();
+  it("centers once per selection and keeps keyboard focus through rerenders", () => {
+    const { rerender } = render(<ThemeDrawer open onClose={mockOnClose} onSelect={mockOnSelect} active="welcome" />);
+    expect(mockScrollToActive).toHaveBeenCalledTimes(1);
+    const next = screen.getByRole("button", { name: "Scroll themes right" });
+    next.focus();
+    const newOnClose = jest.fn();
+    rerender(<ThemeDrawer open onClose={newOnClose} onSelect={mockOnSelect} active="kiln" />);
+    expect(next).toHaveFocus();
+    expect(mockScrollToActive).toHaveBeenCalledTimes(2);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(newOnClose).toHaveBeenCalledTimes(1);
+    expect(mockOnClose).not.toHaveBeenCalled();
   });
 });

@@ -2,8 +2,8 @@
  * Blogfolio — uniform project screenshots
  *
  * Captures each published project's live URL at a fixed viewport (1440×810 clip →
- * 1280×720 WebP) so ProjectImageSlider's `gallery` (900×440) and card
- * (`h-64 + object-cover`) stay uniform and low-memory (<200KB each).
+ * 1280×720 WebP) for consistent gallery previews and full-size images
+ * under 200 KB each.
  *
  * Usage:
  *   pnpm add -D playwright sharp

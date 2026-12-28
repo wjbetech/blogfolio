@@ -17,7 +17,7 @@ YYYY-MM-DD-slug-goes-here.md
 
 The date prefix is removed from the computed slug. The frontmatter `publishedAt` remains the content date used by the UI; keep the filename date and metadata date deliberately aligned when possible.
 
-Project URLs use the canonical `/dev/[slug]` route. `/portfolio` is legacy compatibility only.
+The project index lives at `/projects`. Individual projects use the canonical `/projects/[slug]` route.
 
 ## Publication states
 
@@ -28,8 +28,8 @@ Project URLs use the canonical `/dev/[slug]` route. `/portfolio` is legacy compa
 
 Draft content must not appear in:
 
-- `/blog` or homepage blog sections
-- `/dev` or homepage project sections
+- `/writing` or homepage blog sections
+- `/projects` or homepage project sections
 - yearly archives and tag filters
 - previous/next navigation
 - RSS
@@ -50,6 +50,7 @@ Defined in `contentlayer.config.ts`:
 | `id` | string | yes | Stable unique content ID |
 | `title` | string | yes | Display title |
 | `excerpt` | string | yes for validation/publishing | Cards, metadata, RSS, and snippets |
+| `homeBlurb` | string | yes | Short, post-specific description shown on homepage writing cards (160 characters max) |
 | `author` | string | yes | Author name |
 | `tags` | string list | yes | Filtering and JSON-LD keywords |
 | `images` | string list | no | Ordered article images |
@@ -59,7 +60,7 @@ Defined in `contentlayer.config.ts`:
 | `updatedAt` | date | yes | Last meaningful update |
 | `status` | enum | yes | `draft` or `published` |
 
-Contentlayer currently marks `excerpt` optional, while `scripts/validate-content.mjs` requires it. Until that discrepancy is resolved, follow the stricter publishing policy and provide an excerpt for every post.
+Contentlayer currently marks `excerpt` optional, while `scripts/validate-content.mjs` requires it. Until that discrepancy is resolved, follow the stricter publishing policy and provide an excerpt for every post. `homeBlurb` is a separate required field for homepage cards; keep it concise and specific to the post.
 
 ## Project frontmatter
 
@@ -77,7 +78,7 @@ Contentlayer currently marks `excerpt` optional, while `scripts/validate-content
 | `updatedAt` | date | yes | Last meaningful update |
 | `status` | enum | yes | `draft` or `published` |
 
-Project body content is Markdown and appears on `/dev/[slug]`.
+Project body content is Markdown and appears on `/projects/[slug]`.
 
 ## Markdown and MDX
 
@@ -188,4 +189,4 @@ pnpm run build
 - selected internal route references
 - selected external links
 
-Its handwritten parser and route list must remain aligned with `contentlayer.config.ts` and the canonical `/dev` route. Project entries are validated against `/dev/[slug]`; `/portfolio` remains listed as a known legacy redirect target.
+Its handwritten parser and route list must remain aligned with `contentlayer.config.ts`. Validate the collection at `/projects` and individual projects at `/projects/[slug]`. Both `/dev` and `/portfolio` remain known legacy redirects.

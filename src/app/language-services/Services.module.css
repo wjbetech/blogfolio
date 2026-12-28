@@ -1,0 +1,136 @@
+.page {
+  --out: cubic-bezier(.23, 1, .32, 1);
+  container-type: inline-size;
+  color: var(--paragraph);
+}
+
+.page a { text-underline-offset: 4px; }
+.page a:hover { color: var(--headline); }
+.title, .label h3, .year {
+  font-family: var(--font-display-family), sans-serif;
+  color: var(--headline);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.title {
+  font-size: min(10cqi, 64px);
+  line-height: 1.04;
+  margin-bottom: clamp(20px, 4cqi, 30px);
+  letter-spacing: -.045em;
+}
+.title span, .label, .contact { display: flex; align-items: center; }
+.title span { gap: .16em; }
+.title svg { width: 1.2em; color: color-mix(in srgb, var(--accent-100) 72%, var(--headline)); overflow: visible; }
+.page h2 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+
+@media (max-width: 767px) {
+  .page::before {
+    content: "";
+    position: fixed;
+    inset: var(--theme-drawer-offset, 0px) 0 auto;
+    height: 68px;
+    z-index: 2;
+    background: linear-gradient(var(--bg-100) 80%, transparent);
+    pointer-events: none;
+  }
+  .page a { scroll-margin-top: 78px; }
+}
+
+.row {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--paragraph) 20%, transparent);
+  padding-block: clamp(22px, 4.6cqi, 34px);
+}
+.row:last-child { padding-bottom: 0; }
+.label { align-self: start; gap: 16px; }
+.label h3 { font-size: clamp(20px, 4.5cqi, 26px); text-wrap: balance; }
+.label span { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; }
+.row p { line-height: 1.65; text-wrap: pretty; }
+.icon { width: clamp(44px, 10cqi, 56px); flex: none; overflow: visible; }
+.world { transform-origin: center; transform: rotate(-20deg); }
+
+@container (min-width: 650px) {
+  .row { grid-template-columns: 40% minmax(0, 1fr); gap: 32px; }
+}
+
+.timeline { position: relative; margin-top: 32px; }
+.yearGroup + .yearGroup { padding-top: 36px; }
+.year { font-size: 19px; margin-bottom: 16px; color: var(--link); }
+@container (min-width: 460px) {
+  .timeline::before, .timeline::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent-100);
+    opacity: .24;
+  }
+  .timeline::after { opacity: 0; }
+  .yearGroup {
+    display: grid;
+    grid-template-columns: clamp(88px, 16cqi, 120px) 1fr;
+    align-items: start;
+  }
+  .year {
+    position: sticky;
+    top: calc(50dvh - 14px);
+    justify-self: start;
+    margin: 0 0 0 14px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 16px;
+    background: var(--bg-200);
+    color: var(--headline);
+  }
+}
+
+.contact {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--link);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title path { animation: draw 750ms var(--out) 120ms backwards; }
+  .icon { animation: arrive 440ms var(--out) 110ms backwards; }
+  .row:nth-child(2) .icon { animation-delay: 180ms; }
+  @supports (animation-timeline: view()) {
+    .timeline::after {
+      opacity: 1;
+      transform-origin: top;
+      animation: fill linear both;
+      animation-timeline: view(block 50% 50%);
+    }
+    .row:nth-child(n+3) .icon {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .title:hover svg { animation: rock 520ms ease-in-out; }
+  .row:hover .first, .row:hover .second, .row:hover .pin { animation: hop 420ms var(--out); }
+  .row:hover .second { animation-delay: 90ms; }
+  .world { transition: transform 500ms var(--out); }
+  .row:hover .world { transform: rotate(20deg); }
+  .row:hover .pen { animation: write 520ms ease-in-out; }
+  .row:hover .tick { animation: draw 300ms var(--out) 200ms backwards; }
+  .rays { transform-origin: center; }
+  .row:hover .rays { animation: shine 480ms var(--out); }
+}
+
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(9px) rotate(-12deg) scale(.9); } }
+@keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rock { 40% { transform: rotate(12deg); } 70% { transform: rotate(-6deg); } }
+@keyframes hop { 40% { transform: translateY(-6px); } 75% { transform: translateY(1px); } }
+@keyframes write { 35% { transform: translate(-7px, -2px); } 65% { transform: translate(1px, -10px); } }
+@keyframes shine { 0% { transform: scale(.65); opacity: 0; } 45% { transform: scale(1.16); opacity: 1; } }

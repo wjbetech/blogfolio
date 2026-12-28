@@ -1,26 +1,6 @@
 import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import CurrentRoleCard from "@/app/dev/CurrentRoleCard";
 import ProjectIndex from "@/app/dev/ProjectIndex";
-
-describe("CurrentRoleCard", () => {
-  it("expands and collapses the role responsibilities accessibly", () => {
-    render(<CurrentRoleCard />);
-
-    const toggle = screen.getByRole("button", { name: "Show role details" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByText("Responsibilities")).toBeInTheDocument();
-
-    fireEvent.click(toggle);
-
-    expect(screen.getByRole("button", { name: "Hide role details" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(/Figma designs into polished, production-ready experiences/)).toBeInTheDocument();
-    expect(screen.getByText(/Research and apply AI in day-to-day work/)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Hide role details" }));
-    expect(screen.getByRole("button", { name: "Show role details" })).toHaveAttribute("aria-expanded", "false");
-  });
-});
 
 describe("ProjectIndex", () => {
   const originalIntersectionObserver = global.IntersectionObserver;

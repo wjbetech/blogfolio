@@ -1,44 +1,142 @@
+import ChangelogList from "@/components/Changelog/ChangelogList";
+import { getChangelogSlice } from "@/lib/changelog/entryParser";
+import HeroLandscape from "./HeroLandscape";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogCardData, ProjectCardData } from "@/lib/homeCards";
 import styles from "./StudioHomepage.module.css";
 
+function Arrow({ direction = "right" }: { direction?: "right" | "exchange" | "up" }) {
+  return <span aria-hidden="true" className={`${styles.arrow} ${direction === "exchange" ? styles.arrowExchange : ""}`}>
+    <svg viewBox={direction === "exchange" ? "0 0 46 26" : "0 0 36 26"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      {direction === "exchange" ? <><path d="M3 14 C13 14 26 16 26 7 C26 -1 12 5 19 13 C24 19 34 10 43 10" /><path d="M10 3 L3 14 L10 21 M36 3 L43 10 L36 17" /></> : direction === "up" ? <path d="M7 23 C22 24 11 12 18 13 C25 14 22 8 21 3 M15 8 L21 3 L26 8" /> : <path d="M2 22 C16 24 22 6 13 8 C5 10 13 27 32 3 M21 4 L32 3 L31 14" />}
+    </svg>
+  </span>;
+}
+
+function TitleWithArrow({ title }: { title: string }) {
+  const words = title.trim().split(/\s+/);
+  const last = words.pop();
+  return <>{words.length > 0 && `${words.join(" ")} `}<span className={styles.titleEnd}>{last}<Arrow /></span></>;
+}
+
+function ProjectImage({ project }: { project: ProjectCardData }) {
+  return (
+    <Image
+      src={project.image || "/images/assets/placeholder.png"}
+      alt=""
+      fill
+      sizes="(max-width: 767px) 44vw, 355px"
+      className="object-cover"
+    />
+  );
+}
+
 export default function StudioHomepage({ posts, projects }: { posts: BlogCardData[]; projects: ProjectCardData[] }) {
-  return <div className={styles.body}>
+  const featured = projects.find((project) => project.slug === "wordweb") ?? projects[0];
+  const selectedProjects = [...(featured ? [featured] : []), ...projects.filter((project) => project.slug !== featured?.slug)].slice(0, 6);
+  const dinospotter = projects.find((project) => project.slug === "dinospotter");
+  if (dinospotter && !selectedProjects.some((project) => project.slug === dinospotter.slug)) {
+    selectedProjects.push(dinospotter);
+  }
+  const projectSubtitles: Record<string, string> = {
+    "wordweb": "Explore meanings",
+    "orbit": "Personal productivity",
+    "picme": "Picture-word game",
+    "atomology": "Periodic table game",
+    "wowcomps": "Classic WoW raid planning",
+    "cabin-chat": "Self-hosted real-time chat",
+    "dinospotter": "Interactive fossil atlas",
+  };
+
+  const releases = getChangelogSlice(0, 25);
+
+  return (
+    <div className={styles.body}>
       <section className={styles.introduction} aria-labelledby="home-introduction">
-        <h1 id="home-introduction">Hi, I’m Will.</h1>
-        <p>I design and build software, and work between Korean and English. Right now, I’m working on <Link href="/dev/orbit">orbit.</Link>, a calmer place to organise everyday work, and exploring how language and technology can help us think more clearly.</p>
-        <p>Alongside my own projects, I take on development, translation, and teaching work. This is where I share what I’m making and the things I learn along the way.</p>
-        <div className={styles.building}>
-          <span>...building</span>
-          <span className={styles.blocks} aria-hidden="true"><i /><i /><i /></span>
+        <HeroLandscape />
+        <div className={styles.copy}>
+          <h1 id="home-introduction">AI Engineer.<br/><span>Web Developer.</span></h1>
+          <p>I’m William East, a web developer in Seoul, South Korea. I build web applications and write about how they work. I also teach at Seoul University of Foreign Studies and offer <Link href="/language-services">Korean-English translation and editing services</Link>.</p>
+          <Link className={styles.contact} href="/contact">Get in touch <Arrow /></Link>
         </div>
       </section>
 
-      <section className={styles.projects} aria-labelledby="current-projects">
-        <div className={styles.sectionHeading}>
-          <h2 id="current-projects">Current projects</h2>
-          <Link href="/dev">All projects <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className={styles.tiles}>
-          {projects.map(project => <Link key={project.slug} href={`/dev/${project.slug}`} className={styles.tile} aria-label={project.title}>
-            <Image src={project.image || "/images/assets/placeholder.png"} alt="" fill sizes="(max-width: 480px) 44vw, (max-width: 767px) 28vw, 156px" className="object-cover" />
-            <span className={styles.caption}>{project.title}</span>
-          </Link>)}
-        </div>
-      </section>
+      <div className={styles.columns}>
+        <section aria-labelledby="recent-writing">
+          <div className={styles.sectionHeading}>
+            <h2 id="recent-writing">Recent writing</h2>
+            <Link href="/rss.xml">RSS</Link>
+          </div>
+          <div>
+            {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
+              <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
+              <div>
+                <h3><Link href={`/writing/${post.slug}`}><TitleWithArrow title={post.title} /></Link></h3>
+                <p className={styles.postBlurb}>{post.homeBlurb}</p>
+              </div>
+            </article>)}
+            <div className={styles.morePosts}>
+              <Link href="/writing">View more articles</Link>
+            </div>
+          </div>
+        </section>
 
-      <section className={styles.blogs} aria-labelledby="recent-blogs">
-        <div className={styles.sectionHeading}>
-          <h2 id="recent-blogs">Recent blogs</h2>
-          <Link href="/blog">All articles <span aria-hidden="true">↗</span></Link>
+        {selectedProjects.length > 0 && <section className={styles.featured} aria-labelledby="projects-heading">
+          <div className={styles.sectionHeading}>
+            <h2 id="projects-heading">Projects</h2>
+            <Link href="/projects">View all</Link>
+          </div>
+          <div>
+            {selectedProjects.map((project) => <Link key={project.slug} href={`/projects/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
+              <div className={styles.projectTileImage}>
+                <ProjectImage project={project} />
+              </div>
+              <div className={styles.imageCaption}>
+                  <div>
+                    <h3>{project.slug === "wordweb" ? "wordweb." : project.title}</h3>
+                    <p>{projectSubtitles[project.slug] ?? "Selected project"}</p>
+                  </div>
+                  <Arrow />
+                </div>
+            </Link>)}
+          </div>
+        </section>}
+
+      </div>
+
+      {releases.length > 0 && (
+        <section id="changelog" aria-labelledby="changelog-heading" className={styles.changelog}>
+          <div>
+            <h2 id="changelog-heading">Changelog</h2>
+            <a href="https://github.com/wjbetech/blogfolio/blob/master/changelog/entries.json">
+              Full history on GitHub <Arrow />
+            </a>
+          </div>
+          <ChangelogList entries={releases} />
+        </section>
+      )}
+
+      <footer className={styles.footer}>
+        <h2><Link href="/contact">Work with me <Arrow /></Link></h2>
+        <nav aria-label="Explore more">
+          <div>
+            <h3>Development</h3>
+            <Link href="/work">Work experience</Link>
+            <Link href="/projects">All projects</Link>
+            <Link href="/writing">Writing archive</Link>
+          </div>
+          <div>
+            <h3>Language services</h3>
+          <Link href="/language-services">Korean <Arrow direction="exchange" /> English</Link>
+            <Link href="/contact">Discuss a project</Link>
+          </div>
+        </nav>
+        <div className={styles.signature}>
+          <Link href="/">William East</Link>
+          <a href="#top">Back to top <Arrow direction="up" /></a>
         </div>
-        <div className={styles.posts}>
-          {posts.slice(0, 5).map(post => <article key={post.slug}>
-            <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time><span aria-hidden="true">·</span>Blog</p>
-            <h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3>
-          </article>)}
-        </div>
-      </section>
-  </div>;
+      </footer>
+    </div>
+  );
 }

@@ -1,26 +1,22 @@
 import type { ChangelogEntry } from "@/app/types/changelog";
-import { formatDate } from "@/lib/date";
+import { formatShortDate } from "@/lib/date";
+import styles from "../Changelog/Changelog.module.css";
 
-export default function ChangelogEntry({ entry }: { entry: ChangelogEntry }) {
-  const formattedDate = formatDate(entry.date);
-
+export default function ChangelogEntry({ entry, expanded }: { entry: ChangelogEntry; expanded: boolean }) {
   return (
-    <article className="border-l-4 border-accent-300/50 pl-4 py-2">
-      <header className="mb-2">
-        <time className="text-sm text-link" dateTime={entry.date}>
-          {formattedDate}
-        </time>
-        <span className="ml-2 text-sm font-mono text-headline">v{entry.version}</span>
-      </header>
-
-      <ul className="space-y-1">
+    <details className={styles.release} open={expanded}>
+      <summary>
+        <strong>v{entry.version}</strong>
+        <time dateTime={entry.date}>{formatShortDate(entry.date)}</time>
+        <span className={styles.toggle} aria-hidden />
+      </summary>
+      <ul>
         {entry.changes.map((change, index) => (
-          <li key={index} className="flex gap-2">
-            <span className="text-headline font-semibold">{change.category}:</span>
-            <span className="text-paragraph">{change.description}</span>
+          <li key={index}>
+            <span>{change.category}</span>{" "}{change.description}
           </li>
         ))}
       </ul>
-    </article>
+    </details>
   );
 }

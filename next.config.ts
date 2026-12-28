@@ -45,12 +45,16 @@ const nextConfig: NextConfig = {
   // Required for Docker standalone build (copies only necessary files into .next/standalone)
   output: "standalone",
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/blog/:path*", destination: "/writing/:path*", permanent: true }];
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
           ...SECURITY_HEADERS,
+          // Page CSP is enforced with per-request nonces by proxy.ts.
           { key: "Content-Security-Policy", value: buildContentSecurityPolicy() }
         ]
       }

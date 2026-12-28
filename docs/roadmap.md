@@ -19,8 +19,8 @@ Implemented foundations include:
 - Next.js App Router with TypeScript
 - Contentlayer-backed Markdown/MDX source content
 - a controlled, tested Markdown/MDX article renderer for blog posts (Phase 2)
-- `/dev` project index and editorial project detail experience
-- legacy `/portfolio` routes
+- `/projects` gallery and individual project pages
+- legacy `/portfolio` and `/dev` redirects
 - language-services page and experience timeline
 - Resend-backed contact endpoint
 - theme selector with 20 palettes
@@ -40,20 +40,20 @@ Make the public content boundary and project URL model unambiguous.
 
 ### Scope
 
-- make `/dev/[slug]` canonical
-- keep `/portfolio` → `/dev`
-- keep `/portfolio/[slug]` → `/dev/[slug]`
+- make `/projects/[slug]` canonical
+- keep `/portfolio` and `/dev` redirects to `/projects`
+- keep `/portfolio/[slug]` and `/dev/[slug]` redirects to `/projects/[slug]`
 - ensure `draft` content is never publicly generated or listed
 - apply the same published predicate to pages, carousels, archives, navigation, RSS, sitemap, and JSON-LD
 - align Contentlayer URLs, metadata, validation, tests, and documentation
 
 ### Done
 
-- `/dev/[slug]` is canonical in navigation, cards, metadata, JSON-LD, sitemap, Contentlayer computed URLs, validation, and tests.
-- `/portfolio` redirects to `/dev` and `/portfolio/[slug]` redirects to `/dev/[slug]` (verified at runtime).
+- `/projects/[slug]` is canonical in navigation, cards, metadata, JSON-LD, sitemap, Contentlayer computed URLs, validation, and tests.
+- Both legacy sections redirect to the corresponding index or detail URL under `/projects`.
 - Draft posts and projects are excluded from every public surface and are not statically generated; draft slugs return 404.
 - The publication boundary is centralized in `src/lib/content.ts`.
-- Content validation validates project links against `/dev/[slug]`.
+- Content validation validates project links against `/projects/[slug]`.
 - Tests cover the publication boundary, sitemap/RSS draft exclusion, and legacy redirects.
 
 ## Phase 2 — Controlled Markdown/MDX article system

@@ -1,42 +1,40 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useEffectEvent, type Ref } from "react";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import ThemeDrawerCarousel, { ThemeDrawerCarouselHandle } from "../ThemeCarousel/ThemeDrawerCarousel";
 import UpArrowIcon from "../../Icons/UpArrowIcon";
+import styles from "./ThemeDrawer.module.css";
 
 export default function ThemeDrawer({
   open,
   onClose,
   onSelect,
   active,
+  contentRef,
   className = ""
 }: {
   open: boolean;
   onClose: () => void;
   onSelect: (id: string) => void;
   active?: string | null;
+  contentRef?: Ref<HTMLDivElement>;
   className?: string;
 }) {
   const carouselRef = useRef<ThemeDrawerCarouselHandle | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dismiss = useEffectEvent(onClose);
 
   useEffect(() => {
     if (!open) return;
 
     const container = containerRef.current;
-    const closeBtn = container?.querySelector<HTMLElement>("button[aria-label='Close theme drawer']");
-    // focus the close button when drawer opens
-    closeBtn?.focus();
-
-    // ensure the active palette is scrolled into view once the carousel is mounted
-    // small timeout to allow children to render/layout
-    setTimeout(() => {
-      carouselRef.current?.scrollToActive?.();
-    }, 50);
+    closeRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        dismiss();
       }
 
       if (e.key === "Tab") {
@@ -65,16 +63,10 @@ export default function ThemeDrawer({
       const toggle = document.querySelector<HTMLElement>("button[aria-label='Theme settings']");
       toggle?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-
-    const timer = window.setTimeout(() => {
-      carouselRef.current?.scrollToActive?.();
-    }, 50);
-
-    return () => window.clearTimeout(timer);
+    if (open && active) carouselRef.current?.scrollToActive();
   }, [open, active]);
 
   return (
@@ -82,51 +74,48 @@ export default function ThemeDrawer({
       ref={containerRef}
       id="theme-drawer"
       role="dialog"
+      inert={!open}
+      aria-hidden={!open}
       aria-modal="true"
       aria-labelledby="theme-drawer-title"
-      className={`${className} overflow-hidden border-b-2 bg-bg-200 border-b-accent-300 transition-all duration-[400ms] ease-in-out ${
-        open ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+      style={{ height: "var(--theme-drawer-height, 0px)" }}
+      className={`${className} relative shrink-0 overflow-clip bg-bg-200 shadow-[inset_0_-2px_0_var(--accent-300)] transition-opacity duration-[400ms] ease-in-out motion-reduce:transition-none ${
+        open ? "opacity-100" : "opacity-0"
       }`}>
-      {/* Title bar — aligned with the carousel container */}
-      <div className="w-full">
-        <div className="relative w-full py-2">
-          <div className="flex items-center justify-center gap-2">
-            <button
-              type="button"
-              aria-label="Scroll themes left"
-              onClick={() => carouselRef.current?.scrollLeft()}
-              className="inline-flex items-center text-xl p-1 cursor-pointer hover:opacity-80 shrink-0">
-              ‹
-            </button>
-
-            <h3 id="theme-drawer-title" className="text-xl font-semibold text-headline text-center shrink-0">
-              Themes
-            </h3>
-
-            <button
-              type="button"
-              aria-label="Scroll themes right"
-              onClick={() => carouselRef.current?.scrollRight()}
-              className="inline-flex items-center text-xl p-1 cursor-pointer hover:opacity-80 shrink-0">
-              ›
-            </button>
-          </div>
-
+      <div ref={contentRef} className={styles.drawerGrid}>
+        <div className={styles.carouselControls}>
           <button
-            onClick={onClose}
-            aria-label="Close theme drawer"
-            className="absolute right-3 md:right-6 top-1/2 flex size-10 md:size-12 -translate-y-1/2 items-center justify-center cursor-pointer text-headline shrink-0">
-            <UpArrowIcon />
+            type="button"
+            aria-label="Scroll themes left"
+            onClick={() => carouselRef.current?.scrollLeft()}
+            className="grid size-11 place-items-center cursor-pointer text-link hover:text-headline">
+            <IconChevronLeft size={20} aria-hidden />
+          </button>
+          <h3 id="theme-drawer-title" className="text-xl font-semibold text-headline text-center">
+            Themes
+          </h3>
+          <button
+            type="button"
+            aria-label="Scroll themes right"
+            onClick={() => carouselRef.current?.scrollRight()}
+            className="grid size-11 place-items-center cursor-pointer text-link hover:text-headline">
+            <IconChevronRight size={20} aria-hidden />
           </button>
         </div>
-      </div>
 
-      {/* Carousel — constrained width, scrolls independently below title */}
-      <div className="w-full">
-        <div className="max-w-7xl mx-auto pb-4">
-          <ThemeDrawerCarousel ref={carouselRef} active={active} onSelect={(id) => onSelect(id)} />
+        <div className={styles.carouselArea}>
+          <ThemeDrawerCarousel ref={carouselRef} active={active} onSelect={onSelect} />
         </div>
       </div>
+
+      <button
+        type="button"
+        ref={closeRef}
+        onClick={onClose}
+        aria-label="Close theme drawer"
+        className={`${styles.closeButton} flex items-center justify-center cursor-pointer text-headline shrink-0`}>
+        <UpArrowIcon />
+      </button>
     </div>
   );
 }

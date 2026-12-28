@@ -8,8 +8,8 @@ import ThemeStyles from "@/components/ThemeSelector/ThemeStyles/ThemeStyles";
 import { createSiteMetadata } from "@/lib/metadata";
 
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-serif" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-display-family" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = createSiteMetadata();
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: PRE_PAINT_THEME_SCRIPT }} />
         <ThemeStyles />
         <SiteFrame>{children}</SiteFrame>
-        <AnalyticsProvider />
+        <AnalyticsProvider nonce={nonce} />
       </body>
     </html>
   );

@@ -1,0 +1,183 @@
+.viewer {
+  margin-block: clamp(24px, 5cqi, 40px) clamp(56px, 11cqi, 84px);
+}
+
+.stage {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(8px, 2cqi, 16px);
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.stage[data-project="atomology"] { aspect-ratio: 16 / 10; }
+.stage[data-project="wordweb"] { aspect-ratio: 1280 / 580; }
+.stage[data-project="cabin-chat"] { aspect-ratio: 1280 / 608; }
+.stage[data-project="orbit"] { aspect-ratio: 1280 / 605; }
+
+.stage[data-stacked="true"], .full[data-stacked="true"] { touch-action: pan-y pinch-zoom; }
+
+.zoom, .close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  background: rgb(10 13 18 / .8);
+  border: 1px solid rgb(255 255 255 / .24);
+  color: white;
+  border-radius: 50%;
+}
+
+.zoom {
+  bottom: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.viewer button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.reel, .frames, .pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel {
+  margin-top: clamp(12px, 3.4cqi, 24px);
+  gap: clamp(8px, 3cqi, 24px);
+}
+
+.arrow {
+  --arrow-width: 88%;
+  --arrow-stroke: 2.6;
+  flex: none;
+  width: clamp(44px, 10cqi, 64px);
+}
+.reel .arrow { color: var(--accent-100); }
+.frames { min-width: 0; gap: clamp(5px, 1.6cqi, 12px); }
+.frames button { min-width: 0; width: clamp(60px, 14cqi, 86px); }
+.frames span {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(3px, .9cqi, 7px);
+  overflow: hidden;
+  opacity: .62;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .15);
+}
+.frames img { object-fit: cover; }
+.frames [aria-current] span {
+  opacity: 1;
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+.dialog[open] { display: grid; place-items: center; }
+.dialog::backdrop { background: rgb(7 9 14 / .98); }
+body:has(.dialog[open]) { overflow: hidden; }
+
+.close {
+  top: max(12px, env(safe-area-inset-top));
+  right: 16px;
+  width: 44px;
+}
+
+.dialog .full {
+  position: relative;
+  width: 94vw;
+  height: calc(100dvh - 160px);
+  user-select: none;
+  cursor: zoom-out;
+}
+
+.full img { object-fit: contain; }
+
+.pager {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  gap: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .dialog .full { width: calc(100vw - 144px); height: 96dvh; }
+  .pager {
+    inset: 0 12px;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .pager span[aria-live] { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .pager button { pointer-events: auto; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zoom { opacity: 0; }
+  .stage:is(:hover, :focus-visible) .zoom, .frames button:hover span { opacity: 1; }
+  .close:hover { background: rgb(255 255 255 / .18); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .viewer { animation: develop 460ms var(--out) 100ms backwards; }
+  .stage > span:first-child, .full, .frames span, .zoom {
+    transition: transform 250ms var(--out), opacity 170ms;
+  }
+  .frames span { animation: frame 380ms var(--out) backwards; }
+  .frames button:nth-child(1) span { animation-delay: 140ms; }
+  .frames button:nth-child(2) span { animation-delay: 185ms; }
+  .frames button:nth-child(3) span { animation-delay: 225ms; }
+  .frames button:nth-child(n + 4) span { animation-delay: 260ms; }
+  .frames [aria-current] span { transform: translateY(-2px); }
+  .stage:active > span:first-child, .full:active {
+    transform: translateX(calc(4% * var(--drag, 0))) rotate(calc(2deg * var(--drag, 0))) scale(.98);
+    transition-duration: 80ms;
+  }
+  .dialog[open]::backdrop { animation: shade 180ms ease-out; }
+  .dialog[open] .full img { animation: enlarge 240ms var(--out); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .frames button:not([aria-current]):hover span { transform: translateY(-5px) rotate(-3deg); }
+  .frames button:nth-child(even):not([aria-current]):hover span { transform: translateY(-5px) rotate(3deg); }
+  .stage:not(:hover, :focus-visible) .zoom { transform: translateY(5px) scale(.8); }
+}
+
+@keyframes develop {
+  from { transform: translateY(18px) scale(.98); opacity: .5; }
+}
+
+@keyframes frame {
+  from { transform: translateY(10px) rotate(8deg); opacity: 0; }
+  65% { transform: translateY(-3px) rotate(-3deg); }
+}
+
+@keyframes enlarge {
+  from { transform: scale(.94); opacity: .6; }
+}
+
+@keyframes shade {
+  from { opacity: 0; }
+}
+
+@media (scripting: none), print {
+  .reel, .zoom { display: none; }
+}

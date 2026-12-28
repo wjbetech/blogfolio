@@ -14,12 +14,12 @@ export default function BlogPostCard({ card, priority = false }: { card: BlogCar
   const imageSrc = card.image && !imgError ? card.image : FALLBACK;
 
   return (
-    <Link href={`/blog/${card.slug}`} className="block w-80 shrink-0">
+    <Link href={`/writing/${card.slug}`} className="block w-80 shrink-0">
       <Card className="h-110">
         <div className="h-48 rounded-md overflow-hidden">
           <Image
             src={imageSrc}
-            alt={card.title}
+            alt=""
             width={320}
             height={192}
             priority={priority}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Post, Project } from "contentlayer/generated";
 
 const SITE_NAME = "BlogFolio";
-const SITE_DESCRIPTION = "The combined blog // portfolio of William East";
+const SITE_DESCRIPTION = "William East is a web developer and Korean-English translator in Seoul, South Korea. Explore his software projects, experience and language services.";
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wjbeast.com";
 export const SITE_URL = rawSiteUrl.replace(/\/$/, "");
 const DEFAULT_TWITTER_HANDLE = "@wjbetech";
@@ -74,13 +74,13 @@ const buildMetadata = (options: {
 };
 
 export const createSiteMetadata = (): Metadata =>
-  buildMetadata({ title: SITE_NAME, description: SITE_DESCRIPTION, path: "/", images: [DEFAULT_OG_IMAGE] });
+  buildMetadata({ title: "William East | Web Developer & Korean-English Translator in Seoul", description: SITE_DESCRIPTION, path: "/", images: [DEFAULT_OG_IMAGE] });
 
 export const createBlogListMetadata = (): Metadata =>
   buildMetadata({
-    title: "Blog | BlogFolio",
+    title: "Writing | William East",
     description: "Notes on software, life, and work in Korea.",
-    path: "/blog"
+    path: "/writing"
   });
 
 export const generatePostMetadata = (post: Post): Metadata => {
@@ -90,7 +90,7 @@ export const generatePostMetadata = (post: Post): Metadata => {
     title: `${post.title} | BlogFolio`,
     description: post.excerpt,
     images: primaryImage ? [primaryImage] : undefined,
-    path: `/blog/${post.slug}`,
+    path: `/writing/${post.slug}`,
     type: "article"
   });
 };
@@ -99,31 +99,39 @@ export const generateDevProjectMetadata = (project: Project): Metadata => {
   const primaryImage = project.images?.[0]?.trim();
 
   return buildMetadata({
-    title: `${project.title} | BlogFolio Dev`,
+    title: `${project.title} | William East`,
     description: project.description,
     images: primaryImage ? [primaryImage] : undefined,
-    path: `/dev/${project.slug}`
+    path: `/projects/${project.slug}`
   });
 };
 
-export const createDevMetadata = (): Metadata =>
+export const createProjectsMetadata = (): Metadata =>
   buildMetadata({
-    title: "Dev Portfolio | BlogFolio",
-    description: "My projects - apps and software I built for friends, coworkers, or myself.",
-    path: "/dev"
+    title: "Web Development Projects | William East",
+    description: "Explore web applications, games and software projects built by William East, a web developer based in Seoul.",
+    path: "/projects"
   });
 
 export const createLanguageServicesMetadata = (): Metadata =>
   buildMetadata({
-    title: "Language Services | BlogFolio",
+    title: "Korean-English Translator & Editor in Seoul | William East",
     description:
-      "Korean-English translation, proofreading, and editing by a native Brit with a master's in Korean linguistics and a decade in Korea.",
+      "Korean-English translation, localization, proofreading and editing in Seoul by William East, a British language specialist with a master's in Korean linguistics.",
     path: "/language-services"
   });
 
 export const createContactMetadata = (): Metadata =>
   buildMetadata({
-    title: "Contact | BlogFolio",
+    title: "Contact William East | Web Development & Translation",
     description: "Get in touch about development work, translation and editing, or anything else.",
     path: "/contact"
+  });
+
+export const createWorkMetadata = (): Metadata =>
+  buildMetadata({
+    title: "Professional Experience in Seoul | William East",
+    description:
+      "William East’s professional experience in AI engineering, web development, teaching and Korean-English language services in Seoul.",
+    path: "/work"
   });

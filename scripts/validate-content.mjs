@@ -331,9 +331,19 @@ async function main() {
 
   validateRequiredFields(
     postDocs,
-    ["id", "title", "slug", "excerpt", "author", "tags", "featured", "publishedAt", "updatedAt", "status"],
+    ["id", "title", "slug", "excerpt", "homeBlurb", "author", "tags", "featured", "publishedAt", "updatedAt", "status"],
     errors
   );
+  for (const document of postDocs) {
+    const homeBlurb = document.frontmatter.homeBlurb;
+    if (typeof homeBlurb !== "string" || homeBlurb.trim().length === 0) {
+      errors.push(`${document.kind}:${document.fileName} has a blank homeBlurb.`);
+      continue;
+    }
+    if (homeBlurb.trim().length > 160) {
+      errors.push(`${document.kind}:${document.fileName} has a homeBlurb longer than 160 characters.`);
+    }
+  }
   validateRequiredFields(
     projectDocs,
     ["id", "title", "slug", "description", "tech", "link", "featured", "publishedAt", "updatedAt", "status"],
@@ -351,14 +361,17 @@ async function main() {
 
   const knownRoutes = new Set([
     "/",
-    "/blog",
+    "/writing",
     "/contact",
+    "/projects",
+    "/projects/astutr",
+    "/work",
     "/dev",
     "/language-services",
     "/portfolio",
     "/sitemap.xml",
-    ...postDocs.map((document) => `/blog/${document.slug}`),
-    ...projectDocs.map((document) => `/dev/${document.slug}`)
+    ...postDocs.map((document) => `/writing/${document.slug}`),
+    ...projectDocs.map((document) => `/projects/${document.slug}`)
   ]);
 
   await validateLinks([...postDocs, ...projectDocs], knownRoutes, errors);

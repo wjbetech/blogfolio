@@ -23,7 +23,7 @@ export function splitFeaturedPost(posts: Post[]) {
     return { featuredPost: null, remainingPosts: [] as Post[] };
   }
 
-  const featuredPost = posts.find((post) => post.featured) ?? posts[0];
+  const featuredPost = posts[0];
   const remainingPosts = posts.filter((post) => post.id !== featuredPost.id);
 
   return { featuredPost, remainingPosts };
@@ -53,3 +53,4 @@ export function getPaginatedBlogPosts(posts: Post[], page: number) {
 
   return posts.slice(startIndex, endIndex);
 }
+

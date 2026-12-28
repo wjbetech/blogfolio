@@ -1,5 +1,205 @@
 [
   {
+    "date": "2026-12-27",
+    "version": "1.25.13",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Redrew the homepage view of Seoul with layered mountains, a lantern-lit temple and reflections on the Han River. The landscape frames the introduction on both phones and larger screens."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.12",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Language Services now pairs Korean and English service names with animated illustrations. The experience timeline shows ongoing projects consistently across screen sizes."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.11",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Writing now features animated illustrations for each article. The archive has its own column on large screens and expands above the articles on smaller screens. Existing blog links redirect to /writing."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.10",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Each project now has its own animated pixel illustration at /projects/[slug]. Browse screenshots with thumbnails, swipes or arrow keys and open them full screen. Old project links redirect automatically."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.9",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the project gallery to /projects. Swipe through full-width screenshots, use the arrow keys, or switch to a compact list. Existing project links still work."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "version": "1.25.8",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Redesigned Work with animated keycaps for each role. Open roles individually or expand them all, with a quieter version for visitors who prefer reduced motion."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "version": "1.25.7",
+    "changes": [
+      {
+        "category": "Fix",
+        "description": "Kept the homepage animation pause control visible and clickable at the bottom of the viewport while scrolling."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "version": "1.25.6",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Clarified Korean-English services, improved mobile article spacing and touch icons, deferred the theme picker, and reduced repeated server work."
+      },
+      {
+        "category": "Feature",
+        "description": "Added dinospotter, an interactive fossil atlas, to the development projects."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "version": "1.25.5",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Improved search descriptions and canonical URLs for development and Korean-English language services, and expanded the sitemap."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "version": "1.25.4",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Updated blog articles and arranged the writing archive with the newest posts first."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "version": "1.25.3",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the animated landscape off the main thread in supported browsers and deferred loading the theme choices until you open the picker."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "version": "1.25.2",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Gave the homepage landscape more room on phones, sharpened the skyline, and added wooded slopes and stone ledges around the temple."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "version": "1.25.1",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Moved the site changelog from Projects to Home. Browse the latest 25 releases five at a time, or open the full history on GitHub."
+      },
+      {
+        "category": "Improvement",
+        "description": "Shortened the contact form and brought email and social links closer to the send button."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "version": "1.25.0",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Refined the Work and Contact pages, added responsive side-rail navigation, updated the browser icon, and tightened feed and navigation behavior."
+      },
+      {
+        "category": "Feature",
+        "description": "Redesigned the homepage with a theme-aware animated landscape, seasonal details, responsive navigation, and improved hero text contrast."
+      },
+      {
+        "category": "Improvement",
+        "description": "Replaced the fantasy fortress with a detailed Korean mountain temple, refined its stairs and theme-aware animated arrows, and polished homepage card and writing links."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "version": "1.24.0",
+    "changes": [
+      {
+        "category": "Feature",
+        "description": "Added a CV-style Work page with professional experience, moved site navigation to Work, and refined shared page spacing and project headings."
+      }
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "version": "1.23.2",
+    "changes": [
+      {
+        "category": "Fix",
+        "description": "Patch runtime dependencies, enforce script nonces, bound contact requests and rate-limit storage, constrain container resources, and pin automated builds to validated commits."
+      }
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "version": "1.23.1",
+    "changes": [
+      {
+        "category": "Fix",
+        "description": "Bundle the font playground’s Literata font locally so the production Docker build no longer depends on its Google Fonts download URL."
+      }
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "version": "1.23.0",
+    "changes": [
+      {
+        "category": "Style",
+        "description": "Refined the portfolio with a five-column site frame, six homepage projects, compact project and writing lists, improved typography, and a coordinated theme drawer."
+      },
+      {
+        "category": "Feature",
+        "description": "Added an ASTUTR work page, dedicated homepage post blurbs, and a Writing archive in the palette rail."
+      }
+    ]
+  },
+  {
     "date": "2026-10-22",
     "version": "1.22.0",
     "changes": [

@@ -46,7 +46,7 @@ pnpm exec tsc --noEmit
 
 ## Changelog
 
-`changelog/entries.json` powers the changelog displayed on `/dev` and is validated with Zod by `src/lib/changelog/entryParser.ts`.
+`changelog/entries.json` powers the changelog displayed on the homepage and is validated with Zod by `src/lib/changelog/entryParser.ts`. Home shows the latest 25 releases in pages of five and links to the full JSON file on GitHub.
 
 Normal pull requests should add a changelog entry. `check-changelog.yml` enforces this for pull requests targeting `master`, unless the `no-changelog` label is present.
 

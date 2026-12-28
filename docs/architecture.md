@@ -35,7 +35,7 @@ src/hooks/           Client hooks for themes and carousel interaction
 src/lib/             Content, metadata, themes, analytics, changelog, and pure helpers
 public/              Static assets, including images/assets/
 scripts/             Content generation and validation wrappers
-changelog/           entries.json used by the /dev changelog
+changelog/           entries.json used by the homepage changelog
 tests/               All Jest suites (lib, components, hooks, pages, routes, content) plus mocks and helpers
 .github/workflows/   CI, image publishing, deployment, and maintenance workflows
 ```
@@ -44,13 +44,17 @@ tests/               All Jest suites (lib, components, hooks, pages, routes, con
 
 | Route | Implementation | Role |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Hero, featured blog carousel, featured project carousel |
-| `/blog` | `src/app/blog/page.tsx` and `BlogPageClient.tsx` | Published posts, pagination, tags, yearly archive |
-| `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` | Published post detail, metadata, JSON-LD, post navigation |
-| `/dev` | `src/app/dev/page.tsx` | Published project index, galleries, sidebar, changelog |
-| `/dev/[slug]` | `src/app/dev/[slug]/page.tsx` | **Canonical** project detail route |
-| `/portfolio` | `src/app/portfolio/page.tsx` | Legacy redirect to `/dev` |
-| `/portfolio/[slug]` | `src/app/portfolio/[slug]/page.tsx` | Legacy redirect to `/dev/[slug]` |
+| `/` | `src/app/page.tsx` | Hero, recent writing, featured projects, site changelog |
+| `/writing` | `src/app/writing/page.tsx` and `StoryArt.tsx` | Server-rendered articles, pagination, illustrations, yearly archive |
+| `/blog/:path*` | `next.config.ts` | Permanent redirect to the matching Writing URL, preserving query parameters |
+| `/writing/[slug]` | `src/app/writing/[slug]/page.tsx` | Published post detail, metadata, JSON-LD, post navigation |
+| `/projects` | `src/app/projects/page.tsx` | Published project gallery and compact list |
+| `/dev` | `src/app/dev/page.tsx` | Legacy redirect to `/projects` |
+| `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | **Canonical** project detail route |
+| `/projects/astutr` | `src/app/projects/astutr/page.tsx` | ASTUTR work overview |
+| `/dev/[slug]` | `src/app/dev/[slug]/page.tsx` | Legacy redirect to `/projects/[slug]` |
+| `/portfolio` | `src/app/portfolio/page.tsx` | Legacy redirect to `/projects` |
+| `/portfolio/[slug]` | `src/app/portfolio/[slug]/page.tsx` | Legacy redirect to `/projects/[slug]` |
 | `/language-services` | `src/app/language-services/page.tsx` | Translation/editing services and experience |
 | `/contact` | `src/app/contact/page.tsx` + `ContactForm.tsx` | Server page with metadata; client-side contact form |
 | `/rss.xml` | `src/app/rss.xml/route.ts` | Published-post RSS feed |
@@ -59,7 +63,7 @@ tests/               All Jest suites (lib, components, hooks, pages, routes, con
 | `/api/contact` | `src/app/api/contact/route.ts` | Resend-backed POST endpoint |
 | `/api/changelog/entries` | `src/app/api/changelog/entries/route.ts` | Changelog pagination endpoint |
 
-`/dev/[slug]` is the only canonical project-detail URL. Do not reintroduce `/portfolio/[slug]` as a project page. Preserve the legacy route only as a redirect.
+`/projects/[slug]` is the only canonical project-detail URL. Do not reintroduce `/portfolio/[slug]` as a project page. Preserve the legacy route only as a redirect.
 
 ## Content pipeline
 
@@ -123,7 +127,7 @@ Most pages are server components. Client components are used where browser state
 - project image gallery/lightbox
 - blog filtering and pagination controls
 - contact form state
-- changelog incremental loading
+- local changelog pagination
 - Plausible script and page-view tracking
 
 There is no shared client state store. Theme selection is persisted in `localStorage` (`site:theme`); a pre-paint script restores the `data-theme` attribute on `<html>` before first paint and all palette CSS is generated server-side from `src/lib/themes.ts` (see `docs/design-system.md`). The initial SSR theme is the welcome palette.
@@ -132,7 +136,7 @@ There is no shared client state store. Theme selection is persisted in `localSto
 
 - Import content from `contentlayer/generated`; do not fetch content at runtime.
 - Use the shared published-content predicate when exposing posts or projects publicly.
-- Use `/dev/[slug]` for all new project links and metadata.
+- Link to the collection at `/projects` and individual projects at `/projects/[slug]`. Use the same paths in metadata.
 - Use `TrackedLink` for links that should emit analytics events.
 - Use theme tokens rather than adding arbitrary site colors where a token exists.
 - Use local project assets from `public/images/assets/projects/` and preserve numeric image ordering.

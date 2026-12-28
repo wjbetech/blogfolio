@@ -17,3 +17,8 @@ export function getPublishedPosts<T extends PublishableContent>(posts: readonly 
 export function getPublishedProjects<T extends PublishableContent>(projects: readonly T[]) {
   return filterPublishedContent(projects);
 }
+
+// The index and the previous/next links should follow the same sequence.
+export function getProjectsNewestFirst<T extends PublishableContent & { publishedAt: string }>(projects: readonly T[]) {
+  return getPublishedProjects(projects).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}

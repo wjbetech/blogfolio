@@ -111,12 +111,12 @@ describe("createWebSiteJsonLd", () => {
 describe("createProjectsCollectionJsonLd", () => {
   it("filters out non-published projects", () => {
     const projects = [
-      { title: "Published", description: "Desc", status: "published" },
-      { title: "Draft", description: "Desc", status: "draft" }
+      { title: "Published", slug: "published", description: "Desc", status: "published" },
+      { title: "Draft", slug: "draft", description: "Desc", status: "draft" }
     ] as unknown as Project[];
 
     const result = createProjectsCollectionJsonLd({
-      pagePath: "/dev",
+      pagePath: "/projects",
       pageTitle: "Projects",
       pageDescription: "My projects",
       projects
@@ -129,7 +129,7 @@ describe("createProjectsCollectionJsonLd", () => {
 
   it("handles empty projects array", () => {
     const result = createProjectsCollectionJsonLd({
-      pagePath: "/dev",
+      pagePath: "/projects",
       pageTitle: "Projects",
       pageDescription: "My projects",
       projects: []

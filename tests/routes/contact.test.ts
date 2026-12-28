@@ -49,13 +49,43 @@ describe("contact API route", () => {
   it("sends a valid submission", async () => {
     mockSend.mockResolvedValue({ data: { id: "email-1" }, error: null });
 
-    const response = await POST(makeRequest({ name: "Will", email: "will@example.com", message: "Hello" }));
+    const request = makeRequest({ name: " Will ", email: " will@example.com ", message: "Hello\n<test>" });
+    request.headers.set("origin", "http://localhost");
+    request.headers.set("sec-fetch-site", "same-origin");
+    request.headers.set("content-type", "application/json; charset=utf-8");
+    const response = await POST(request);
     const json = await response.json();
 
     expect(response.status).toBe(200);
-    expect(json.success).toBe(true);
+    expect(json).toEqual({ success: true });
     expect(mockSend).toHaveBeenCalledTimes(1);
     expect(mockSend.mock.calls[0][0].replyTo).toBe("will@example.com");
+    expect(mockSend.mock.calls[0][0].subject).toBe("New message from Will via BlogFolio");
+    expect(mockSend.mock.calls[0][0].html).toContain("Hello<br/>&lt;test&gt;");
+  });
+
+  it.each([
+    ["origin", "https://other.example", 403],
+    ["origin", "null", 403],
+    ["sec-fetch-site", "cross-site", 403],
+    ["content-type", "text/plain", 415],
+    ["content-length", "8193", 413]
+  ] as const)("rejects %s = %s before reading the body", async (key, value, status) => {
+    const request = makeRequest({ name: "Will", email: "will@example.com", message: "Hello" });
+    request.headers.set(key, value);
+    expect((await POST(request)).status).toBe(status);
+    expect(request.bodyUsed).toBe(false);
+    expect(mockSend).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { name: "Will\r\nAnother line" },
+    { email: "will@example.com\n" },
+    { email: "will@example.com,other@example.com" }
+  ])("rejects invalid mail header fields", async fields => {
+    const request = makeRequest({ name: "Will", email: "will@example.com", message: "Hi", ...fields });
+    expect((await POST(request)).status).toBe(400);
+    expect(mockSend).not.toHaveBeenCalled();
   });
 
   it("rejects malformed email addresses", async () => {

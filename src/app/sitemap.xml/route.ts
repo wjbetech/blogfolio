@@ -1,6 +1,7 @@
 import { allPosts, allProjects } from "contentlayer/generated";
 import { SITE_URL } from "@/lib/metadata";
 import { getPublishedPosts, getPublishedProjects } from "@/lib/content";
+import { getBlogTotalPages, writingPagePath } from "@/lib/blogPagination";
 
 const xmlHeader = `<?xml version="1.0" encoding="UTF-8"?>`;
 const urlsetOpen = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
@@ -16,7 +17,12 @@ const createUrlEntry = (path: string, lastmod?: string, priority = "0.7") => `
   </url>`;
 
 export async function GET() {
-  const postEntries = getPublishedPosts(allPosts).map((post) =>
+  const posts = getPublishedPosts(allPosts);
+  // The first article is featured separately on page one.
+  const archiveEntries = Array.from({ length: getBlogTotalPages(posts.length - 1) }, (_, i) =>
+    createUrlEntry(writingPagePath(i + 1), undefined, "0.8")
+  );
+  const postEntries = posts.map((post) =>
     createUrlEntry(`/writing/${post.slug}`, post.updatedAt ?? post.publishedAt)
   );
   const projectEntries = getPublishedProjects(allProjects).map((project) =>
@@ -25,7 +31,7 @@ export async function GET() {
 
   const urls = [
     createUrlEntry("/", undefined, "1.0"),
-    createUrlEntry("/writing", undefined, "0.8"),
+    ...archiveEntries,
     createUrlEntry("/projects", undefined, "0.8"),
     createUrlEntry("/language-services"),
     createUrlEntry("/work"),

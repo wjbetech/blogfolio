@@ -40,7 +40,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      {/* JSON-LD (application/ld+json) is data, not executable script — no CSP nonce needed. */}
       <NonceJsonLd html={serializeJsonLd(blogPostingJsonLd)} />
       <BlogPostView post={post} allPosts={allPublished} />
     </>

@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen, within } from "@testing-library/react";
-import BlogPage from "@/app/writing/page";
+import BlogPage, { generateMetadata } from "@/app/writing/page";
+import { SITE_URL } from "@/lib/metadata";
 import { allPosts, type Post } from "contentlayer/generated";
 import { redirect } from "next/navigation";
 
@@ -116,6 +117,15 @@ describe("Writing index", () => {
   beforeEach(() => {
     allPosts.splice(0, allPosts.length, ...posts);
   });
+
+  it.each([["1", "/writing"], ["2", "/writing?page=2"], ["99", "/writing?page=2"]])(
+    "uses the visible archive page for canonical and social links on page %s",
+    async (page, path) => {
+      const metadata = await generateMetadata({ searchParams: Promise.resolve({ page }) });
+      expect(metadata.alternates?.canonical).toBe(SITE_URL + path);
+      expect(metadata.openGraph?.url).toBe(SITE_URL + path);
+    }
+  );
 
   it("renders the single featured post and four regular posts on page 1", async () => {
     render(await BlogPage({}));

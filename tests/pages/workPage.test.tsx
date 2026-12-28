@@ -1,6 +1,17 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import WorkPage from "@/app/work/page";
+import { SITE_URL } from "@/lib/metadata";
+
+jest.mock("@/components/NonceJsonLd", () => ({ html }: { html: string }) => <script data-testid="profile">{html}</script>);
+
+it("identifies the work page as the site owner's profile", () => {
+  render(<WorkPage />);
+  expect(JSON.parse(screen.getByTestId("profile").textContent!)).toMatchObject({
+    "@type": "ProfilePage", url: `${SITE_URL}/work`,
+    mainEntity: { "@type": "Person", "@id": `${SITE_URL}/#person` }
+  });
+});
 
 function renderWork() {
   const user = userEvent.setup();

@@ -60,6 +60,7 @@ export default function BlogPostView({ post, allPosts }: Props) {
         {post.excerpt && <p className="max-w-[64ch] text-base leading-7 text-paragraph sm:text-lg sm:leading-8">{post.excerpt}</p>}
 
         <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 border-y border-accent-100/15 py-2.5 sm:py-3 text-[13px] sm:text-sm text-paragraph">
+          <span>By {post.author}</span>
           <span className="inline-flex items-center gap-1.5">
             <CalendarIcon className="w-3.5 h-3.5" />
             <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>

@@ -1,19 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectArrow from "../ProjectArrow";
 import ProjectMark from "../ProjectMark";
 import styles from "../ProjectDetail.module.css";
-import { SITE_URL } from "@/lib/metadata";
+import { createAstutrMetadata } from "@/lib/metadata";
 
-const description =
-  "My work as an AI Engineer at ASTUTR: clinic websites, internal tooling, clinical and patient data, infrastructure, and applied AI.";
-
-export const metadata: Metadata = {
-  title: "Engineering at ASTUTR | William East",
-  description,
-  alternates: { canonical: `${SITE_URL}/projects/astutr` },
-  openGraph: { title: "Engineering at ASTUTR", description, url: `${SITE_URL}/projects/astutr`, type: "website" }
-};
+export const metadata = createAstutrMetadata();
 
 const areas = [
   {

@@ -2,6 +2,17 @@
 
 Maintenance keeps the content, public URLs, production automation, and documentation aligned. The repository has an automated monthly reminder and a manually maintained changelog.
 
+## Dependency review on 2026-12-28
+
+The full and production audits reported no known vulnerabilities after the dependency refresh. Re-run `pnpm audit` and `pnpm audit --prod` before a release because advisories change.
+
+Several fixes in `pnpm-workspace.yaml` override transitive dependencies outside the ranges declared by older tools. Review them when the parent packages change and remove each override once the normal resolution passes the audit.
+
+- Keep the OpenTelemetry SDK, core and exporter versions compatible. Updating core alone broke Contentlayer startup. The site uses Contentlayer's default tracing mode.
+- For changes to the content pipeline, run `pnpm run contentlayer:generate --clearCache`, compare the generated posts and projects, and check the watcher with `pnpm dev`. Only compile reviewed repository content.
+- Check Jest, jsdom and the glob packages with `pnpm run test:ci` and `pnpm run lint` on the Node 22 release line used by CI.
+- The project keeps its existing UI components and scrollbar styles locally. The shadcn CLI is no longer installed as a project dependency.
+
 ## Monthly reminder
 
 `.github/workflows/maintenance-reminder.yml` runs on the first Monday of each month and opens a GitHub issue. It can also be triggered manually.

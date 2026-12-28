@@ -29,7 +29,7 @@ coverImage
 → local placeholder or no-cover presentation
 ```
 
-`src/lib/metadata.ts` and `src/lib/metadataHelper.ts` use the cover image, first article image, and local placeholder for metadata fallbacks. The blog detail page uses `CoverImage` for the hero presentation.
+Social metadata uses the cover image, first article image, then the [Writing preview card](./seo.md#images). Article JSON-LD lists the available article images. The blog detail page uses `CoverImage` for the hero presentation.
 
 The article redesign may introduce richer figures, captions, inline images, and image layouts. Those are planned; do not assume they are currently implemented.
 

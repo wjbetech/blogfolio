@@ -15,18 +15,19 @@ import {
   getBlogTotalPages,
   getPaginatedBlogPosts,
   clampBlogPage,
-  parseBlogPageParam
+  parseBlogPageParam,
+  writingPagePath as pageHref
 } from "@/lib/blogPagination";
 import styles from "./WritingList.module.css";
-
-export const metadata = createBlogListMetadata();
 
 type WritingPageProps = {
   searchParams?: Promise<{ page?: string | string[] }>;
 };
 
-function pageHref(page: number) {
-  return page === 1 ? "/writing" : `/writing?page=${page}`;
+export async function generateMetadata({ searchParams }: WritingPageProps) {
+  const page = parseBlogPageParam((await searchParams)?.page);
+  const total = getBlogTotalPages(getPublishedPosts(allPosts).length - 1);
+  return createBlogListMetadata(clampBlogPage(page, total));
 }
 
 export default async function WritingPage({ searchParams }: WritingPageProps) {

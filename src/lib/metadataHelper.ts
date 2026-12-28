@@ -1,6 +1,14 @@
 import type { Post, Project } from "contentlayer/generated";
-import { SITE_URL, toSiteUrl } from "@/lib/metadata";
+import { SITE_NAME, SITE_URL, toSiteUrl } from "@/lib/metadata";
 import { getPublishedProjects } from "@/lib/content";
+import { services } from "@/lib/servicesData";
+
+export const siteOwner = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: "William East",
+  url: `${SITE_URL}/`
+};
 
 // cleanly handle a single URL
 export function toAbsoluteStructuredDataUrl(value?: string | null) {
@@ -20,14 +28,19 @@ export function serializeJsonLd(value: unknown) {
 }
 
 export function createBlogPostingJsonLd(
-  post: Pick<Post, "slug" | "title" | "excerpt" | "coverImage" | "images" | "publishedAt" | "updatedAt" | "tags">
+  post: Pick<Post, "slug" | "title" | "author" | "excerpt" | "coverImage" | "images" | "publishedAt" | "updatedAt" | "tags">
 ) {
   const postUrl = toAbsoluteStructuredDataUrl(`/writing/${post.slug}`);
-  const images = toAbsoluteStructuredDataUrls([post.coverImage, ...(post.images ?? [])]);
+  const images = [...new Set(toAbsoluteStructuredDataUrls([post.coverImage, ...(post.images ?? [])]))];
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    mainEntityOfPage: postUrl,
+    author: post.author === siteOwner.name ? siteOwner : { "@type": "Person", name: post.author },
+    publisher: siteOwner,
+    inLanguage: "en",
     headline: post.title,
     description: post.excerpt?.trim() || undefined,
     image: images.length > 0 ? images : undefined,
@@ -48,9 +61,7 @@ type ProjectsCollectionJsonLdOptions = {
 export function createPersonJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "William East",
-    url: SITE_URL,
+    ...siteOwner,
     jobTitle: ["Web Developer", "AI Engineer", "Korean-English Translator"],
     address: { "@type": "PostalAddress", addressLocality: "Seoul", addressCountry: "KR" },
     sameAs: [
@@ -65,15 +76,38 @@ export function createWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "BlogFolio",
-    url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/writing?q={search_term_string}`
-      },
-      "query-input": "required name=search_term_string"
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    alternateName: "BlogFolio",
+    url: `${SITE_URL}/`,
+    inLanguage: "en",
+    publisher: siteOwner
+  };
+}
+
+export function createLanguageServicesJsonLd() {
+  const url = `${SITE_URL}/language-services`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name: "Korean-English language services",
+    provider: siteOwner,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Translation and editing services",
+      itemListElement: services.map(({ title, korean, description, id }) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          url: `${url}#${id}`,
+          name: title,
+          alternateName: korean,
+          description,
+          provider: siteOwner
+        }
+      }))
     }
   };
 }
@@ -91,6 +125,8 @@ export function createProjectsCollectionJsonLd({
     position: index + 1,
     item: {
       "@type": "CreativeWork",
+      "@id": `${SITE_URL}/projects/${project.slug}#project`,
+      creator: siteOwner,
       name: project.title,
       description: project.description?.trim() || undefined,
       url: toAbsoluteStructuredDataUrl(`/projects/${project.slug}`),

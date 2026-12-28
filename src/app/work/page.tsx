@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconArrowUpRight, IconBrain, IconLanguage, IconSchool } from "@tabler/icons-react";
-import { createWorkMetadata } from "@/lib/metadata";
+import { createWorkMetadata, SITE_URL } from "@/lib/metadata";
+import { createPersonJsonLd, serializeJsonLd } from "@/lib/metadataHelper";
+import NonceJsonLd from "@/components/NonceJsonLd";
 
 import ExpandRoles from "./ExpandRoles";
 import RoleKey, { type Legend } from "./RoleKey";
@@ -17,7 +19,7 @@ const experience = [
     location: "Seoul, South Korea",
     since: "2026",
     summary:
-      "Building sites and systems for an international medical tourism company, spanning software, data, infrastructure, and applied AI. WordPress Multisite administrator with implementation of several new sites under my belt, serving hundreds of new international leads per month. Currently working on data pipelines and AI systems to improve lead conversion and customer experience.",
+      "I build and maintain a network of clinic websites in WordPress Multisite for an international medical tourism company. The sites receive hundreds of enquiries from overseas each month. I also build internal tools for the patient services team and work on data pipelines and AI systems to help the team follow up on enquiries.",
     link: { href: "/projects/astutr", label: "Engineering at ASTUTR" }
   },
   {
@@ -59,8 +61,16 @@ const experience = [
 }[];
 
 export default function WorkPage() {
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${SITE_URL}/work`,
+    name: metadata.title,
+    mainEntity: createPersonJsonLd()
+  };
   return (
     <div className={styles.work}>
+      <NonceJsonLd html={serializeJsonLd(profile)} />
       <header className={styles.header}>
         <h1 aria-label="Work">
           {"Work".split("").map((letter) => <span key={letter}>{letter}</span>)}
@@ -98,14 +108,17 @@ export default function WorkPage() {
       <section aria-labelledby="focus-heading" className={styles.focus}>
         <h2 id="focus-heading">Areas of focus</h2>
         <ul>
-          <li><IconBrain size={21} aria-hidden /> Full-stack engineering and applied AI</li>
+          <li><IconBrain size={21} aria-hidden /><span>Full-stack engineering and applied AI. Explore how I built{" "}
+            <Link className="text-link underline underline-offset-4" href="/projects/dinospotter">a searchable fossil atlas</Link>{" "}
+            and <Link className="text-link underline underline-offset-4" href="/projects/wordweb">an interactive word map</Link>.
+          </span></li>
           <li><IconSchool size={21} aria-hidden /> Higher education, experiential learning, and international and cultural relations</li>
           <li><IconLanguage size={21} aria-hidden /> Korean ↔ English translation, proofreading, and editing</li>
         </ul>
       </section>
 
       <section aria-labelledby="get-in-touch-heading" className={styles.contact}>
-        <p>Have a project in mind or want to collaborate?</p>
+        <p>Planning a web project? Tell me who will use it, what they need to do and what’s getting in their way. If you already have a site, a public link helps.</p>
         <h2 id="get-in-touch-heading">
           <Link href="/contact">Get in touch <RoleKey legend="enter" /></Link>
         </h2>

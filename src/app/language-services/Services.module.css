@@ -24,6 +24,15 @@
 .title span { gap: .16em; }
 .title svg { width: 1.2em; color: color-mix(in srgb, var(--accent-100) 72%, var(--headline)); overflow: visible; }
 .page h2 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.questions h3 {
+  margin-block: 1.5em .45em;
+  color: var(--headline);
+  font: 600 clamp(19px, 4cqi, 23px)/1.25 var(--font-display-family), sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.questions p { line-height: 1.65; text-wrap: pretty; }
+.questions .contact { margin-top: 1.5em; }
 
 @media (max-width: 767px) {
   .page::before {

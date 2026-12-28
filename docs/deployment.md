@@ -13,7 +13,7 @@ Triggers on:
 - pull requests targeting `master`
 - pushes to `master`
 
-Runs on a GitHub-hosted runner with Node 20 and performs:
+Runs on a GitHub-hosted runner with Node 22 and performs:
 
 1. `pnpm install --frozen-lockfile`
 2. `pnpm run validate:content`
@@ -123,3 +123,7 @@ Production deploy checks out the successful build commit and runs its Compose fi
 The contact route trusts a validated CF-Connecting-IP only because the supported public ingress is Cloudflare Tunnel. Maintain that ingress boundary: alternate direct access must not accept user-supplied proxy headers. Apply an edge rate limit for POST /api/contact in Cloudflare as additional protection.
 
 Strict nonce-based script CSP is enforced by proxy.ts; JSON-LD, theme bootstrap, and analytics receive the nonce. Styles remain inline-compatible for existing dynamic theme/UI styles.
+
+Production contact requests use JSON and validate browser origins against `NEXT_PUBLIC_SITE_URL`. Keep that URL in sync with the public HTTPS origin. Requests without browser origin headers still go through the body size, field, honeypot and rate checks. The in-memory quotas apply per server process and reset on restart. API responses carry a restrictive CSP, `no-store` and `noindex`.
+
+Run `pnpm audit --prod` for runtime dependencies and `pnpm audit` for the whole toolchain. Review the scoped overrides in `pnpm-workspace.yaml` when updating their parent packages. Keep Contentlayer build inputs restricted to trusted repository content.

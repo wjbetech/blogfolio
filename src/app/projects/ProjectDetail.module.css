@@ -93,6 +93,13 @@
 
 .story > * + *, .story p { margin-top: 1em; }
 .story :is(h2, h3) { margin-top: 1.5em; }
+.story h3 {
+  font: 600 clamp(21px, 4cqi, 26px)/1.2 var(--font-display-family), sans-serif;
+  letter-spacing: -.025em;
+  color: var(--headline);
+  text-wrap: balance;
+}
+.story h3 + p { margin-top: .6em; }
 .story a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
 .story :is(ul, ol) { padding-left: 1.5em; }
 .story ul { list-style: disc; }

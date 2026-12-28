@@ -1,7 +1,8 @@
 /**
  * @jest-environment node
  */
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 
 function makeRequest(url = "https://wjbeast.com/"): NextRequest {
@@ -9,6 +10,27 @@ function makeRequest(url = "https://wjbeast.com/"): NextRequest {
 }
 
 describe("proxy", () => {
+  it("limits analytics to the configured HTTPS origin when enabled", () => {
+    const env = jest.replaceProperty(process, "env", { ...process.env, NEXT_PUBLIC_PLAUSIBLE_DOMAIN: "example.com" });
+    try {
+      const policy = () => proxy(makeRequest()).headers.get("Content-Security-Policy");
+      delete process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC;
+      expect(policy()).toContain("connect-src 'self' https://plausible.io;");
+      process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_SRC = "https://analytics.example.com/js/script.js";
+      expect(policy()).toContain("connect-src 'self' https://analytics.example.com;");
+      expect(policy()).not.toContain("plausible.io");
+      delete process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+      expect(policy()).toContain("connect-src 'self';");
+    } finally {
+      env.restore();
+    }
+  });
+
+  it("covers prefetched pages while leaving API responses to their own policy", () => {
+    const headers = { purpose: "prefetch", "next-router-prefetch": "1" };
+    expect(unstable_doesMiddlewareMatch({ config, headers, url: "/projects" })).toBe(true);
+    expect(unstable_doesMiddlewareMatch({ config, headers, url: "/api/contact" })).toBe(false);
+  });
   it("prevents staging pages from being indexed", () => {
     process.env.DEPLOYMENT_ENV = "staging";
     try {
@@ -29,6 +51,9 @@ describe("proxy", () => {
     expect(policy).toContain("'strict-dynamic'");
     expect(policy).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+' 'strict-dynamic'/);
     expect(policy).toContain("frame-ancestors 'none'");
+    expect(policy).toContain("script-src-attr 'none'");
+    expect(policy).toContain("base-uri 'none'");
+    expect(policy).not.toMatch(/script-src [^;]*'unsafe-(inline|eval)'/);
   });
 
   it("generates a fresh nonce per request", () => {

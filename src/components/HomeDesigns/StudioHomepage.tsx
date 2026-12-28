@@ -45,7 +45,7 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
     "picme": "Picture-word game",
     "atomology": "Periodic table game",
     "wowcomps": "Classic WoW raid planning",
-    "cabin-chat": "Self-hosted real-time chat",
+    "cabin-chat": "Chat server in development",
     "dinospotter": "Interactive fossil atlas",
   };
 

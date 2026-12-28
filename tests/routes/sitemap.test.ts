@@ -2,6 +2,7 @@
  * @jest-environment node
  */
 import { GET } from "@/app/sitemap.xml/route";
+import { allPosts } from "contentlayer/generated";
 
 jest.mock("contentlayer/generated", () => ({
   allPosts: [
@@ -41,6 +42,19 @@ jest.mock("contentlayer/generated", () => ({
 }));
 
 describe("sitemap.xml route", () => {
+  it("adds a second archive page only after a sixth published article", async () => {
+    const count = allPosts.length;
+    try {
+      for (let i = 0; i < 4; i++) allPosts.push({ ...allPosts[0], slug: `post-${i}` });
+      expect(await (await GET()).text()).not.toContain("/writing?page=");
+      allPosts.push({ ...allPosts[0], slug: "sixth-post" });
+      const xml = await (await GET()).text();
+      expect(xml).toContain("/writing?page=2</loc>");
+      expect(xml).not.toContain("/writing?page=1");
+    } finally {
+      allPosts.length = count;
+    }
+  });
   it("lists published content only", async () => {
     const response = await GET();
     const body = await response.text();

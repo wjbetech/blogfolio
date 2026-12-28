@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-28",
+    "version": "1.25.14",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Added seven link previews featuring the Seoul skyline, expanded the project stories and answered common questions about translation and editing."
+      },
+      {
+        "category": "Fix",
+        "description": "Kept the landscape in place as the homepage loads and reduced background requests from the navigation."
+      },
+      {
+        "category": "Improvement",
+        "description": "Added article bylines, direct links to individual language services and guidance on what to include in a translation enquiry. Each page of the writing archive now has its own search listing URL."
+      },
+      {
+        "category": "Fix",
+        "description": "Tightened contact form checks and browser security policies, and addressed dependency advisories in the application, content build and test tools."
+      }
+    ]
+  },
+  {
     "date": "2026-12-27",
     "version": "1.25.13",
     "changes": [

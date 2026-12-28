@@ -59,6 +59,7 @@ describe("createBlogPostingJsonLd", () => {
     const post = {
       slug: "test-post",
       title: "Test Post",
+      author: "William East",
       excerpt: "A test excerpt.",
       coverImage: "/images/test.png",
       images: ["/images/alt.png"],
@@ -71,6 +72,8 @@ describe("createBlogPostingJsonLd", () => {
 
     expect(result["@type"]).toBe("BlogPosting");
     expect(result.headline).toBe("Test Post");
+    expect(result.author).toMatchObject({ name: "William East", "@id": createPersonJsonLd()["@id"] });
+    expect(result.mainEntityOfPage).toBe(`${SITE_URL}/writing/test-post`);
     expect(result.image).toContain(`${SITE_URL}/images/test.png`);
     expect(result.datePublished).toBe("2024-01-01");
     expect(result.dateModified).toBe("2024-01-02");
@@ -100,11 +103,12 @@ describe("createPersonJsonLd", () => {
 });
 
 describe("createWebSiteJsonLd", () => {
-  it("returns a WebSite schema with search action", () => {
+  it("connects the website to its owner without advertising an unavailable search", () => {
     const result = createWebSiteJsonLd();
     expect(result["@type"]).toBe("WebSite");
-    expect(result.name).toBe("BlogFolio");
-    expect(result.potentialAction).toBeDefined();
+    expect(result.name).toBe("William East");
+    expect(result.publisher["@id"]).toBe(createPersonJsonLd()["@id"]);
+    expect(result).not.toHaveProperty("potentialAction");
   });
 });
 

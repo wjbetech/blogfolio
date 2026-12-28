@@ -23,6 +23,13 @@ const pages = [
 export default function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
   const [navigationOpen, setNavigationOpen] = useState(false);
+  // Avoid prefetching the entire navigation on every dynamic page.
+  const [intent, setIntent] = useState<string>();
+  const prefetchOnIntent = (href: string) => ({
+    prefetch: intent === href ? null : false,
+    onPointerEnter: () => setIntent(href),
+    onFocus: () => setIntent(href)
+  });
   const navigationToggleRef = useRef<HTMLButtonElement>(null);
   const navigationCloseRef = useRef<HTMLButtonElement>(null);
 
@@ -111,8 +118,8 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
           <HamburgerIcon open />
         </button>
         <div className={styles.profile}>
-          <Link href="/" aria-label="William East, home" className={styles.avatar}>
-            <Image src="/images/assets/profile-portrait.png" alt="William East" fill priority sizes="(max-width: 767px) 72px, 96px" className="object-cover object-[50%_38%]" />
+          <Link href="/" {...prefetchOnIntent("/")} aria-label="William East, home" className={styles.avatar}>
+            <Image src="/images/assets/profile-portrait.png" alt="William East" fill sizes={`(max-width: 767px) 72px, ${pathname === "/" ? 40 : 96}px`} className="object-cover object-[50%_38%]" />
           </Link>
           <div>
             <p className={styles.name}>William East</p>
@@ -122,7 +129,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
         <nav className={styles.navigation} aria-label="Primary navigation">
           {pages.map(page => {
             const active = pathname === page.href || pathname.startsWith(`${page.href}/`);
-            return <Link key={page.href} href={page.href} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
+            return <Link key={page.href} href={page.href} {...prefetchOnIntent(page.href)} aria-current={active ? "page" : undefined} onClick={() => setNavigationOpen(false)}>
               {page.exchange ? <>KR <span className={styles.exchangeArrow} aria-hidden="true"><ExchangeArrow /></span> EN</> : page.label}
             </Link>;
           })}

@@ -87,6 +87,7 @@ export default function ContactForm() {
           type="text"
           id="name"
           name="name"
+          maxLength={100}
           required
           value={formData.name}
           onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
@@ -104,6 +105,7 @@ export default function ContactForm() {
             type="email"
             id="email"
             name="email"
+            maxLength={200}
             required
             aria-invalid={emailHasError}
             aria-describedby={emailHasError ? "email-error" : undefined}

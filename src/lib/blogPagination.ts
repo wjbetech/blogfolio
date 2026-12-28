@@ -3,6 +3,10 @@ import type { Post } from "contentlayer/generated";
 export const BLOG_FIRST_PAGE_POST_COUNT = 4;
 export const BLOG_POSTS_PER_PAGE = 5;
 
+export function writingPagePath(page: number) {
+  return page === 1 ? "/writing" : `/writing?page=${page}`;
+}
+
 export function sortBlogPosts(posts: Post[]) {
   return [...posts].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 }

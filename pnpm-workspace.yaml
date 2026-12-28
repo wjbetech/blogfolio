@@ -1,4 +1,5 @@
 allowBuilds:
+  '@parcel/watcher': false
   contentlayer: true
   esbuild: true
   msw: true
@@ -21,3 +22,19 @@ minimumReleaseAgeExclude:
 
 overrides:
   source-map-js: '1.2.2'
+  'semver@>=6 <6.3.2': '6.3.2'
+  'semver@>=7 <7.8.6': '7.8.6'
+  'concurrently>shell-quote': '1.11.0'
+  'brace-expansion@>=5 <5.0.12': '5.0.12'
+  'remark-mdx-frontmatter>toml': '5.0.1'
+  'remark-mdx-frontmatter>estree-util-value-to-estree': '3.5.0'
+  'mdx-bundler>uuid': '11.1.1'
+  '@contentlayer/core>esbuild': '0.25.12'
+  '@contentlayer/source-files>zod': '4.6.7'
+  '@opentelemetry/core@1': '2.12.0'
+  '@opentelemetry/sdk-trace-base@1': '2.12.0'
+  '@opentelemetry/sdk-trace-node@1': '2.12.0'
+  '@opentelemetry/exporter-trace-otlp-grpc@0.39': '0.223.3'
+  'minimatch@>=7 <11.0.8': '11.0.28'
+  'parse5@7': '8.1.1'
+  'glob@>=9 <14.0.6': '14.0.6'

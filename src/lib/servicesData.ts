@@ -1,6 +1,7 @@
 export const services = [
   {
     title: "Translation",
+    id: "translation",
     korean: "번역",
     icon: "translation",
     description:
@@ -8,6 +9,7 @@ export const services = [
   },
   {
     title: "Localization",
+    id: "localization",
     korean: "현지화",
     icon: "globe",
     description:
@@ -15,6 +17,7 @@ export const services = [
   },
   {
     title: "Proofreading & Editing",
+    id: "proofreading-editing",
     korean: "교정 및 윤문",
     icon: "pencil",
     description:
@@ -22,6 +25,7 @@ export const services = [
   },
   {
     title: "Consulting",
+    id: "consulting",
     korean: "언어 컨설팅",
     icon: "consulting",
     description:

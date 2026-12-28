@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import type { Project, Post } from "contentlayer/generated";
 import {
+  createSiteMetadata,
+  createContactMetadata,
+  createAstutrMetadata,
   createBlogListMetadata,
   createProjectsMetadata,
   createLanguageServicesMetadata,
@@ -65,6 +68,21 @@ const sampleProject: Project = {
 } as Project;
 
 describe("metadata helpers", () => {
+  it.each([
+    ["home", createSiteMetadata()],
+    ["work", createWorkMetadata()],
+    ["contact", createContactMetadata()],
+    ["language-services", createLanguageServicesMetadata()],
+    ["astutr", createAstutrMetadata()],
+    ["projects", createProjectsMetadata()],
+    ["projects", generateDevProjectMetadata({ ...sampleProject, images: [] })],
+    ["writing", createBlogListMetadata(2)]
+  ] as const)("uses the %s card on both social platforms", (slug, metadata) => {
+    const image = { url: `${BASE_URL}/images/social/${slug}.jpg`, alt: metadata.title };
+    expect(metadata.openGraph?.images).toEqual([{ ...image, width: 1200, height: 630, type: "image/jpeg" }]);
+    expect(metadata.twitter?.images).toEqual([image]);
+  });
+
   it("uses the work page URL for canonical and social metadata", () => {
     const metadata = createWorkMetadata();
     expect(metadata.alternates?.canonical).toBe(`${BASE_URL}/work`);
@@ -111,14 +129,14 @@ describe("metadata helpers", () => {
 
     const metadata = generatePostMetadata(post);
 
-    expect(getOgImageUrl(metadata)).toBe(`${BASE_URL}/images/assets/placeholder.png`);
+    expect(getOgImageUrl(metadata)).toBe(`${BASE_URL}/images/social/writing.jpg`);
   });
 
   it("generates canonical data for a project", () => {
     const metadata = generateDevProjectMetadata(sampleProject);
 
     expect(metadata.alternates?.canonical).toContain(`/projects/${sampleProject.slug}`);
-    expect(getOgImageUrl(metadata)).toBeDefined();
+    expect(getOgImageUrl(metadata)).toBe(sampleProject.images?.[0]);
     expect((metadata as Metadata).description).toBe(sampleProject.description);
   });
 

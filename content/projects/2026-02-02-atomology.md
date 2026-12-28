@@ -1,7 +1,7 @@
 ---
 id: "2"
 title: "Atomology"
-description: "Atomology is a browser game for guessing the periodic elements, loosely based on the popular game Wordle."
+description: "A periodic table game for learning all 118 elements from their chemical symbols."
 tech:
   - Vite
   - TailwindCSS
@@ -17,8 +17,16 @@ images:
   - /images/assets/projects/atomology/5.HUD.webp
 featured: false
 publishedAt: 2025-09-15
-updatedAt: 2026-08-19
+updatedAt: 2026-12-28
 status: published
 ---
 
-Atomology is a Wordle-inspired game about the periodic table: guess the element from the clues, with a hangman-style mode and a few toggles to vary the challenge. Built with Vite, styled with TailwindCSS and DaisyUI, and with game state managed in Zustand.
+If you recognise Fe as iron from a list of four answers, can you still name it when the list disappears? Atomology lets you switch between multiple choice, hangman and typing an answer from memory.
+
+### Covering the whole table
+
+Picking an element at random on every turn can bring the same handful of symbols back again and again. I use a shuffled queue so an element you answer correctly stays out of rotation until you’ve seen the full set. The periodic table doubles as a progress display, making gaps easy to spot.
+
+### Picking up a round after a refresh
+
+The game restores your session when the page reloads. I test round generation, saved progress and the way the game handles variations in typed answers. You can also play for a personal best when the optional online leaderboard is unavailable.

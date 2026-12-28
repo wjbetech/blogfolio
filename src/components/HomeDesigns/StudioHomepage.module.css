@@ -41,7 +41,6 @@
   mask-image:linear-gradient(transparent,#000 15%,#000 84%,#000e 88%,#0007 94%,#0001 99%,transparent);
 }
 .layers,.layers canvas { position:absolute; inset:0; width:100%; height:100% }
-.layers canvas:last-child { top:40%; height:60% }
 .scene[data-playing] .clouds { animation-play-state:running }
 @keyframes drift { from { transform:translateX(-50%) } to { transform:translateX(0) } }
 .pause {

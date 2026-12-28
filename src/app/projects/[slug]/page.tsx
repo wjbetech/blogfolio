@@ -8,7 +8,7 @@ import NonceJsonLd from "@/components/NonceJsonLd";
 import { getProjectsNewestFirst } from "@/lib/content";
 import { formatShortDate } from "@/lib/date";
 import { generateDevProjectMetadata } from "@/lib/metadata";
-import { serializeJsonLd, toAbsoluteStructuredDataUrl } from "@/lib/metadataHelper";
+import { serializeJsonLd, siteOwner, toAbsoluteStructuredDataUrl } from "@/lib/metadataHelper";
 import { getExistingProjectImages } from "@/lib/projectImages.server";
 import { shouldShowLiveDemo } from "@/lib/projectLinks";
 import styles from "../ProjectDetail.module.css";
@@ -39,12 +39,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const images = getExistingProjectImages(project.images);
   const demo = shouldShowLiveDemo(project.link, project.repo);
 
+  const url = toAbsoluteStructuredDataUrl(`/projects/${slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${url}#project`,
+    creator: siteOwner,
     name: project.title,
     description: project.description,
-    url: toAbsoluteStructuredDataUrl(`/projects/${slug}`),
+    url,
     image: toAbsoluteStructuredDataUrl(images[0]),
     datePublished: project.publishedAt,
     dateModified: project.updatedAt || project.publishedAt,

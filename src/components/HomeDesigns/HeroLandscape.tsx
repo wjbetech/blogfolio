@@ -30,12 +30,8 @@ export default function HeroLandscape() {
     let disposed = false, visible = false, stopped = false, playing = false, moving = false;
     let scroll = 0, frame = 0, last = 0;
 
-    function mount(target: HTMLElement) {
-      const canvases = lags.map(() => document.createElement("canvas"));
-      target.replaceChildren(...canvases);
-      return canvases;
-    }
-    let layers = mount(host);
+    const createLayers = () => lags.map(() => document.createElement("canvas"));
+    let layers = createLayers();
 
     function position() {
       layers.forEach((canvas, i) => {
@@ -89,6 +85,9 @@ export default function HeroLandscape() {
         canvas.style.top = layout.offsets[i] + "px";
         canvas.style.height = h - layout.offsets[i] + "px";
       });
+      // Mount at the final crop. A full-height canvas moving to its offset
+      // after first paint causes a large layout shift on narrow screens.
+      if (host.firstChild !== layers[0]) host.replaceChildren(...layers);
       scene = { ...layout, colors };
       render?.({ scene });
       onScroll();
@@ -101,7 +100,7 @@ export default function HeroLandscape() {
       const { createRenderer } = await import("./LandscapeRenderer");
       if (disposed || !host) return;
       // A transferred canvas cannot be reclaimed after a worker error.
-      layers = mount(host);
+      layers = createLayers();
       position();
       render = createRenderer(layers);
       refresh();

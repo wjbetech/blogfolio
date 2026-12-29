@@ -199,6 +199,20 @@ function createGrass(ctx: Paint, w: number, h: number, colors: Palette) {
 
 export type Update = { scene: Scene } | { playing: boolean } | { moving: boolean };
 
+// The bottom of the sky is solid mountain shadow in every palette. Check it
+// only on a scene rebuild, never during animation or scroll.
+export function hasPaintedSky(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx || ctx.isContextLost?.()) return false;
+  try {
+    const [r, g, b, alpha] = ctx.getImageData(Math.floor(canvas.width / 2), canvas.height - 2, 1, 1).data;
+    return alpha > 0 && Math.min(r, g, b) < 250;
+  } catch {
+    // Some browsers block canvas reads. Keep the still in that case.
+    return false;
+  }
+}
+
 // The worker and the main-thread fallback run exactly the same drawing code.
 export function createRenderer(layers: (HTMLCanvasElement | OffscreenCanvas)[]) {
   let time = 0, grassTime = 0, frame = 0, last = 0;

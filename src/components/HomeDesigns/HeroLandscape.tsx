@@ -17,6 +17,7 @@ export default function HeroLandscape() {
     const host = container.current;
     if (!host || typeof ResizeObserver === "undefined") return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const layerEvents = new AbortController();
     let worker: Worker | undefined;
     let render: ((update: Update) => void) | undefined;
     let scene: Scene | undefined;
@@ -91,39 +92,66 @@ export default function HeroLandscape() {
       onScroll();
     }
 
-    async function fallback() {
+    // On phones a transferred surface can stay white even after a successful
+    // worker paint. Use ordinary 2D canvases in both phone orientations.
+    const phone = matchMedia("(max-width: 767px), (pointer: coarse) and (max-height: 767px)").matches;
+    async function renderInPage() {
       if (worker) worker.onmessage = null;
       worker?.terminate();
       worker = undefined;
       render = undefined;
-      const { createRenderer } = await import("./LandscapeRenderer");
+      const { createRenderer, hasPaintedSky } = await import("./LandscapeRenderer");
       if (disposed || !host) return;
       // A transferred canvas cannot be reclaimed after a worker error.
-      layers = createLayers();
+      if (!phone) layers = createLayers();
       position();
       const draw = createRenderer(layers);
+      let ready = false;
+      function showPreview() {
+        ready = false;
+        draw({ playing: false });
+        host?.replaceChildren();
+      }
+      for (const layer of layers) {
+        layer.addEventListener("contextlost", showPreview, { signal: layerEvents.signal });
+        layer.addEventListener("contextrestored", refresh, { signal: layerEvents.signal });
+      }
       render = update => {
-        draw(update);
-        if ("scene" in update) reveal();
+        if ("scene" in update) {
+          if (layers.some(layer => {
+            const ctx = layer.getContext("2d");
+            return !ctx || ctx.isContextLost?.();
+          })) {
+            showPreview();
+            return;
+          }
+          draw(update);
+          if (phone && !hasPaintedSky(layers[0])) {
+            showPreview();
+            return;
+          }
+          ready = true;
+          reveal();
+          draw({ playing });
+        } else if (ready) draw(update);
       };
       refresh();
       render({ moving });
-      render({ playing });
     }
-    if (typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined" && "transferControlToOffscreen" in layers[0]) {
+    if (!phone && typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined" && "transferControlToOffscreen" in layers[0]) {
       try {
         worker = new Worker(new URL("./landscape.worker.ts", import.meta.url));
         worker.onmessage = ({ data }) => {
           if (data === "painted") reveal();
         };
-        worker.onerror = fallback;
+        worker.onerror = renderInPage;
         const surfaces = layers.map(canvas => canvas.transferControlToOffscreen());
         worker.postMessage({ layers: surfaces }, surfaces);
         render = update => worker?.postMessage(update);
       } catch {
-        void fallback();
+        void renderInPage();
       }
-    } else void fallback();
+    } else void renderInPage();
 
     playback.current = value => { stopped = value; sync(); };
     const size = new ResizeObserver(refresh);
@@ -140,6 +168,7 @@ export default function HeroLandscape() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       disposed = true;
+      layerEvents.abort();
       playback.current = null;
       size.disconnect();
       theme.disconnect();

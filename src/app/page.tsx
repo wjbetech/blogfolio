@@ -7,7 +7,12 @@ export default function Page() {
   const personJsonLd = createPersonJsonLd();
   const webSiteJsonLd = createWebSiteJsonLd();
   const blogCards = getPublishedBlogCards(3);
-  const projectCards = getPublishedProjectCards();
+  // Show what people can do in the app, especially when the first image is a title screen.
+  const projectCards = getPublishedProjectCards({
+    atomology: "2.correct-answer.webp",
+    wowcomps: "2.tbc.webp",
+    dinospotter: "2.atlas.webp",
+  });
 
   return (
     <div className="min-h-screen">

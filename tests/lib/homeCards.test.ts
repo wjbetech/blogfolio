@@ -102,4 +102,9 @@ describe("homeCards", () => {
     expect(card.image).toBe("1.home.png");
     expect(Array.isArray(card.tech)).toBe(true);
   });
+
+  it("selects one published screen and falls back to the primary image for an unknown filename", () => {
+    expect(getPublishedProjectCards({ "published-project": "2.settings.png" })[0].image).toBe("2.settings.png");
+    expect(getPublishedProjectCards({ "published-project": "missing.png" })[0].image).toBe("1.home.png");
+  });
 });

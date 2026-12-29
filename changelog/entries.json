@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-29",
+    "version": "1.25.16",
+    "changes": [
+      {
+        "category": "Improvement",
+        "description": "Added article images to Recent writing and paired each homepage project with one screenshot and a short description."
+      },
+      {
+        "category": "Improvement",
+        "description": "Updated the orbit. gallery with its new homepage and the Kanban, Planner and Journal views from the Photo book workspace."
+      }
+    ]
+  },
+  {
     "date": "2026-12-28",
     "version": "1.25.15",
     "changes": [

@@ -58,7 +58,6 @@
 }
 .pause:hover { background:var(--bg-200) }
 .pause:focus-visible { outline:2px solid var(--link); outline-offset:3px }
-.postMeta { font:500 15px var(--font-sans),sans-serif }
 .body h1 {
   font-size:clamp(56px,min(7.8vw,12.5svh),108px);
   letter-spacing:-.065em;
@@ -83,7 +82,7 @@
 }
 .columns section {
   display:grid;
-  grid-template-columns:32% 1fr;
+  grid-template-columns:32% minmax(0,1fr);
   gap:6%;
   min-height:100svh;
   align-content:center;
@@ -93,42 +92,90 @@
 .sectionHeading { position:sticky; top:12svh; align-self:start }
 .body h2 { font-size:clamp(42px,5.4vw,76px); line-height:1; margin-bottom:24px }
 .sectionHeading a,.morePosts a { font-size:16px; font-weight:600; color:var(--link) }
-.post { padding:34px 0; border-bottom:var(--rule) }
-.post:first-child { padding-top:0 }
+.post {
+  position:relative;
+  display:grid;
+  align-items:center;
+  gap:clamp(18px,2vw,30px);
+  padding:36px 0;
+  border-bottom:var(--rule);
+}
+.post:not(:first-child):has(.postCover) { grid-template-columns:33% minmax(0,1fr) }
+.post:first-child { padding-top:0; gap:24px }
 .post:last-of-type { border-bottom:0 }
-.post h3 { margin:12px 0; font-size:clamp(24px,2.4vw,36px); line-height:1.18 }
+.postCover {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  border-radius:12px;
+  background:var(--bg-200);
+}
+.post:first-child .postCover { aspect-ratio:2.24 }
+.postMeta {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.5;
+}
+.postMeta time { color:var(--link); font-weight:600 }
+.postMeta span { display:flex; align-items:center; gap:12px }
+.postMeta span::before { content:""; width:24px; border-top:var(--rule) }
+.post h3 { margin:9px 0; font-size:clamp(24px,2.1vw,30px); line-height:1.15; text-wrap:balance }
+.post:first-child h3 { font-size:clamp(30px,3.2vw,44px); margin:12px 0 }
+.post h3 a::after { content:""; position:absolute; inset:0 }
 .post h3 .arrow { margin-left:.3em; font-size:.7em; color:var(--link) }
-.postBlurb { line-height:1.65; max-width:60ch; font-size:17px }
-.morePosts { margin-top:28px }
-.featured > div:last-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 26px }
-.projectTileImage { position:relative; aspect-ratio:1.65; content-visibility:auto; overflow:hidden; border-radius:6px; background:var(--bg-200) }
-.imageCaption { display:flex; align-items:start; justify-content:space-between; gap:8px; margin-top:16px }
-.imageCaption h3 { font-size:24px }
-.imageCaption p { font-size:15px; margin-top:4px }
-.imageCaption span { font-size:20px; color:var(--link) }
-.columns a:hover,.projectCard:hover h3 { color:var(--link) }
-.columns a:not(.projectCard):hover { text-decoration:underline; text-underline-offset:4px }
+.postBlurb { line-height:1.6; max-width:62ch; font-size:16px; text-wrap:pretty }
+.post:first-child .postBlurb { font-size:18px }
+.morePosts { margin-top:12px }
+.projectList { list-style:none; padding:0; margin:0 }
+.projectList li + li {
+  margin-top:clamp(24px,2.5vw,36px);
+  padding-top:clamp(24px,2.5vw,36px);
+  border-top:var(--rule);
+}
+.projectLink {
+  display:grid;
+  align-items:center;
+  gap:clamp(18px,2.4vw,32px);
+}
+.projectLink:has(.projectImage) { grid-template-columns:42% minmax(0,1fr) }
+.projectImage {
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--bg-200);
+}
+.projectImage::after { content:""; position:absolute; inset:0; border:var(--rule); border-radius:inherit }
+.projectLink h3 { font-size:clamp(23px,2.15vw,30px); overflow-wrap:anywhere }
+.projectLink .arrow { margin-left:.15em; font-size:.7em; color:var(--link) }
+.projectLink p { margin-top:9px; font-size:16px; line-height:1.55; text-wrap:pretty }
+.columns a:focus-visible { outline:2px solid var(--link); outline-offset:5px }
+.columns :is(.sectionHeading,.morePosts) a:hover { text-decoration:underline; text-underline-offset:4px }
+.post h3 a:is(:focus-visible,:hover),.projectLink:is(:hover,:focus-visible) h3 { color:var(--link) }
 @media(prefers-reduced-motion:no-preference) {
-  .body a span,.projectTileImage img { display:inline-block; transition:transform .4s cubic-bezier(.2,.7,.2,1) }
+  .body a span { display:inline-block; transition:transform .4s cubic-bezier(.2,.7,.2,1) }
   .body a:hover span { transform:translate(2px,-1.5px) }
-  .projectCard:hover img { transform:scale(1.1) }
+  .postCover img { transition:transform .42s cubic-bezier(.2,.8,.2,1) }
+  @media(hover:hover) and (pointer:fine) {
+    .post:has(a:hover) img { transform:scale(1.045) }
+  }
   @supports(animation-timeline:view()) {
-    .copy h1,.sectionHeading h2,.post,.projectCard,.projectTileImage {
+    .copy h1,.sectionHeading h2,.post {
       animation:rise linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 85%;
     }
     .copy h1 { animation-name:depart; animation-range:exit 0% exit 95% }
     .sectionHeading h2 { animation-name:unfold; animation-range:entry 0% entry 100% }
-    .projectCard:nth-child(even) { animation-range:entry 10% entry 100% }
-    .projectTileImage { animation-name:reveal }
-    .body :focus-within:is(.post,.projectCard),.copy:focus-within h1,.projectCard:focus-visible,.projectCard:focus-visible .projectTileImage { animation:none }
+    .body .post:focus-within,.copy:focus-within h1 { animation:none }
   }
 }
 @keyframes depart { to { transform:translateY(-9vh); opacity:0 } }
-@keyframes rise { from { transform:translateY(60px); opacity:.1 } }
-@keyframes unfold { from { transform:translateX(-6vw); opacity:.1 } }
-@keyframes reveal { from { clip-path:inset(0 0 75% 0) } to { clip-path:inset(0) } }
+@keyframes rise { from { transform:translateY(48px) } }
+@keyframes unfold { from { transform:translateX(-6vw) } }
 @media(prefers-reduced-motion:reduce) { .pause { display:none } }
 @media(min-width:768px) and (max-height:820px) {
   .introduction { padding:2.5svh 0 26svh }
@@ -144,11 +191,15 @@
   .columns section { display:block; padding:10svh 0 }
   .sectionHeading { position:static; display:flex; justify-content:space-between; align-items:center; margin-bottom:42px }
   .body h2 { font-size:clamp(30px,8.5vw,44px); margin:0 }
-  .featured > div:last-child { gap:36px 14px }
-  .imageCaption { margin-top:10px }
-  .imageCaption h3 { font-size:19px }
-  .imageCaption p { font-size:14px }
-  .imageCaption span { display:none }
+}
+@media(max-width:580px) {
+  .post,.post:not(:first-child):has(.postCover) { grid-template-columns:minmax(0,1fr); gap:18px; padding:30px 0 }
+  .post:first-child { padding-top:0; gap:18px }
+  .post .postCover,.post:first-child .postCover { aspect-ratio:1.75 }
+  .post:first-child .postBlurb { font-size:16px }
+  .projectLink:has(.projectImage) { grid-template-columns:minmax(0,1fr); gap:16px }
+  .projectLink h3 { font-size:26px }
+  .projectLink p { margin-top:6px }
 }
 @media(max-width:480px) and (max-height:680px) {
   .introduction { padding-top:2svh }
@@ -217,7 +268,7 @@
 .footer h2 a { white-space:nowrap }
 @media(max-width:480px) {
   .footer h2 { font-size:clamp(30px,9vw,40px) }
-  .post h3 { font-size:clamp(21px,5.8vw,24px) }
+  .post h3 { font-size:clamp(23px,6.4vw,28px) }
 }
 @media (prefers-reduced-motion:no-preference) {
   .body a:is(:hover,:focus-visible) .arrow path { animation:curl .58s ease-out }

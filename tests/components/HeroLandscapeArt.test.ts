@@ -1,5 +1,5 @@
 import { createFlags, createWeather, breeze } from "@/components/HomeDesigns/LandscapeDetails";
-import { createRenderer } from "@/components/HomeDesigns/LandscapeRenderer";
+import { createRenderer, hasPaintedSky } from "@/components/HomeDesigns/LandscapeRenderer";
 import { landscapeLayout } from "@/components/HomeDesigns/LandscapeScene";
 import { paintTemple } from "@/components/HomeDesigns/Temple";
 
@@ -39,6 +39,19 @@ afterAll(() => {
   jest.restoreAllMocks();
   Reflect.deleteProperty(globalThis, "Path2D");
   Reflect.deleteProperty(globalThis, "DOMMatrix");
+});
+
+it.each([
+  { pixel: [255, 255, 255, 255], painted: false },
+  { pixel: [0, 0, 0, 0], painted: false },
+  { pixel: [43, 47, 61, 255], painted: true },
+])("checks the mobile sky before replacing the preview with $pixel", ({ pixel, painted }) => {
+  const canvas = document.createElement("canvas");
+  const getImageData = jest.fn(() => ({ data: pixel }));
+  Object.defineProperty(canvas, "getContext", { value: () => ({ getImageData }) });
+  expect(hasPaintedSky(canvas)).toBe(painted);
+  getImageData.mockImplementation(() => { throw new Error("Canvas unavailable"); });
+  expect(hasPaintedSky(canvas)).toBe(false);
 });
 
 it("signals the first painted scene once, even with animation paused", async () => {

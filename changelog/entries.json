@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-29",
+    "version": "1.25.17",
+    "changes": [
+      {
+        "category": "Fix",
+        "description": "Show a preview of the Seoul landscape on portrait phones while the homepage animation draws its first frame."
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
     "version": "1.25.16",
     "changes": [
       {

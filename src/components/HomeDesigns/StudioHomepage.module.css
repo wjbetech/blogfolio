@@ -183,6 +183,13 @@
   .copy p { line-height:1.55 }
   .contact { margin-top:24px }
 }
+@media(max-width:767px) and (orientation:portrait) {
+  /* A transparent still from the Seoul renderer, available before hydration.
+     Align the horizon with landscapeLayout and keep the sun circular. */
+  .layers:empty {
+    background:url("/images/assets/seoul-preview.webp") center 75.5% / cover no-repeat;
+  }
+}
 @media(max-width:767px) {
   .introduction { --hero-start:68px; min-height:calc(100svh - 68px); padding:4svh 0 max(34svh, 246px, 145px + 28vw) }
   .copy p { font-size:15px; line-height:1.6 }

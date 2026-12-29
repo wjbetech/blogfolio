@@ -41,6 +41,36 @@ afterAll(() => {
   Reflect.deleteProperty(globalThis, "DOMMatrix");
 });
 
+it("signals the first painted scene once, even with animation paused", async () => {
+  jest.useFakeTimers();
+  const previous = self.onmessage;
+  const post = jest.spyOn(self, "postMessage").mockImplementation(() => {});
+  try {
+    await import("@/components/HomeDesigns/landscape.worker");
+    const send = (data: unknown) => self.onmessage?.(new MessageEvent("message", { data }));
+    send({ layers: Array.from({ length: 4 }, () => document.createElement("canvas")) });
+    send({ playing: false });
+    jest.advanceTimersByTime(32);
+    expect(post).not.toHaveBeenCalled();
+
+    const scene = {
+      ...landscapeLayout(384, 643, 2),
+      colors: { ink: "#EEE6D4", mist: "#24211F", jade: "#95AA78", gold: "#C6AE78", violet: "#C87C36", dark: true },
+    };
+    send({ scene });
+    expect(post).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(32);
+    expect(post).toHaveBeenCalledWith("painted");
+    send({ scene });
+    jest.advanceTimersByTime(32);
+    expect(post).toHaveBeenCalledTimes(1);
+  } finally {
+    self.onmessage = previous;
+    post.mockRestore();
+    jest.useRealTimers();
+  }
+});
+
 it("crops transparent rows, reuses the buffers on palette changes and stops painting on pause", () => {
   jest.useFakeTimers();
   try {

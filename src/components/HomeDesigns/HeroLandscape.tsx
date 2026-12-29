@@ -27,6 +27,13 @@ export default function HeroLandscape() {
     const createLayers = () => lags.map(() => document.createElement("canvas"));
     let layers = createLayers();
 
+    // Keep the preview until the renderer has actually drawn the first scene.
+    // Transferred canvases can otherwise expose blank surfaces on mobile.
+    function reveal() {
+      if (disposed || !host || host.firstChild === layers[0]) return;
+      host.replaceChildren(...layers);
+    }
+
     function position() {
       layers.forEach((canvas, i) => {
         canvas.style.transform = "translateY(" + scroll * lags[i] + "px)";
@@ -79,15 +86,13 @@ export default function HeroLandscape() {
         canvas.style.top = layout.offsets[i] + "px";
         canvas.style.height = h - layout.offsets[i] + "px";
       });
-      // Mount at the final crop. A full-height canvas moving to its offset
-      // after first paint causes a large layout shift on narrow screens.
-      if (host.firstChild !== layers[0]) host.replaceChildren(...layers);
       scene = { ...layout, colors };
       render?.({ scene });
       onScroll();
     }
 
     async function fallback() {
+      if (worker) worker.onmessage = null;
       worker?.terminate();
       worker = undefined;
       render = undefined;
@@ -96,7 +101,11 @@ export default function HeroLandscape() {
       // A transferred canvas cannot be reclaimed after a worker error.
       layers = createLayers();
       position();
-      render = createRenderer(layers);
+      const draw = createRenderer(layers);
+      render = update => {
+        draw(update);
+        if ("scene" in update) reveal();
+      };
       refresh();
       render({ moving });
       render({ playing });
@@ -104,6 +113,9 @@ export default function HeroLandscape() {
     if (typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined" && "transferControlToOffscreen" in layers[0]) {
       try {
         worker = new Worker(new URL("./landscape.worker.ts", import.meta.url));
+        worker.onmessage = ({ data }) => {
+          if (data === "painted") reveal();
+        };
         worker.onerror = fallback;
         const surfaces = layers.map(canvas => canvas.transferControlToOffscreen());
         worker.postMessage({ layers: surfaces }, surfaces);

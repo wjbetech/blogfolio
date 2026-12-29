@@ -23,12 +23,35 @@ it("prioritizes Wordweb, limits the project shelf to six, and uses dedicated hom
   expect(links).toHaveLength(7);
   expect(links[0]).toHaveAttribute("href", "/projects");
   expect(links[1]).toHaveAttribute("href", "/projects/wordweb");
-  expect(screen.getByText("Explore meanings")).toBeVisible();
+  expect(links[1]).toHaveTextContent("Explore word meanings and connections through an interactive graph.");
   expect(screen.getByText("Homepage blurb 3")).toBeVisible();
   expect(screen.queryByText("Homepage blurb 4")).not.toBeInTheDocument();
   expect(screen.queryByText("Full excerpt")).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "View more articles" })).toHaveAttribute("href", "/writing");
   expect(screen.getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "/contact");
+});
+
+it("shows available covers and reading times without repeating the article title", () => {
+  render(<StudioHomepage projects={[]} posts={[{ ...post(1), image: "/cover.jpg" }, { ...post(2), readingTime: 0 }]} />);
+  const writing = screen.getByRole("region", { name: "Recent writing" });
+  const [first, second] = within(writing).getAllByRole("article");
+  expect(first.querySelector("img")).toHaveAttribute("src", "/cover.jpg");
+  expect(first.querySelector("img")).toHaveAttribute("alt", "");
+  expect(within(first).getByText("2 min read")).toBeVisible();
+  expect(within(first).getByRole("link", { name: "Post 1" })).toHaveAttribute("href", "/writing/post-1");
+  expect(second.querySelector("img")).toBeNull();
+  expect(within(second).queryByText(/min read/)).toBeNull();
+});
+
+it("gives each homepage project one linked preview and a plain-language summary", () => {
+  const orbit = { ...project("orbit"), image: "/board.webp" };
+  render(<StudioHomepage projects={[orbit]} posts={[]} />);
+  const projects = screen.getByRole("region", { name: "Projects" });
+  const link = within(projects).getByRole("link", { name: /orbit Plan projects/ });
+  expect(link).toHaveAttribute("href", "/projects/orbit");
+  expect(link.querySelectorAll("img")).toHaveLength(1);
+  expect(link.querySelector("img")).toHaveAttribute("src", "/board.webp");
+  expect(within(projects).queryByRole("button")).toBeNull();
 });
 
 it("handles an empty project shelf", () => {
@@ -39,7 +62,7 @@ it("handles an empty project shelf", () => {
 
 it("falls back to the first available project when Wordweb is absent", () => {
   render(<StudioHomepage projects={[project("other")]} posts={[]} />);
-  expect(screen.getByRole("link", { name: "other: Selected project" })).toHaveAttribute("href", "/projects/other");
+  expect(screen.getByRole("link", { name: "other Project description" })).toHaveAttribute("href", "/projects/other");
 });
 
 it("marks Projects and Work active only on their routes", () => {

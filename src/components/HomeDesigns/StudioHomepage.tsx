@@ -1,6 +1,7 @@
 import ChangelogList from "@/components/Changelog/ChangelogList";
 import { getChangelogSlice } from "@/lib/changelog/entryParser";
 import HeroLandscape from "./HeroLandscape";
+import { projectSummaries } from "@/lib/projectSummaries";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogCardData, ProjectCardData } from "@/lib/homeCards";
@@ -20,18 +21,9 @@ function TitleWithArrow({ title }: { title: string }) {
   return <>{words.length > 0 && `${words.join(" ")} `}<span className={styles.titleEnd}>{last}<Arrow /></span></>;
 }
 
-function ProjectImage({ project }: { project: ProjectCardData }) {
-  return (
-    <Image
-      src={project.image || "/images/assets/placeholder.png"}
-      alt=""
-      fill
-      sizes="(max-width: 767px) 44vw, 355px"
-      fetchPriority="low"
-      className="object-cover"
-    />
-  );
-}
+const postDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+});
 
 export default function StudioHomepage({ posts, projects }: { posts: BlogCardData[]; projects: ProjectCardData[] }) {
   const featured = projects.find((project) => project.slug === "wordweb") ?? projects[0];
@@ -40,15 +32,6 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
   if (dinospotter && !selectedProjects.some((project) => project.slug === dinospotter.slug)) {
     selectedProjects.push(dinospotter);
   }
-  const projectSubtitles: Record<string, string> = {
-    "wordweb": "Explore meanings",
-    "orbit": "Personal productivity",
-    "picme": "Picture-word game",
-    "atomology": "Periodic table game",
-    "wowcomps": "Classic WoW raid planning",
-    "cabin-chat": "Chat server in development",
-    "dinospotter": "Interactive fossil atlas",
-  };
 
   const releases = getChangelogSlice(0, 25);
 
@@ -70,9 +53,23 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
             <a href="/rss.xml">RSS</a>
           </div>
           <div>
-            {posts.slice(0, 3).map((post) => <article key={post.slug} className={styles.post}>
-              <p className={styles.postMeta}><time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
+            {posts.slice(0, 3).map((post, index) => <article key={post.slug} className={styles.post}>
+              {post.image && <div className={styles.postCover}>
+                <Image
+                  src={post.image}
+                  alt=""
+                  fill
+                  sizes={index === 0 ? "(max-width: 767px) 90vw, (max-width: 1306px) 56vw, 730px"
+                    : "(max-width: 580px) 90vw, (max-width: 767px) 32vw, (max-width: 1306px) 19vw, 244px"}
+                  fetchPriority="low"
+                  className="object-cover"
+                />
+              </div>}
               <div>
+                <p className={styles.postMeta}>
+                  <time dateTime={post.publishedAt}>{postDate.format(new Date(post.publishedAt))}</time>
+                  {post.readingTime > 0 && <span>{post.readingTime} min read</span>}
+                </p>
                 <h3><Link href={`/writing/${post.slug}`}><TitleWithArrow title={post.title} /></Link></h3>
                 <p className={styles.postBlurb}>{post.homeBlurb}</p>
               </div>
@@ -83,25 +80,33 @@ export default function StudioHomepage({ posts, projects }: { posts: BlogCardDat
           </div>
         </section>
 
-        {selectedProjects.length > 0 && <section className={styles.featured} aria-labelledby="projects-heading">
+        {selectedProjects.length > 0 && <section aria-labelledby="projects-heading">
           <div className={styles.sectionHeading}>
             <h2 id="projects-heading">Projects</h2>
             <Link href="/projects">View all</Link>
           </div>
-          <div>
-            {selectedProjects.map((project) => <Link key={project.slug} href={`/projects/${project.slug}`} className={styles.projectCard} aria-label={`${project.title}: ${projectSubtitles[project.slug] ?? "Selected project"}`}>
-              <div className={styles.projectTileImage}>
-                <ProjectImage project={project} />
-              </div>
-              <div className={styles.imageCaption}>
+          <ul className={styles.projectList}>
+            {selectedProjects.map(project => (
+              <li key={project.slug}>
+                <Link className={styles.projectLink} href={`/projects/${project.slug}`}>
+                  {project.image && <div className={styles.projectImage}>
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="(max-resolution: 1dppx) 600px, (max-width: 580px) 90vw, (max-width: 767px) 38vw, (max-width: 1306px) 24vw, 310px"
+                      fetchPriority="low"
+                      className={project.slug === "wordweb" ? "object-cover object-right" : "object-cover object-left"}
+                    />
+                  </div>}
                   <div>
-                    <h3>{project.slug === "wordweb" ? "wordweb." : project.title}</h3>
-                    <p>{projectSubtitles[project.slug] ?? "Selected project"}</p>
+                    <h3>{project.title} <Arrow /></h3>
+                    <p>{projectSummaries[project.slug] || project.description}</p>
                   </div>
-                  <Arrow />
-                </div>
-            </Link>)}
-          </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>}
 
       </div>

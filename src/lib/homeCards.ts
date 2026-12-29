@@ -26,7 +26,7 @@ export type ProjectCardData = {
   slug: string;
   title: string;
   description: string;
-  /** Primary ordered screenshot, or "" when the card should use the placeholder. */
+  /** A single screenshot selected from the project's published images. */
   image: string;
   tech: string[];
 };
@@ -44,12 +44,13 @@ export function getBlogCardData(post: Post): BlogCardData {
   };
 }
 
-export function getProjectCardData(project: Project): ProjectCardData {
+export function getProjectCardData(project: Project, preferredScreen?: string): ProjectCardData {
+  const screen = preferredScreen && project.images?.find(src => src.split("/").pop() === preferredScreen);
   return {
     slug: project.slug,
     title: project.title,
     description: project.description ?? "",
-    image: getPrimaryProjectImage(project.images),
+    image: screen || getPrimaryProjectImage(project.images),
     tech: (project.tech ?? []).slice(0, 4)
   };
 }
@@ -61,6 +62,6 @@ export function getPublishedBlogCards(limit?: number): BlogCardData[] {
     .map(getBlogCardData);
 }
 
-export function getPublishedProjectCards(): ProjectCardData[] {
-  return getPublishedProjects(allProjects).map(getProjectCardData);
+export function getPublishedProjectCards(preferredScreens: Record<string, string> = {}): ProjectCardData[] {
+  return getPublishedProjects(allProjects).map(project => getProjectCardData(project, preferredScreens[project.slug]));
 }
